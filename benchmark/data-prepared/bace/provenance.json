@@ -1,0 +1,12 @@
+{
+  "source": "https://github.com/NVIDIA/cuPotential/tree/v0.3.5/data/bace",
+  "description": "Official solvated BACE snapshot, Amber14/TIP3P-FB provenance; evaluated here with TIP3P",
+  "atoms": 69983,
+  "sha256": "eecfcddc7b13af905085ee69e178bad2b931b38d85472430a76441ab18a33425",
+  "parent_sha256": "cefefbbb4a88d720dc207ffadd3ddc7f64ea2f61713f3caa27e9364c2662eb65",
+  "preparation": "OpenMM mixed, min 2000 max iterations, short NPT relaxation; not production equilibration",
+  "preparation_steps": 2000,
+  "preparation_timestep_fs": 2,
+  "reference_energy_kj_mol": -959414.3414470162,
+  "reference_source": "Shared OpenMM preparation final potential energy, before PDB coordinate rounding"
+}

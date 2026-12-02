@@ -1,0 +1,12 @@
+{
+  "source": "https://raw.githubusercontent.com/openmm/openmm/8.4.0/examples/benchmarks/apoa1.pdb",
+  "description": "OpenMM 8.4.0 benchmark snapshot",
+  "atoms": 92224,
+  "sha256": "7ac7e111e58ca7febfcd32914456d4486dee5136cc08bde1e053e95937ba32c7",
+  "parent_sha256": "779bec0553989769028eeea9e2e84e7011527bd079c421327908cd1cc8e584cc",
+  "preparation": "OpenMM mixed, min 2000 max iterations, short NPT relaxation; not production equilibration",
+  "preparation_steps": 2000,
+  "preparation_timestep_fs": 2,
+  "reference_energy_kj_mol": -1050809.4882758297,
+  "reference_source": "Shared OpenMM preparation final potential energy, before PDB coordinate rounding"
+}

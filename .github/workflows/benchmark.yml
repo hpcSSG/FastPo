@@ -1,0 +1,22 @@
+name: Benchmark regression tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  cpu-regression:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: benchmark
+    env:
+      CUDA_VISIBLE_DEVICES: ""
+      OPENMM_CPU_THREADS: "8"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install openmm==8.4.0 numpy matplotlib
+      - run: python -m unittest discover -s tests -v

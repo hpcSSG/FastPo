@@ -1,0 +1,13 @@
+{
+  "scenario": "apoa1",
+  "backend": "cupotential",
+  "largest_success_cells": 24,
+  "first_oom_cells": null,
+  "largest_success_atoms": 2213376,
+  "first_oom_atoms": null,
+  "boundary_confirmed": false,
+  "near_oom_target_reached": false,
+  "near_oom_fraction": 0.9,
+  "stop_reason": "numerical_error",
+  "grid_policy": "balanced integer supercells, aspect <= 2"
+}

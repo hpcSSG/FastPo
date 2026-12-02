@@ -1,0 +1,12 @@
+{
+  "source": "https://files.rcsb.org/download/1AKI.pdb",
+  "description": "New solvated 1AKI equivalent; not exact figure snapshot; minimize before production",
+  "atoms": 25131,
+  "sha256": "c97ca0731181594cc6b9ddbd268e72ed77193d4a16fa9f9ac489efdcaecd070b",
+  "parent_sha256": "f82c3feed56789981015e2e370368ca8beb5ca77c1a86fdcee231cdde1d927d4",
+  "preparation": "OpenMM mixed, min 2000 max iterations, short NPT relaxation; not production equilibration",
+  "preparation_steps": 2000,
+  "preparation_timestep_fs": 2,
+  "reference_energy_kj_mol": -348995.06438261434,
+  "reference_source": "Shared OpenMM preparation final potential energy, before PDB coordinate rounding"
+}

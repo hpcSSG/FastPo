@@ -1,0 +1,13 @@
+name: npt-benchmark
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - openmm=8.4
+  - cuda-version=13.4
+  - numpy
+  - matplotlib-base
+  - pytest
+  - pip
+  - patchelf
+  - sysroot_linux-64=2.39

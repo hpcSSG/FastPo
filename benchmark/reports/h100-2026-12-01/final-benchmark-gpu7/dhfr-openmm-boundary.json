@@ -1,0 +1,13 @@
+{
+  "scenario": "dhfr",
+  "backend": "openmm",
+  "largest_success_cells": 720,
+  "first_oom_cells": null,
+  "largest_success_atoms": 16961760,
+  "first_oom_atoms": null,
+  "boundary_confirmed": false,
+  "near_oom_target_reached": false,
+  "near_oom_fraction": 0.9,
+  "stop_reason": "timeout",
+  "grid_policy": "balanced integer supercells, aspect <= 2"
+}

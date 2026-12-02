@@ -1,0 +1,40 @@
+category,kernel,total_ns,launches,ms_per_step
+nonbonded,computeNonbonded,671882058,168,4.479213720000001
+nonbonded,gridSpreadCharge,501927303,168,3.34618202
+nonbonded,findBlocksWithInteractions,279359771,168,1.8623984733333334
+bonded,computeBondedForces,237208090,168,1.5813872666666666
+nonbonded,computeRange,156655603,336,1.0443706866666667
+nonbonded,gridInterpolateForce,136401615,168,0.9093441
+nonbonded,sortBuckets,83265349,336,0.5551023266666667
+nonbonded,"void regular_fft_factor<(unsigned int)2, EPT<(unsigned int)2>, (unsigned int)256, (unsigned int)0, (padding_t)6, (twiddle_t)0, (loadstore_modifier_t)2, (layout_t)1, unsigned int, float, HostConfigPlaceholder>(kernel_arguments_t<T9>)",44436503,336,0.29624335333333335
+other,computeKineticEnergy,40388845,18,0.2692589666666667
+nonbonded,"void regular_fft_factor<(unsigned int)3, EPT<(unsigned int)3>, (unsigned int)256, (unsigned int)0, (padding_t)6, (twiddle_t)0, (loadstore_modifier_t)2, (layout_t)1, unsigned int, float, HostConfigPlaceholder>(kernel_arguments_t<T9>)",36396677,336,0.2426445133333333
+nonbonded,"void regular_fft<(unsigned int)196, EPT<(unsigned int)14>, (unsigned int)32, (unsigned int)2, (padding_t)6, (twiddle_t)0, (loadstore_modifier_t)2, (layout_t)1, unsigned int, float, HostConfigPlaceholder>(kernel_arguments_t<T9>)",35319517,336,0.23546344666666666
+nonbonded,reciprocalConvolution,33946637,168,0.22631091333333336
+nonbonded,"void regular_fft_factor<(unsigned int)49, EPT<(unsigned int)7>, (unsigned int)32, (unsigned int)0, (padding_t)6, (twiddle_t)0, (loadstore_modifier_t)2, (layout_t)1, unsigned int, float, HostConfigPlaceholder>(kernel_arguments_t<T9>)",33540049,336,0.22360032666666668
+nonbonded,"void regular_fft_r2c<(unsigned int)392, EPT<(unsigned int)7, (unsigned int)8>, (unsigned int)1, (unsigned int)32, (padding_t)14, (twiddle_t)0, (loadstore_modifier_t)2, (layout_t)0, unsigned int, float, HostConfigPlaceholder>(kernel_arguments_t<T9>)",31008887,168,0.20672591333333334
+nonbonded,copyDataToBuckets,29004600,336,0.193364
+integrator,integrateLangevinMiddlePart3,23664659,150,0.15776439333333334
+nonbonded,"void regular_fft_c2r<(unsigned int)392, EPT<(unsigned int)7, (unsigned int)8>, (unsigned int)1, (unsigned int)32, (padding_t)14, (twiddle_t)0, (loadstore_modifier_t)2, (layout_t)0, unsigned int, float, HostConfigPlaceholder>(kernel_arguments_t<T9>)",23594309,168,0.15729539333333334
+nonbonded,assignElementsToBuckets,23538067,168,0.15692044666666669
+integrator,integrateLangevinMiddlePart2,17983314,150,0.11988876
+integrator,applySettleToPositions,14841885,150,0.0989459
+other,clearThreeBuffers,12425500,168,0.08283666666666667
+integrator,integrateLangevinMiddlePart1,12106840,150,0.08071226666666667
+integrator,applySettleToVelocities,10717093,150,0.07144728666666667
+nonbonded,sortBoxData,10010202,168,0.06673467999999999
+barostat,scalePositions,8526902,6,0.056846013333333334
+nonbonded,findBlockBounds,8059250,168,0.053728333333333336
+nonbonded,findAtomGridIndex,7983856,168,0.05322570666666667
+integrator,removeCenterOfMassMomentum,7969040,150,0.053126933333333334
+nonbonded,computeBucketPositions,7705657,336,0.05137104666666667
+nonbonded,gridEvaluateEnergy,6079346,18,0.040528973333333336
+integrator,applyShakeToVelocities,5844567,150,0.038963779999999996
+integrator,calcCenterOfMassMomentum,5815310,150,0.03876873333333333
+integrator,applyShakeToPositions,5519338,150,0.03679558666666667
+nonbonded,computeSortKeys,4137542,168,0.027583613333333333
+nonbonded,assignElementsToBuckets2,3453714,168,0.023024760000000002
+integrator,generateRandomNumbers,1707139,37,0.011380926666666666
+other,copyFloatBuffer,262050,6,0.001747
+other,reduceEnergy,68672,18,0.0004578133333333333
+other,addEnergy,37152,18,0.00024767999999999996

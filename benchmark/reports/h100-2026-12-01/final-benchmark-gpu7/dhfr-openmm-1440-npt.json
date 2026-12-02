@@ -1,0 +1,11 @@
+{
+  "status": "timeout",
+  "scenario": "dhfr",
+  "backend": "openmm",
+  "cells": 1440,
+  "mode": "npt",
+  "returncode": -9,
+  "error_tail": "",
+  "peak_gpu_memory_mib_sampled": 26454,
+  "elapsed_seconds": 601.3266844749451
+}

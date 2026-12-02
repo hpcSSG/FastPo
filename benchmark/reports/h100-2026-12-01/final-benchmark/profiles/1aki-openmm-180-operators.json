@@ -1,0 +1,38 @@
+{
+  "semantics": "Sum of GPU kernel durations, not synchronized wall time; repeated forces stay in their force category; other includes shared/unmapped kernels",
+  "steps": 50,
+  "rules": [
+    [
+      "barostat",
+      "centroids_|cuda_copy_snapshot|cuda_apply_delta|scaleCoordinates|restoreCoordinates|scalePositions"
+    ],
+    [
+      "bonded",
+      "grouped_bonded|computeBonded|computeBonds|computeAngles|computeTorsions"
+    ],
+    [
+      "integrator",
+      "Langevin|langevin|settle|shake|ccma|constrain|comSubtract|comPartialMomentum|integrate|generateRandomNumbers|calcCenterOfMassMomentum|removeCenterOfMassMomentum"
+    ],
+    [
+      "nonbonded",
+      "ca_piece_|cuda_exclusion_|cuda_matrix_|kspace|cupo::compact|cuda_compact_|cuda_build_influence|cuda_unsort_force|pme|fft|nonbonded|findInteracting|sortShortList|computeInteractions|computeExceptions|gridSpreadCharge|gridInterpolateForce|gridEvaluateEnergy|reciprocalConvolution|findBlocksWithInteractions|findBlockBounds|sortBuckets|sortBoxData|computeRange|assignElementsToBuckets|computeBucketPositions|copyDataToBuckets|computeSortKeys|findAtomGridIndex"
+    ]
+  ],
+  "operator_ms_per_step": {
+    "nonbonded": 40.76166101333334,
+    "bonded": 0.9219438066666666,
+    "other": 0.6816363266666666,
+    "integrator": 1.4004503,
+    "barostat": 0.026519966666666665
+  },
+  "scenario": "1aki",
+  "backend": "openmm",
+  "cells": 180,
+  "input_sha256": "c97ca0731181594cc6b9ddbd268e72ed77193d4a16fa9f9ac489efdcaecd070b",
+  "provenance_sha256": "4ab55e8cd1d81c2ba9f100d0961069447472ada4c6c08dd1f24f235524ebb224",
+  "warmup": 50,
+  "repeats": 3,
+  "experiment_fingerprint": "ee925e1de96bc459ee61414ec469530b1a96f050f2bbf2a09fe48e21d28e5bf3",
+  "status": "ok"
+}

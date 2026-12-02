@@ -1,0 +1,13 @@
+{
+  "scenario": "apoa1",
+  "backend": "openmm",
+  "largest_success_cells": 192,
+  "first_oom_cells": null,
+  "largest_success_atoms": 17707008,
+  "first_oom_atoms": null,
+  "boundary_confirmed": false,
+  "near_oom_target_reached": false,
+  "near_oom_fraction": 0.9,
+  "stop_reason": "numerical_error",
+  "grid_policy": "balanced integer supercells, aspect <= 2"
+}

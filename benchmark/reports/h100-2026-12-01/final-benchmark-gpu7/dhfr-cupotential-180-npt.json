@@ -1,0 +1,11 @@
+{
+  "status": "numerical_error",
+  "scenario": "dhfr",
+  "backend": "cupotential",
+  "cells": 180,
+  "mode": "npt",
+  "returncode": 1,
+  "error_tail": "[nv-plugin cupo] convolution mesh=192,231,231 support=68,82,82 compact=1 mode=auto\n[nv-plugin cupo] convolution selection potential=compact energy=compact both=compact compact_us=200.877,136.236,256.016 cufft_us=325.264,205.254,366.432 setup_ms=176.764\nTraceback (most recent call last):\n  File \"$BENCHMARK_ROOT/benchmark.py\", line 490, in <module>\n    if __name__=='__main__': main()\n                             ^^^^^^\n  File \"$BENCHMARK_ROOT/benchmark.py\", line 487, in main\n    worker(args)\n  File \"$BENCHMARK_ROOT/benchmark.py\", line 260, in worker\n    initial_energy = sync()\n                     ^^^^^^\n  File \"$BENCHMARK_ROOT/benchmark.py\", line 257, in sync\n    maximum_energy_deviation=max(maximum_energy_deviation,validate_periodic_energy(\n                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"$BENCHMARK_ROOT/benchmark.py\", line 50, in validate_periodic_energy\n    raise RuntimeError(f'VALIDATION_FAILURE: periodic replicated energy {energy}; '\nRuntimeError: VALIDATION_FAILURE: periodic replicated energy -345875658.7720347; expected approximately -54505901.82918678; relative deviation 5.345655188973049; tolerance 0.01\n",
+  "peak_gpu_memory_mib_sampled": 4172,
+  "elapsed_seconds": 38.90271258354187
+}

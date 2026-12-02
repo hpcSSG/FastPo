@@ -1,0 +1,43 @@
+{
+  "packages": {
+    "openmm": "8.4.0",
+    "nv-openmm-plugin": "0.3.5 (conda py312_0)",
+    "numpy": "2.5.5"
+  },
+  "protocol": {
+    "start_atoms": 1000000,
+    "steps": 50,
+    "warmup": 50,
+    "repeats": 3,
+    "timeout_seconds": 600,
+    "com_frequency": 1,
+    "timestep_fs": 2,
+    "near_oom_fraction": 0.9,
+    "energy_tolerance": 0.01,
+    "OPENMM_CPU_THREADS": 8,
+    "temperature_kelvin": 300,
+    "pressure_bar": 1,
+    "precision": "mixed",
+    "forcefield": [
+      "amber14-all.xml",
+      "amber14/tip3p.xml"
+    ]
+  },
+  "source_commit": "fbfc4cb6282cd52d33f7adbbcbaeaa5c19b47d74",
+  "measured_source_sha256": {
+    "benchmark.py": "75dccd3b64560e35040e16d67506bcbc468af134cf7657c7a7490df622396f7e",
+    "profile_case.py": "f2e3733fe74ca057185e19addffed63ad1f7ca3e2f67e1d1135b8cc4c20211ba",
+    "trace_summary.py": "632a25a54c053fb06284a81b877d7d6e0e7f5bb51f7af41a6e4e81a44d5f0f65"
+  },
+  "preparation": "common base minimization + short 2000-step NPT relaxation; not production equilibration",
+  "plugin_sha256": "c7bf3065af1973fbdc9c6b1ef88fc0ac251c69c50e6d874bd137db519e496542",
+  "scenario_gpu": {
+    "1aki": 4,
+    "dhfr": 7,
+    "bace": 7,
+    "apoa1": 4
+  },
+  "gpu_model": "NVIDIA H100 80GB HBM3",
+  "driver_version": "570.211.01",
+  "publication_note": "Historical pre-module-extraction measurements. Error-log home paths are normalized; numeric results and input hashes are unchanged. Raw Nsight databases are not included."
+}

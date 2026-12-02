@@ -1,0 +1,11 @@
+{
+  "status": "numerical_error",
+  "scenario": "apoa1",
+  "backend": "openmm",
+  "cells": 384,
+  "mode": "npt",
+  "returncode": 1,
+  "error_tail": "Traceback (most recent call last):\n  File \"$BENCHMARK_ROOT/benchmark.py\", line 490, in <module>\n    if __name__=='__main__': main()\n                             ^^^^^^\n  File \"$BENCHMARK_ROOT/benchmark.py\", line 487, in main\n    worker(args)\n  File \"$BENCHMARK_ROOT/benchmark.py\", line 260, in worker\n    initial_energy = sync()\n                     ^^^^^^\n  File \"$BENCHMARK_ROOT/benchmark.py\", line 257, in sync\n    maximum_energy_deviation=max(maximum_energy_deviation,validate_periodic_energy(\n                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"$BENCHMARK_ROOT/benchmark.py\", line 50, in validate_periodic_energy\n    raise RuntimeError(f'VALIDATION_FAILURE: periodic replicated energy {energy}; '\nRuntimeError: VALIDATION_FAILURE: periodic replicated energy 1.852923417693314e+22; expected approximately -403510843.4979186; relative deviation 45920040255446.37; tolerance 0.01\n",
+  "peak_gpu_memory_mib_sampled": 31606,
+  "elapsed_seconds": 326.3995327949524
+}

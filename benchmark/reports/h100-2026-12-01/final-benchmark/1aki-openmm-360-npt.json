@@ -1,0 +1,39 @@
+{
+  "status": "ok",
+  "scenario": "1aki",
+  "backend": "openmm",
+  "mode": "npt",
+  "cells": 360,
+  "shape": [
+    6,
+    6,
+    10
+  ],
+  "atoms": 9047160,
+  "input_sha256": "c97ca0731181594cc6b9ddbd268e72ed77193d4a16fa9f9ac489efdcaecd070b",
+  "openmm": "8.4",
+  "initial_energy_kj_mol": -125637817.24114442,
+  "steps": 50,
+  "warmup": 50,
+  "repeats": 3,
+  "timestep_fs": 2.0,
+  "com_frequency": 1,
+  "minimize": false,
+  "experiment_fingerprint": "ee925e1de96bc459ee61414ec469530b1a96f050f2bbf2a09fe48e21d28e5bf3",
+  "gpu_identity": "GPU-e707ab0b-2342-526f-0993-e9e3af19dc14, 570.211.01, 81559",
+  "initial_energy_relative_deviation": 3.2309960016071776e-06,
+  "energy_tolerance": 0.01,
+  "provenance_sha256": "4ab55e8cd1d81c2ba9f100d0961069447472ada4c6c08dd1f24f235524ebb224",
+  "timing_semantics": "synchronized wall time; components are independent diagnostics, not additive trace",
+  "step": {
+    "median_ms": 65.26764134177938,
+    "samples_ms": [
+      65.16242806101218,
+      65.26764134177938,
+      65.59605716029182
+    ]
+  },
+  "maximum_energy_relative_deviation": 0.0042248131658863914,
+  "peak_gpu_memory_mib_sampled": 7508,
+  "elapsed_seconds": 64.4647924900055
+}
