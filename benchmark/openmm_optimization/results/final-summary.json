@@ -1,0 +1,2375 @@
+{
+  "gpu_identity": "GPU-3a6d868b-775e-3236-988f-2772678876f2, NVIDIA H100 80GB HBM3, 570.211.01",
+  "results": [
+    {
+      "cells": 45,
+      "atoms": 1060110,
+      "fixture_sha256": "ee7251a8e602f29918d3cb1a86f92cfa3e7b229df549f832118317b3794a538d",
+      "backends": {
+        "wheel": {
+          "engine": "openmm",
+          "atoms": 1060110,
+          "exceptions": 1561905,
+          "gpu_identity": "GPU-3a6d868b-775e-3236-988f-2772678876f2, NVIDIA H100 80GB HBM3, 570.211.01",
+          "fixture_sha256": "ee7251a8e602f29918d3cb1a86f92cfa3e7b229df549f832118317b3794a538d",
+          "output_shape": [
+            1060110,
+            3
+          ],
+          "output_dtype": "float64",
+          "output_units": "kJ/mol/nm",
+          "profiled": false,
+          "warmup": 60,
+          "calls": 60,
+          "samples_ms": [
+            20.72971488814801,
+            21.82935504242778,
+            19.29358800407499,
+            23.50704395212233,
+            20.256392075680196,
+            23.53175007738173,
+            19.67577391769737,
+            22.247096057981253,
+            19.461221992969513,
+            22.455286933109164,
+            19.415837014093995,
+            22.332880063913763,
+            19.510968937538564,
+            22.703198017552495,
+            19.397077965550125,
+            22.472774959169328,
+            19.62791697587818,
+            23.423563921824098,
+            20.014398032799363,
+            23.024738999083638,
+            19.614003947936,
+            22.67714706249535,
+            19.400128978304565,
+            22.76983601041138,
+            19.598055980168283,
+            22.1645770361647,
+            19.485499942675233,
+            22.41549699101597,
+            19.452263019047678,
+            22.20596605911851,
+            19.45206697564572,
+            22.40367792546749,
+            19.322143984027207,
+            22.083378047682345,
+            19.35371698345989,
+            22.369648911990225,
+            19.560653949156404,
+            22.336017922498286,
+            19.532833946868777,
+            22.739185020327568,
+            19.44864192046225,
+            22.667638026177883,
+            19.607915077358484,
+            22.50206598546356,
+            19.48214299045503,
+            22.153191966935992,
+            19.42261995282024,
+            22.31790404766798,
+            19.5711359847337,
+            22.22440904006362,
+            19.521711976267397,
+            22.239290992729366,
+            19.410926033742726,
+            22.66733709257096,
+            19.443789962679148,
+            22.114005987532437,
+            19.499657093547285,
+            22.395654930733144,
+            19.42823000717908,
+            22.62870396953076
+          ],
+          "median_ms": 21.279534965287894,
+          "p95_ms": 23.423563921824098,
+          "validation_only": false,
+          "reference_accuracy": {
+            "nrmse": 0.0,
+            "max_abs": 0.0,
+            "max_scaled": 0.0
+          },
+          "post_accuracy": {
+            "nrmse": 0.0,
+            "max_abs": 0.0,
+            "max_scaled": 0.0
+          },
+          "direct_energy_kjmol": 64172225.29370879,
+          "combined_request": {
+            "force_error": {
+              "nrmse": 7.326645315841516e-08,
+              "max_abs": 0.0007944107055664062,
+              "max_scaled": 0.000244140625
+            },
+            "energy_kjmol": 64172225.29370879,
+            "energy_relative_error": 0.0
+          },
+          "rebuild_checks": [
+            {
+              "snapshot": "translated",
+              "positions_sha256": "5671f7a5e0cee1073f33330d73336c9a8f2cd71cf8c0241a9b4fdd753531c092",
+              "energy_kjmol": 64172224.08699261,
+              "combined_request": {
+                "force_error": {
+                  "nrmse": 7.319547113569266e-08,
+                  "max_abs": 0.0008544921875,
+                  "max_scaled": 0.000244140625
+                },
+                "energy_kjmol": 64172224.08699261,
+                "energy_relative_error": 0.0
+              }
+            },
+            {
+              "snapshot": "jittered",
+              "positions_sha256": "d1961738d64f815ceedb16d282418e9d9977c87cd90e12a9c7912014234f8367",
+              "energy_kjmol": 64172206.29531966,
+              "combined_request": {
+                "force_error": {
+                  "nrmse": 7.341992842794813e-08,
+                  "max_abs": 0.0006122589111328125,
+                  "max_scaled": 0.000274658203125
+                },
+                "energy_kjmol": 64172206.29531966,
+                "energy_relative_error": 0.0
+              }
+            },
+            {
+              "snapshot": "restored",
+              "positions_sha256": "9c8cc10fb0926cba659b13231d31c22a55687d893e7f04290b20527814a6c557",
+              "energy_kjmol": 64172225.1522715,
+              "combined_request": {
+                "force_error": {
+                  "nrmse": 7.326072807422464e-08,
+                  "max_abs": 0.0007944107055664062,
+                  "max_scaled": 0.000244140625
+                },
+                "energy_kjmol": 64172225.1522715,
+                "energy_relative_error": 0.0
+              }
+            }
+          ],
+          "libraries": [
+            "/home/malixian/workspace/cuda-compat-user/usr/local/cuda-13.4/compat/libcuda.so.615.71.10",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMM.so",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMAmoeba.so",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMDrude.so",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMRPMD.so",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMAmoebaCUDA.so",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMAmoebaOpenCL.so",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMAmoebaReference.so",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMCPU.so",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMCUDA.so",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMDrudeCUDA.so",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMDrudeOpenCL.so",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMDrudeReference.so",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMOpenCL.so",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMPME.so",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMRPMDCUDA.so",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMRPMDOpenCL.so",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMRPMDReference.so",
+            "/public-data/malixian/npt-benchmark/env/targets/x86_64-linux/lib/libnvrtc.so.13.4.92"
+          ],
+          "backend_metadata": {
+            "backend": "OpenMM native PME direct force group0; reciprocal group1 excluded",
+            "openmm": "8.4"
+          },
+          "settings": {},
+          "timing_semantics": "complete direct resident-input to host float64 Nx3 API wall time; profiled runs diagnostic only",
+          "library_sha256": {
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMM.so": "e475f2f7332d765c863b8f6dcbd963a78c0bea7b4c3535390e4a723d94f16e4d",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMAmoeba.so": "fd00b6d625804504e40e9d811bb783be1fdcc9f3a1c81e4ecd98a0aa34fdb17e",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMDrude.so": "7cce4774e5a3dc6189ca1fa243284adc8d9b2990e2bfb492283f58963e5acb6a",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMRPMD.so": "8cf435349c5e2f0732a1dba7339cbd6ce25d7a883776171f6772aa298fd9572c",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMAmoebaCUDA.so": "b51efb6fbc139508dcb5abc5e03c8b778cd2697addd15e89afcc2af501c2704a",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMAmoebaOpenCL.so": "0bccfbd9014e78703100263acde51078621a6b589b6ab1db1a8ffac3d3a0fd19",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMAmoebaReference.so": "d16a04ba6272faad825c90a47dc805077bc506d1ad25bda275f1537fcbb2fde3",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMCPU.so": "d4f664b5f52ad53f82e1984815cd871ccd593781220228ef25f5397cebeb3b7e",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMCUDA.so": "50fd384e50330ecc9026a8ebda2b0bdbbc9cf56a988f478af52324305283147e",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMDrudeCUDA.so": "259885d124b7055413d776caa1c42dd27a748264954f38e2a4b3420cab0c1455",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMDrudeOpenCL.so": "7288f2aef219119143f89d9fff4259371877ed98287148b61c0c083fe3f32a77",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMDrudeReference.so": "b5ef301baa4a1425f6474d4e28c7a249a17d1a4f375ced83445ea02040a95f76",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMOpenCL.so": "54759da1bf38285e0f749d551592c7ad2bc151da5f1874afc7fa1f5a66bbaf43",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMPME.so": "7234991250dee5b6e8c9eb086d665498f1be4bdd907733cfe0ff8247e425e000",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMRPMDCUDA.so": "3eacbb2342faf120ec2eaeb5b52ecbb7fb933200839d0bec1d09de9755040617",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMRPMDOpenCL.so": "1e5a9fefebe13d96548d95e7d1fb236ab5177597bbfe6c0af2810a83fd8710e2",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMRPMDReference.so": "d7d38bb885ef355f0c4cf38e4346bfb80d6a8da5f2f9a1059fcbbbed24e86f38"
+          },
+          "paired_force_nrmse_vs_wheel": 0.0
+        },
+        "default": {
+          "engine": "openmm",
+          "atoms": 1060110,
+          "exceptions": 1561905,
+          "gpu_identity": "GPU-3a6d868b-775e-3236-988f-2772678876f2, NVIDIA H100 80GB HBM3, 570.211.01",
+          "fixture_sha256": "ee7251a8e602f29918d3cb1a86f92cfa3e7b229df549f832118317b3794a538d",
+          "output_shape": [
+            1060110,
+            3
+          ],
+          "output_dtype": "float64",
+          "output_units": "kJ/mol/nm",
+          "profiled": false,
+          "warmup": 60,
+          "calls": 60,
+          "samples_ms": [
+            20.185956032946706,
+            21.321660024113953,
+            18.22434097994119,
+            22.520773927681148,
+            19.283030997030437,
+            21.363186999224126,
+            19.0290289465338,
+            22.24127494264394,
+            18.55154102668166,
+            21.36756805703044,
+            18.730569048784673,
+            21.17471699602902,
+            18.46610999200493,
+            21.189273917116225,
+            18.303947988897562,
+            20.999114960432053,
+            18.352787010371685,
+            21.280259010381997,
+            18.302723998203874,
+            21.287300973199308,
+            18.26491206884384,
+            21.250718040391803,
+            18.398648011498153,
+            20.997460931539536,
+            18.28445796854794,
+            21.173694054596126,
+            18.41132901608944,
+            21.099837962538004,
+            18.30584101844579,
+            20.926030934788287,
+            18.70553509797901,
+            21.857484010979533,
+            18.730523996055126,
+            21.87331602908671,
+            18.35349202156067,
+            21.666858927346766,
+            18.536873045377433,
+            21.11116098240018,
+            18.784980988129973,
+            21.941239945590496,
+            18.463785061612725,
+            21.269018994644284,
+            18.6504420125857,
+            21.278170053847134,
+            18.403401016257703,
+            21.492196014150977,
+            18.589152954518795,
+            21.424270002171397,
+            18.571455031633377,
+            21.047140937298536,
+            18.285896978341043,
+            21.125987055711448,
+            18.611424951814115,
+            21.351037081331015,
+            18.788920948281884,
+            21.71955199446529,
+            18.77452596090734,
+            21.793560008518398,
+            18.477270961739123,
+            21.706970990635455
+          ],
+          "median_ms": 20.555993483867496,
+          "p95_ms": 21.941239945590496,
+          "validation_only": false,
+          "reference_accuracy": {
+            "nrmse": 0.0,
+            "max_abs": 0.0,
+            "max_scaled": 0.0
+          },
+          "post_accuracy": {
+            "nrmse": 0.0,
+            "max_abs": 0.0,
+            "max_scaled": 0.0
+          },
+          "direct_energy_kjmol": 64172225.29370876,
+          "combined_request": {
+            "force_error": {
+              "nrmse": 7.326645315841516e-08,
+              "max_abs": 0.0007944107055664062,
+              "max_scaled": 0.000244140625
+            },
+            "energy_kjmol": 64172225.29370876,
+            "energy_relative_error": 0.0
+          },
+          "rebuild_checks": [
+            {
+              "snapshot": "translated",
+              "positions_sha256": "5671f7a5e0cee1073f33330d73336c9a8f2cd71cf8c0241a9b4fdd753531c092",
+              "energy_kjmol": 64172224.08699262,
+              "combined_request": {
+                "force_error": {
+                  "nrmse": 7.319547113569266e-08,
+                  "max_abs": 0.0008544921875,
+                  "max_scaled": 0.000244140625
+                },
+                "energy_kjmol": 64172224.08699262,
+                "energy_relative_error": 0.0
+              },
+              "force_error": {
+                "nrmse": 0.0,
+                "max_abs": 0.0,
+                "max_scaled": 0.0
+              },
+              "energy_relative_error": 2.3220577759074504e-16
+            },
+            {
+              "snapshot": "jittered",
+              "positions_sha256": "d1961738d64f815ceedb16d282418e9d9977c87cd90e12a9c7912014234f8367",
+              "energy_kjmol": 64172206.29531965,
+              "combined_request": {
+                "force_error": {
+                  "nrmse": 7.341992842794813e-08,
+                  "max_abs": 0.0006122589111328125,
+                  "max_scaled": 0.000274658203125
+                },
+                "energy_kjmol": 64172206.29531965,
+                "energy_relative_error": 0.0
+              },
+              "force_error": {
+                "nrmse": 0.0,
+                "max_abs": 0.0,
+                "max_scaled": 0.0
+              },
+              "energy_relative_error": 2.3220584196953905e-16
+            },
+            {
+              "snapshot": "restored",
+              "positions_sha256": "9c8cc10fb0926cba659b13231d31c22a55687d893e7f04290b20527814a6c557",
+              "energy_kjmol": 64172225.15227148,
+              "combined_request": {
+                "force_error": {
+                  "nrmse": 7.326072807422464e-08,
+                  "max_abs": 0.0007944107055664062,
+                  "max_scaled": 0.000244140625
+                },
+                "energy_kjmol": 64172225.15227148,
+                "energy_relative_error": 0.0
+              },
+              "force_error": {
+                "nrmse": 0.0,
+                "max_abs": 0.0,
+                "max_scaled": 0.0
+              },
+              "energy_relative_error": 3.4830866060408535e-16
+            }
+          ],
+          "libraries": [
+            "/home/malixian/workspace/FastPo-openmm-opt/build-accum/libOpenMMCUDA.so",
+            "/home/malixian/workspace/cuda-compat-user/usr/local/cuda-13.4/compat/libcuda.so.615.71.10",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMM.so",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMAmoeba.so",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMDrude.so",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMRPMD.so",
+            "/usr/local/cuda-12.8/targets/x86_64-linux/lib/libnvrtc.so.12.8.93"
+          ],
+          "backend_metadata": {
+            "backend": "OpenMM native PME direct force group0; reciprocal group1 excluded",
+            "openmm": "8.4"
+          },
+          "settings": {},
+          "timing_semantics": "complete direct resident-input to host float64 Nx3 API wall time; profiled runs diagnostic only",
+          "library_sha256": {
+            "/home/malixian/workspace/FastPo-openmm-opt/build-accum/libOpenMMCUDA.so": "5b07285c7f7a4e1e2a60523f2fbfa5938beb7f38c1e1449dba1e4bb60aeda76e",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMM.so": "e475f2f7332d765c863b8f6dcbd963a78c0bea7b4c3535390e4a723d94f16e4d",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMAmoeba.so": "fd00b6d625804504e40e9d811bb783be1fdcc9f3a1c81e4ecd98a0aa34fdb17e",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMDrude.so": "7cce4774e5a3dc6189ca1fa243284adc8d9b2990e2bfb492283f58963e5acb6a",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMRPMD.so": "8cf435349c5e2f0732a1dba7339cbd6ce25d7a883776171f6772aa298fd9572c"
+          },
+          "paired_force_nrmse_vs_wheel": 0.0,
+          "profile": {
+            "pair_median_ms": 2.229199,
+            "pair_p95_ms": 2.252719,
+            "pair_samples_ms": [
+              2.23592,
+              2.21608,
+              2.226,
+              2.252719,
+              2.222544,
+              2.188433,
+              2.219184,
+              2.243919,
+              2.207312,
+              2.176848,
+              2.249231,
+              2.235504,
+              2.255631,
+              2.229743,
+              2.245999,
+              2.187504,
+              2.240272,
+              2.241584,
+              2.228655,
+              2.241199,
+              2.224016,
+              2.228207,
+              2.226415,
+              2.198256,
+              2.242,
+              2.244975,
+              2.243664,
+              2.218032,
+              2.236783,
+              2.165617
+            ],
+            "kernel_work_ms": 2.5109322666666665,
+            "kernels": [
+              {
+                "kernel": "computeNonbonded",
+                "calls": 30,
+                "mean_ms": 2.2257415333333332,
+                "median_ms": 2.229199,
+                "total_ms": 66.772246
+              },
+              {
+                "kernel": "computeBondedForces",
+                "calls": 30,
+                "mean_ms": 0.1162973,
+                "median_ms": 0.1168295,
+                "total_ms": 3.488919
+              },
+              {
+                "kernel": "sortBuckets",
+                "calls": 30,
+                "mean_ms": 0.052260233333333336,
+                "median_ms": 0.052271,
+                "total_ms": 1.567807
+              },
+              {
+                "kernel": "clearThreeBuffers",
+                "calls": 30,
+                "mean_ms": 0.027879966666666665,
+                "median_ms": 0.0278715,
+                "total_ms": 0.836399
+              },
+              {
+                "kernel": "sortBoxData",
+                "calls": 30,
+                "mean_ms": 0.027285833333333332,
+                "median_ms": 0.0271675,
+                "total_ms": 0.818575
+              },
+              {
+                "kernel": "findBlockBounds",
+                "calls": 30,
+                "mean_ms": 0.022171133333333332,
+                "median_ms": 0.0220155,
+                "total_ms": 0.665134
+              },
+              {
+                "kernel": "assignElementsToBuckets2",
+                "calls": 30,
+                "mean_ms": 0.0173383,
+                "median_ms": 0.0172955,
+                "total_ms": 0.520149
+              },
+              {
+                "kernel": "computeSortKeys",
+                "calls": 30,
+                "mean_ms": 0.015798133333333332,
+                "median_ms": 0.0157435,
+                "total_ms": 0.473944
+              },
+              {
+                "kernel": "findBlocksWithInteractions",
+                "calls": 30,
+                "mean_ms": 0.0017653,
+                "median_ms": 0.00176,
+                "total_ms": 0.052959
+              },
+              {
+                "kernel": "copyDataToBuckets",
+                "calls": 30,
+                "mean_ms": 0.0017205,
+                "median_ms": 0.001728,
+                "total_ms": 0.051615
+              },
+              {
+                "kernel": "computeBucketPositions",
+                "calls": 30,
+                "mean_ms": 0.0017044666666666667,
+                "median_ms": 0.001696,
+                "total_ms": 0.051134
+              },
+              {
+                "kernel": "computeRange",
+                "calls": 30,
+                "mean_ms": 0.0009695666666666667,
+                "median_ms": 0.00096,
+                "total_ms": 0.029087000000000002
+              }
+            ],
+            "launch": [
+              [
+                528,
+                256,
+                56,
+                1024,
+                0
+              ]
+            ],
+            "semantics": "sum of kernel durations excludes memcpy/memset and CPU work; not elapsed operator latency"
+          }
+        },
+        "best": {
+          "engine": "openmm",
+          "atoms": 1060110,
+          "exceptions": 1561905,
+          "gpu_identity": "GPU-3a6d868b-775e-3236-988f-2772678876f2, NVIDIA H100 80GB HBM3, 570.211.01",
+          "fixture_sha256": "ee7251a8e602f29918d3cb1a86f92cfa3e7b229df549f832118317b3794a538d",
+          "output_shape": [
+            1060110,
+            3
+          ],
+          "output_dtype": "float64",
+          "output_units": "kJ/mol/nm",
+          "profiled": false,
+          "warmup": 60,
+          "calls": 60,
+          "samples_ms": [
+            20.49459598492831,
+            22.601351025514305,
+            18.444437067955732,
+            22.78051001485437,
+            20.065980032086372,
+            22.786289104260504,
+            18.722404027357697,
+            21.733560948632658,
+            18.39301292784512,
+            21.98413503356278,
+            19.00401304010302,
+            23.29680696129799,
+            19.21415003016591,
+            22.44783192873001,
+            18.448282964527607,
+            22.346297977492213,
+            18.39603006374091,
+            22.573017980903387,
+            18.59950996004045,
+            22.877007024362683,
+            18.410680000670254,
+            22.766513051465154,
+            18.49814399611205,
+            23.076562909409404,
+            19.117978983558714,
+            21.99221507180482,
+            18.332647974602878,
+            22.21258298959583,
+            18.427953007631004,
+            20.903603988699615,
+            17.963121994398534,
+            21.76205802243203,
+            18.292329041287303,
+            21.40621200669557,
+            17.96426496002823,
+            20.587577018886805,
+            17.976216971874237,
+            21.014743018895388,
+            18.233767012134194,
+            22.584995022043586,
+            18.7537259189412,
+            21.13452705089003,
+            18.023398937657475,
+            20.397304091602564,
+            18.044105963781476,
+            21.121775032952428,
+            17.839614069089293,
+            20.691751036792994,
+            17.81025796663016,
+            20.671008969657123,
+            17.91259297169745,
+            20.76698502060026,
+            17.76540803257376,
+            20.607620012015104,
+            17.85474002826959,
+            20.88902797549963,
+            17.680190969258547,
+            20.597369992174208,
+            17.712099943310022,
+            20.90199396479875
+          ],
+          "median_ms": 20.445950038265437,
+          "p95_ms": 22.877007024362683,
+          "validation_only": false,
+          "reference_accuracy": {
+            "nrmse": 0.0,
+            "max_abs": 0.0,
+            "max_scaled": 0.0
+          },
+          "post_accuracy": {
+            "nrmse": 0.0,
+            "max_abs": 0.0,
+            "max_scaled": 0.0
+          },
+          "direct_energy_kjmol": 64172225.29370879,
+          "combined_request": {
+            "force_error": {
+              "nrmse": 7.326645315841516e-08,
+              "max_abs": 0.0007944107055664062,
+              "max_scaled": 0.000244140625
+            },
+            "energy_kjmol": 64172225.29370879,
+            "energy_relative_error": 0.0
+          },
+          "rebuild_checks": [
+            {
+              "snapshot": "translated",
+              "positions_sha256": "5671f7a5e0cee1073f33330d73336c9a8f2cd71cf8c0241a9b4fdd753531c092",
+              "energy_kjmol": 64172224.086992644,
+              "combined_request": {
+                "force_error": {
+                  "nrmse": 7.319547113569266e-08,
+                  "max_abs": 0.0008544921875,
+                  "max_scaled": 0.000244140625
+                },
+                "energy_kjmol": 64172224.086992644,
+                "energy_relative_error": 0.0
+              },
+              "force_error": {
+                "nrmse": 0.0,
+                "max_abs": 0.0,
+                "max_scaled": 0.0
+              },
+              "energy_relative_error": 5.805144439768626e-16
+            },
+            {
+              "snapshot": "jittered",
+              "positions_sha256": "d1961738d64f815ceedb16d282418e9d9977c87cd90e12a9c7912014234f8367",
+              "energy_kjmol": 64172206.295319654,
+              "combined_request": {
+                "force_error": {
+                  "nrmse": 7.341992842794813e-08,
+                  "max_abs": 0.0006122589111328125,
+                  "max_scaled": 0.000274658203125
+                },
+                "energy_kjmol": 64172206.295319654,
+                "energy_relative_error": 0.0
+              },
+              "force_error": {
+                "nrmse": 0.0,
+                "max_abs": 0.0,
+                "max_scaled": 0.0
+              },
+              "energy_relative_error": 1.1610292098476953e-16
+            },
+            {
+              "snapshot": "restored",
+              "positions_sha256": "9c8cc10fb0926cba659b13231d31c22a55687d893e7f04290b20527814a6c557",
+              "energy_kjmol": 64172225.15227147,
+              "combined_request": {
+                "force_error": {
+                  "nrmse": 7.326072807422464e-08,
+                  "max_abs": 0.0007944107055664062,
+                  "max_scaled": 0.000244140625
+                },
+                "energy_kjmol": 64172225.15227147,
+                "energy_relative_error": 0.0
+              },
+              "force_error": {
+                "nrmse": 0.0,
+                "max_abs": 0.0,
+                "max_scaled": 0.0
+              },
+              "energy_relative_error": 4.644115474721138e-16
+            }
+          ],
+          "libraries": [
+            "/home/malixian/workspace/FastPo-openmm-opt/build-accum/libOpenMMCUDA.so",
+            "/home/malixian/workspace/cuda-compat-user/usr/local/cuda-13.4/compat/libcuda.so.615.71.10",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMM.so",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMAmoeba.so",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMDrude.so",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMRPMD.so",
+            "/usr/local/cuda-12.8/targets/x86_64-linux/lib/libnvrtc.so.12.8.93"
+          ],
+          "backend_metadata": {
+            "backend": "OpenMM native PME direct force group0; reciprocal group1 excluded",
+            "openmm": "8.4"
+          },
+          "settings": {
+            "FASTPO_FORCE_CACHE_CONFIG": "l1",
+            "FASTPO_FORCE_BLOCK_SIZE": "512"
+          },
+          "timing_semantics": "complete direct resident-input to host float64 Nx3 API wall time; profiled runs diagnostic only",
+          "library_sha256": {
+            "/home/malixian/workspace/FastPo-openmm-opt/build-accum/libOpenMMCUDA.so": "5b07285c7f7a4e1e2a60523f2fbfa5938beb7f38c1e1449dba1e4bb60aeda76e",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMM.so": "e475f2f7332d765c863b8f6dcbd963a78c0bea7b4c3535390e4a723d94f16e4d",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMAmoeba.so": "fd00b6d625804504e40e9d811bb783be1fdcc9f3a1c81e4ecd98a0aa34fdb17e",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMDrude.so": "7cce4774e5a3dc6189ca1fa243284adc8d9b2990e2bfb492283f58963e5acb6a",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMRPMD.so": "8cf435349c5e2f0732a1dba7339cbd6ce25d7a883776171f6772aa298fd9572c"
+          },
+          "paired_force_nrmse_vs_wheel": 0.0,
+          "profile": {
+            "pair_median_ms": 1.965079,
+            "pair_p95_ms": 1.99423,
+            "pair_samples_ms": [
+              1.961655,
+              1.979159,
+              1.970006,
+              1.976759,
+              1.99423,
+              1.978423,
+              1.918359,
+              1.929176,
+              1.963863,
+              1.956279,
+              1.90812,
+              1.956183,
+              1.964279,
+              1.923992,
+              1.934775,
+              1.975062,
+              1.970551,
+              1.956183,
+              1.965879,
+              1.974007,
+              1.961463,
+              1.981878,
+              1.996278,
+              1.972919,
+              1.990455,
+              1.943703,
+              1.925463,
+              1.983415,
+              1.970263,
+              1.938648
+            ],
+            "kernel_work_ms": 2.2463382999999997,
+            "kernels": [
+              {
+                "kernel": "computeNonbonded",
+                "calls": 30,
+                "mean_ms": 1.9607141666666668,
+                "median_ms": 1.965079,
+                "total_ms": 58.821425
+              },
+              {
+                "kernel": "computeBondedForces",
+                "calls": 30,
+                "mean_ms": 0.11676023333333334,
+                "median_ms": 0.1171495,
+                "total_ms": 3.502807
+              },
+              {
+                "kernel": "sortBuckets",
+                "calls": 30,
+                "mean_ms": 0.05162986666666667,
+                "median_ms": 0.051551,
+                "total_ms": 1.548896
+              },
+              {
+                "kernel": "clearThreeBuffers",
+                "calls": 30,
+                "mean_ms": 0.027934433333333335,
+                "median_ms": 0.027887500000000003,
+                "total_ms": 0.838033
+              },
+              {
+                "kernel": "sortBoxData",
+                "calls": 30,
+                "mean_ms": 0.0274939,
+                "median_ms": 0.027438999999999998,
+                "total_ms": 0.824817
+              },
+              {
+                "kernel": "findBlockBounds",
+                "calls": 30,
+                "mean_ms": 0.0225104,
+                "median_ms": 0.022511,
+                "total_ms": 0.675312
+              },
+              {
+                "kernel": "assignElementsToBuckets2",
+                "calls": 30,
+                "mean_ms": 0.017526066666666666,
+                "median_ms": 0.017568,
+                "total_ms": 0.525782
+              },
+              {
+                "kernel": "computeSortKeys",
+                "calls": 30,
+                "mean_ms": 0.0156061,
+                "median_ms": 0.0156315,
+                "total_ms": 0.468183
+              },
+              {
+                "kernel": "findBlocksWithInteractions",
+                "calls": 30,
+                "mean_ms": 0.0017568,
+                "median_ms": 0.00176,
+                "total_ms": 0.052704
+              },
+              {
+                "kernel": "copyDataToBuckets",
+                "calls": 30,
+                "mean_ms": 0.0017311333333333333,
+                "median_ms": 0.001728,
+                "total_ms": 0.051934
+              },
+              {
+                "kernel": "computeBucketPositions",
+                "calls": 30,
+                "mean_ms": 0.0017056,
+                "median_ms": 0.001696,
+                "total_ms": 0.051168
+              },
+              {
+                "kernel": "computeRange",
+                "calls": 30,
+                "mean_ms": 0.0009696,
+                "median_ms": 0.00096,
+                "total_ms": 0.029088
+              }
+            ],
+            "launch": [
+              [
+                528,
+                512,
+                56,
+                2048,
+                0
+              ]
+            ],
+            "semantics": "sum of kernel durations excludes memcpy/memset and CPU work; not elapsed operator latency"
+          }
+        },
+        "aggregate": {
+          "engine": "openmm",
+          "atoms": 1060110,
+          "exceptions": 1561905,
+          "gpu_identity": "GPU-3a6d868b-775e-3236-988f-2772678876f2, NVIDIA H100 80GB HBM3, 570.211.01",
+          "fixture_sha256": "ee7251a8e602f29918d3cb1a86f92cfa3e7b229df549f832118317b3794a538d",
+          "output_shape": [
+            1060110,
+            3
+          ],
+          "output_dtype": "float64",
+          "output_units": "kJ/mol/nm",
+          "profiled": false,
+          "warmup": 5,
+          "calls": 5,
+          "samples_ms": [
+            19.717817078344524,
+            20.743403933010995,
+            17.954691080376506,
+            22.21429196652025,
+            19.022327032871544
+          ],
+          "median_ms": 19.717817078344524,
+          "p95_ms": 22.21429196652025,
+          "validation_only": false,
+          "reference_accuracy": {
+            "nrmse": 0.0,
+            "max_abs": 0.0,
+            "max_scaled": 0.0
+          },
+          "post_accuracy": {
+            "nrmse": 0.0,
+            "max_abs": 0.0,
+            "max_scaled": 0.0
+          },
+          "direct_energy_kjmol": 64172225.29370881,
+          "combined_request": {
+            "force_error": {
+              "nrmse": 7.326645315841516e-08,
+              "max_abs": 0.0007944107055664062,
+              "max_scaled": 0.000244140625
+            },
+            "energy_kjmol": 64172225.29370881,
+            "energy_relative_error": 0.0
+          },
+          "rebuild_checks": [
+            {
+              "snapshot": "translated",
+              "positions_sha256": "5671f7a5e0cee1073f33330d73336c9a8f2cd71cf8c0241a9b4fdd753531c092",
+              "energy_kjmol": 64172224.08699262,
+              "combined_request": {
+                "force_error": {
+                  "nrmse": 7.319547113569266e-08,
+                  "max_abs": 0.0008544921875,
+                  "max_scaled": 0.000244140625
+                },
+                "energy_kjmol": 64172224.08699262,
+                "energy_relative_error": 0.0
+              },
+              "force_error": {
+                "nrmse": 0.0,
+                "max_abs": 0.0,
+                "max_scaled": 0.0
+              },
+              "energy_relative_error": 2.3220577759074504e-16
+            },
+            {
+              "snapshot": "jittered",
+              "positions_sha256": "d1961738d64f815ceedb16d282418e9d9977c87cd90e12a9c7912014234f8367",
+              "energy_kjmol": 64172206.29531962,
+              "combined_request": {
+                "force_error": {
+                  "nrmse": 7.341992842794813e-08,
+                  "max_abs": 0.0006122589111328125,
+                  "max_scaled": 0.000274658203125
+                },
+                "energy_kjmol": 64172206.29531962,
+                "energy_relative_error": 0.0
+              },
+              "force_error": {
+                "nrmse": 0.0,
+                "max_abs": 0.0,
+                "max_scaled": 0.0
+              },
+              "energy_relative_error": 6.966175259086171e-16
+            },
+            {
+              "snapshot": "restored",
+              "positions_sha256": "9c8cc10fb0926cba659b13231d31c22a55687d893e7f04290b20527814a6c557",
+              "energy_kjmol": 64172225.15227147,
+              "combined_request": {
+                "force_error": {
+                  "nrmse": 7.326072807422464e-08,
+                  "max_abs": 0.0007944107055664062,
+                  "max_scaled": 0.000244140625
+                },
+                "energy_kjmol": 64172225.15227147,
+                "energy_relative_error": 0.0
+              },
+              "force_error": {
+                "nrmse": 0.0,
+                "max_abs": 0.0,
+                "max_scaled": 0.0
+              },
+              "energy_relative_error": 4.644115474721138e-16
+            }
+          ],
+          "libraries": [
+            "/home/malixian/workspace/FastPo-openmm-opt/build-accum/libOpenMMCUDA.so",
+            "/home/malixian/workspace/cuda-compat-user/usr/local/cuda-13.4/compat/libcuda.so.615.71.10",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMM.so",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMAmoeba.so",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMDrude.so",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMRPMD.so",
+            "/usr/local/cuda-12.8/targets/x86_64-linux/lib/libnvrtc.so.12.8.93"
+          ],
+          "backend_metadata": {
+            "backend": "OpenMM native PME direct force group0; reciprocal group1 excluded",
+            "openmm": "8.4"
+          },
+          "settings": {
+            "FASTPO_FORCE_CACHE_CONFIG": "l1",
+            "FASTPO_FORCE_BLOCK_SIZE": "512",
+            "FASTPO_FORCE_ACCUMULATE_TARGET": "1"
+          },
+          "timing_semantics": "complete direct resident-input to host float64 Nx3 API wall time; profiled runs diagnostic only",
+          "library_sha256": {
+            "/home/malixian/workspace/FastPo-openmm-opt/build-accum/libOpenMMCUDA.so": "5b07285c7f7a4e1e2a60523f2fbfa5938beb7f38c1e1449dba1e4bb60aeda76e",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMM.so": "e475f2f7332d765c863b8f6dcbd963a78c0bea7b4c3535390e4a723d94f16e4d",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMAmoeba.so": "fd00b6d625804504e40e9d811bb783be1fdcc9f3a1c81e4ecd98a0aa34fdb17e",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMDrude.so": "7cce4774e5a3dc6189ca1fa243284adc8d9b2990e2bfb492283f58963e5acb6a",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMRPMD.so": "8cf435349c5e2f0732a1dba7339cbd6ce25d7a883776171f6772aa298fd9572c"
+          },
+          "paired_force_nrmse_vs_wheel": 0.0
+        },
+        "cupo": {
+          "engine": "cupo",
+          "atoms": 1060110,
+          "exceptions": 1561905,
+          "gpu_identity": "GPU-3a6d868b-775e-3236-988f-2772678876f2, NVIDIA H100 80GB HBM3, 570.211.01",
+          "fixture_sha256": "ee7251a8e602f29918d3cb1a86f92cfa3e7b229df549f832118317b3794a538d",
+          "output_shape": [
+            1060110,
+            3
+          ],
+          "output_dtype": "float64",
+          "output_units": "kJ/mol/nm",
+          "profiled": false,
+          "warmup": 60,
+          "calls": 60,
+          "samples_ms": [
+            13.568756985478103,
+            15.933808987028897,
+            12.09018100053072,
+            11.805744958110154,
+            11.795104946941137,
+            12.185328989289701,
+            11.811000062152743,
+            9.649907005950809,
+            7.611036999151111,
+            7.624774007126689,
+            7.596047944389284,
+            7.688869955018163,
+            7.605235907249153,
+            7.658231072127819,
+            7.644413039088249,
+            7.653650012798607,
+            7.664313074201345,
+            7.604770944453776,
+            7.600621087476611,
+            7.695180014707148,
+            7.586781983263791,
+            7.607972016558051,
+            7.585393963381648,
+            7.617997005581856,
+            7.623404962942004,
+            7.601279998198152,
+            7.626123959198594,
+            7.619768031872809,
+            7.592495065182447,
+            7.606524974107742,
+            7.574786897748709,
+            7.60264100972563,
+            7.582110003568232,
+            7.590165943838656,
+            7.5911200838163495,
+            7.596145966090262,
+            7.60383706074208,
+            7.615441107191145,
+            7.596721057780087,
+            7.618815056048334,
+            7.611089968122542,
+            7.609663065522909,
+            7.594806025736034,
+            7.576082018204033,
+            7.59401498362422,
+            7.597921066917479,
+            7.593457004986703,
+            7.672650972381234,
+            7.681839982979,
+            7.678598980419338,
+            7.589465007185936,
+            7.594131049700081,
+            7.616605958901346,
+            7.587820990011096,
+            7.617211085744202,
+            7.61312001850456,
+            7.599742966704071,
+            7.669688086025417,
+            7.61430396232754,
+            7.617588038556278
+          ],
+          "median_ms": 7.612104993313551,
+          "p95_ms": 12.185328989289701,
+          "validation_only": false,
+          "reference_accuracy": {
+            "nrmse": 5.782665571756564e-06,
+            "max_abs": 0.33381714206188917,
+            "max_scaled": 0.03817160171456635
+          },
+          "post_accuracy": {
+            "nrmse": 5.782665571756564e-06,
+            "max_abs": 0.33381714206188917,
+            "max_scaled": 0.03817160171456635
+          },
+          "direct_energy_kjmol": null,
+          "combined_request": null,
+          "rebuild_checks": [],
+          "libraries": [
+            "/home/malixian/workspace/cuda-compat-user/usr/local/cuda-13.4/compat/libcuda.so.615.71.10",
+            "/public-data/malixian/npt-benchmark/env/targets/x86_64-linux/lib/libnvrtc.so.13.4.92"
+          ],
+          "backend_metadata": {
+            "backend": "cuPotential standalone standard Ewald direct C API, independent direct-only tuning",
+            "library_path": "/public-data/malixian/npt-benchmark/env/lib/python3.1/site-packages/nv_openmm_plugin/lib/libcupo.so.0.3",
+            "library_sha256": "471726f73edf597face70d314ad4d702a4d2de004110abe7ba9c89dfd282dd3e",
+            "pair_abi": 6,
+            "direct_abi": 9,
+            "box_safety_factor": 1.0,
+            "cutoff_nm": 0.8999999761581421,
+            "alpha_policy": 2.920289949448449,
+            "fixture_alpha_float32": 2.920289993286133,
+            "physical_exception_count": 295020,
+            "physical_exceptions_periodic": false,
+            "reciprocal_exclusion_correction": true,
+            "output": "host float64 Nx3 in original atom order; device intermediate fixed64 SoA"
+          },
+          "settings": {},
+          "timing_semantics": "complete direct resident-input to host float64 Nx3 API wall time; profiled runs diagnostic only",
+          "library_sha256": {},
+          "paired_force_nrmse_vs_wheel": 5.782665571756564e-06,
+          "profile": {
+            "pair_median_ms": 1.0400755,
+            "pair_p95_ms": 1.040971,
+            "pair_samples_ms": [
+              1.040427,
+              1.04078,
+              1.040075,
+              1.040971,
+              1.040396,
+              1.039659,
+              1.040907,
+              1.04078,
+              1.040683,
+              1.041227,
+              1.040427,
+              1.040107,
+              1.039627,
+              1.03998,
+              1.040523,
+              1.039371,
+              1.040203,
+              1.040075,
+              1.039851,
+              1.039564,
+              1.039531,
+              1.039819,
+              1.039884,
+              1.039371,
+              1.039563,
+              1.0395,
+              1.040076,
+              1.040139,
+              1.040556,
+              1.039851
+            ],
+            "kernel_work_ms": 1.2127203999999998,
+            "kernels": [
+              {
+                "kernel": "void ca_piece_352_force::piece_list_force<CaEwald, DsGeom<cupo::OrthoLattice>, (int)0, (int)64>(int, const float *, const float4 *, const CaPieceTraits<T1>::Source *, T1::Split, const unsigned int *, CaPieceTraits<T1>::Force *, bool, int)",
+                "calls": 30,
+                "mean_ms": 1.0401307666666666,
+                "median_ms": 1.0400755,
+                "total_ms": 31.203923
+              },
+              {
+                "kernel": "void cuda_exclusion_cancel_windows<CaEwald, DsGeom<cupo::OrthoLattice>, (bool)0, (bool)1, (bool)0>(int, const float *, const float4 *, const cupo::LJPayload *, T1::Split, const int4 *, const unsigned int *, bool, int, const unsigned int *, int *, unsigned long long *, int, int, const int *, const unsigned int *)",
+                "calls": 30,
+                "mean_ms": 0.08016163333333333,
+                "median_ms": 0.08012649999999999,
+                "total_ms": 2.404849
+              },
+              {
+                "kernel": "void cuda_matrix_rowsort<<unnamed>::PairRecordPack<(bool)1, unsigned char>, CellGeom<cupo::OrthoLattice>>(int, unsigned int *, unsigned char *, unsigned int *, unsigned int *, float, const float *, const float *, const void *, unsigned long, float4 *, T1, unsigned int *, unsigned int *, const unsigned int *, unsigned int *)",
+                "calls": 30,
+                "mean_ms": 0.03981693333333333,
+                "median_ms": 0.039775000000000005,
+                "total_ms": 1.194508
+              },
+              {
+                "kernel": "cuda_unsort_force_to_fixed64(int, int, int, float, float, const unsigned int *, const int *, unsigned long long *)",
+                "calls": 30,
+                "mean_ms": 0.025273133333333333,
+                "median_ms": 0.025168000000000003,
+                "total_ms": 0.758194
+              },
+              {
+                "kernel": "void cuda_matrix_migrate<CellGeom<cupo::OrthoLattice>>(int, int, float, const unsigned char *, const float *, const float *, int, unsigned int *, unsigned char *, unsigned int *, unsigned int *, unsigned int *, float *)",
+                "calls": 30,
+                "mean_ms": 0.016421966666666666,
+                "median_ms": 0.0163675,
+                "total_ms": 0.492659
+              },
+              {
+                "kernel": "void grouped_bonded::evaluate<float, float4, (bool)1, (bool)0, (bool)0>(const grouped_bonded::Batch *, const int *, const grouped_bonded::Record<T1> *, const grouped_bonded::Record<T1> *, const grouped_bonded::Record<T1> *, const grouped_bonded::Record<T1> *, const T2 *, const double *, long *, int, double *, unsigned int)",
+                "calls": 30,
+                "mean_ms": 0.010915966666666667,
+                "median_ms": 0.0108635,
+                "total_ms": 0.327479
+              }
+            ],
+            "launch": [
+              [
+                13600,
+                512,
+                64,
+                240,
+                48640
+              ]
+            ],
+            "semantics": "sum of kernel durations excludes memcpy/memset and CPU work; not elapsed operator latency"
+          }
+        }
+      },
+      "kernel_speedup": 1.1344068101078888,
+      "api_speedup": 1.0053821634796187
+    },
+    {
+      "cells": 90,
+      "atoms": 2120220,
+      "fixture_sha256": "0ce1be260b86f73bd677f7a943cc8389950d7e43d188fed833ac8b36c44df843",
+      "backends": {
+        "wheel": {
+          "engine": "openmm",
+          "atoms": 2120220,
+          "exceptions": 3123810,
+          "gpu_identity": "GPU-3a6d868b-775e-3236-988f-2772678876f2, NVIDIA H100 80GB HBM3, 570.211.01",
+          "fixture_sha256": "0ce1be260b86f73bd677f7a943cc8389950d7e43d188fed833ac8b36c44df843",
+          "output_shape": [
+            2120220,
+            3
+          ],
+          "output_dtype": "float64",
+          "output_units": "kJ/mol/nm",
+          "profiled": false,
+          "warmup": 60,
+          "calls": 60,
+          "samples_ms": [
+            53.025585948489606,
+            45.15778797212988,
+            49.23538397997618,
+            43.499950086697936,
+            43.55187399778515,
+            42.331058997660875,
+            42.58755606133491,
+            42.28322091512382,
+            42.37761197146028,
+            42.53591503947973,
+            42.848433018662035,
+            42.826651013456285,
+            43.125845957547426,
+            42.377109988592565,
+            44.35243096668273,
+            43.40713704004884,
+            42.442078003659844,
+            42.354625067673624,
+            42.815429042093456,
+            42.63332602567971,
+            42.83101297914982,
+            42.49851102940738,
+            42.72251995280385,
+            42.097245110198855,
+            42.46923991013318,
+            43.30211807973683,
+            42.741889017634094,
+            42.30519803240895,
+            43.131871963851154,
+            42.59608394932002,
+            43.03447401616722,
+            42.628627037629485,
+            42.81162691768259,
+            42.08499996457249,
+            42.32837201561779,
+            42.37282101530582,
+            43.30534709151834,
+            42.63165092561394,
+            42.66945505514741,
+            42.23892791196704,
+            42.481184005737305,
+            42.09029406774789,
+            42.13531198911369,
+            42.53208904992789,
+            42.496951995417476,
+            43.72071800753474,
+            43.005518964491785,
+            42.03448898624629,
+            42.54098096862435,
+            42.18812205363065,
+            44.458000105805695,
+            44.39681791700423,
+            44.66456000227481,
+            43.51231805048883,
+            43.76434499863535,
+            43.253696989268064,
+            43.36552100721747,
+            42.87276102695614,
+            42.629428091458976,
+            42.39677602890879
+          ],
+          "median_ms": 42.65139054041356,
+          "p95_ms": 45.15778797212988,
+          "validation_only": false,
+          "reference_accuracy": {
+            "nrmse": 0.0,
+            "max_abs": 0.0,
+            "max_scaled": 0.0
+          },
+          "post_accuracy": {
+            "nrmse": 0.0,
+            "max_abs": 0.0,
+            "max_scaled": 0.0
+          },
+          "direct_energy_kjmol": 128344446.97519946,
+          "combined_request": {
+            "force_error": {
+              "nrmse": 7.333306624603268e-08,
+              "max_abs": 0.0008544921875,
+              "max_scaled": 0.000213623046875
+            },
+            "energy_kjmol": 128344446.97519946,
+            "energy_relative_error": 0.0
+          },
+          "rebuild_checks": [
+            {
+              "snapshot": "translated",
+              "positions_sha256": "47d0d1c7e93824728fdd5ec842af0c1a24a914458239615b0ff71d67072d41ff",
+              "energy_kjmol": 128344446.48099206,
+              "combined_request": {
+                "force_error": {
+                  "nrmse": 7.334310862121658e-08,
+                  "max_abs": 0.0008544921875,
+                  "max_scaled": 0.0002593994140625
+                },
+                "energy_kjmol": 128344446.48099206,
+                "energy_relative_error": 0.0
+              }
+            },
+            {
+              "snapshot": "jittered",
+              "positions_sha256": "1314407a20c04fd553adb07fd735a17e8e53335e47e769fe9055214761f51c7c",
+              "energy_kjmol": 128344447.4929479,
+              "combined_request": {
+                "force_error": {
+                  "nrmse": 7.350887048652803e-08,
+                  "max_abs": 0.0007023811340332031,
+                  "max_scaled": 0.00035858154296875
+                },
+                "energy_kjmol": 128344447.4929479,
+                "energy_relative_error": 0.0
+              }
+            },
+            {
+              "snapshot": "restored",
+              "positions_sha256": "5c5799001be014d89c1352255cdb5ca2ea6c91ccb484c92ab7eb0643c4759d56",
+              "energy_kjmol": 128344446.88384101,
+              "combined_request": {
+                "force_error": {
+                  "nrmse": 7.331732914261656e-08,
+                  "max_abs": 0.0008544921875,
+                  "max_scaled": 0.000213623046875
+                },
+                "energy_kjmol": 128344446.88384101,
+                "energy_relative_error": 0.0
+              }
+            }
+          ],
+          "libraries": [
+            "/home/malixian/workspace/cuda-compat-user/usr/local/cuda-13.4/compat/libcuda.so.615.71.10",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMM.so",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMAmoeba.so",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMDrude.so",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMRPMD.so",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMAmoebaCUDA.so",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMAmoebaOpenCL.so",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMAmoebaReference.so",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMCPU.so",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMCUDA.so",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMDrudeCUDA.so",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMDrudeOpenCL.so",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMDrudeReference.so",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMOpenCL.so",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMPME.so",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMRPMDCUDA.so",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMRPMDOpenCL.so",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMRPMDReference.so",
+            "/public-data/malixian/npt-benchmark/env/targets/x86_64-linux/lib/libnvrtc.so.13.4.92"
+          ],
+          "backend_metadata": {
+            "backend": "OpenMM native PME direct force group0; reciprocal group1 excluded",
+            "openmm": "8.4"
+          },
+          "settings": {},
+          "timing_semantics": "complete direct resident-input to host float64 Nx3 API wall time; profiled runs diagnostic only",
+          "library_sha256": {
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMM.so": "e475f2f7332d765c863b8f6dcbd963a78c0bea7b4c3535390e4a723d94f16e4d",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMAmoeba.so": "fd00b6d625804504e40e9d811bb783be1fdcc9f3a1c81e4ecd98a0aa34fdb17e",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMDrude.so": "7cce4774e5a3dc6189ca1fa243284adc8d9b2990e2bfb492283f58963e5acb6a",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMRPMD.so": "8cf435349c5e2f0732a1dba7339cbd6ce25d7a883776171f6772aa298fd9572c",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMAmoebaCUDA.so": "b51efb6fbc139508dcb5abc5e03c8b778cd2697addd15e89afcc2af501c2704a",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMAmoebaOpenCL.so": "0bccfbd9014e78703100263acde51078621a6b589b6ab1db1a8ffac3d3a0fd19",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMAmoebaReference.so": "d16a04ba6272faad825c90a47dc805077bc506d1ad25bda275f1537fcbb2fde3",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMCPU.so": "d4f664b5f52ad53f82e1984815cd871ccd593781220228ef25f5397cebeb3b7e",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMCUDA.so": "50fd384e50330ecc9026a8ebda2b0bdbbc9cf56a988f478af52324305283147e",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMDrudeCUDA.so": "259885d124b7055413d776caa1c42dd27a748264954f38e2a4b3420cab0c1455",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMDrudeOpenCL.so": "7288f2aef219119143f89d9fff4259371877ed98287148b61c0c083fe3f32a77",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMDrudeReference.so": "b5ef301baa4a1425f6474d4e28c7a249a17d1a4f375ced83445ea02040a95f76",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMOpenCL.so": "54759da1bf38285e0f749d551592c7ad2bc151da5f1874afc7fa1f5a66bbaf43",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMPME.so": "7234991250dee5b6e8c9eb086d665498f1be4bdd907733cfe0ff8247e425e000",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMRPMDCUDA.so": "3eacbb2342faf120ec2eaeb5b52ecbb7fb933200839d0bec1d09de9755040617",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMRPMDOpenCL.so": "1e5a9fefebe13d96548d95e7d1fb236ab5177597bbfe6c0af2810a83fd8710e2",
+            "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMRPMDReference.so": "d7d38bb885ef355f0c4cf38e4346bfb80d6a8da5f2f9a1059fcbbbed24e86f38"
+          },
+          "paired_force_nrmse_vs_wheel": 0.0
+        },
+        "default": {
+          "engine": "openmm",
+          "atoms": 2120220,
+          "exceptions": 3123810,
+          "gpu_identity": "GPU-3a6d868b-775e-3236-988f-2772678876f2, NVIDIA H100 80GB HBM3, 570.211.01",
+          "fixture_sha256": "0ce1be260b86f73bd677f7a943cc8389950d7e43d188fed833ac8b36c44df843",
+          "output_shape": [
+            2120220,
+            3
+          ],
+          "output_dtype": "float64",
+          "output_units": "kJ/mol/nm",
+          "profiled": false,
+          "warmup": 60,
+          "calls": 60,
+          "samples_ms": [
+            54.381562978960574,
+            46.55248101335019,
+            50.36689096596092,
+            45.014078030362725,
+            44.085648958571255,
+            44.04035094194114,
+            43.97954803425819,
+            43.7381750671193,
+            43.84814202785492,
+            43.81215001922101,
+            43.56432508211583,
+            44.1758589586243,
+            43.83356298785657,
+            43.85310900397599,
+            44.53108401503414,
+            44.98262703418732,
+            44.07396598253399,
+            43.850974063389,
+            43.89235901180655,
+            44.36117399018258,
+            43.877187999896705,
+            44.694870011880994,
+            43.91951998695731,
+            44.47325901128352,
+            43.57518593315035,
+            43.625101912766695,
+            43.84699498768896,
+            44.469457934610546,
+            44.93274295236915,
+            43.84919302538037,
+            43.73470495920628,
+            43.93674503080547,
+            43.72786299791187,
+            43.818118050694466,
+            43.56588399969041,
+            43.975673033855855,
+            43.86140499264002,
+            43.68051094934344,
+            43.780643958598375,
+            43.69741294067353,
+            43.79379190504551,
+            47.32478898949921,
+            45.80906592309475,
+            46.029967023059726,
+            44.52772601507604,
+            44.98038406018168,
+            44.265870936214924,
+            54.363557952456176,
+            44.29360607173294,
+            43.526710011065006,
+            44.05853198841214,
+            44.516292051412165,
+            43.835808988660574,
+            44.18633796740323,
+            44.31105998810381,
+            44.06902997288853,
+            44.254043023101985,
+            44.20795803889632,
+            44.31100899819285,
+            43.963836040347815
+          ],
+          "median_ms": 44.04944146517664,
+          "p95_ms": 50.36689096596092,
+          "validation_only": false,
+          "reference_accuracy": {
+            "nrmse": 0.0,
+            "max_abs": 0.0,
+            "max_scaled": 0.0
+          },
+          "post_accuracy": {
+            "nrmse": 0.0,
+            "max_abs": 0.0,
+            "max_scaled": 0.0
+          },
+          "direct_energy_kjmol": 128344446.97519943,
+          "combined_request": {
+            "force_error": {
+              "nrmse": 7.333306624603268e-08,
+              "max_abs": 0.0008544921875,
+              "max_scaled": 0.000213623046875
+            },
+            "energy_kjmol": 128344446.97519943,
+            "energy_relative_error": 0.0
+          },
+          "rebuild_checks": [
+            {
+              "snapshot": "translated",
+              "positions_sha256": "47d0d1c7e93824728fdd5ec842af0c1a24a914458239615b0ff71d67072d41ff",
+              "energy_kjmol": 128344446.48099208,
+              "combined_request": {
+                "force_error": {
+                  "nrmse": 7.334310862121658e-08,
+                  "max_abs": 0.0008544921875,
+                  "max_scaled": 0.0002593994140625
+                },
+                "energy_kjmol": 128344446.48099208,
+                "energy_relative_error": 0.0
+              },
+              "force_error": {
+                "nrmse": 0.0,
+                "max_abs": 0.0,
+                "max_scaled": 0.0
+              },
+              "energy_relative_error": 1.1610289032688712e-16
+            },
+            {
+              "snapshot": "jittered",
+              "positions_sha256": "1314407a20c04fd553adb07fd735a17e8e53335e47e769fe9055214761f51c7c",
+              "energy_kjmol": 128344447.49294794,
+              "combined_request": {
+                "force_error": {
+                  "nrmse": 7.350887048652803e-08,
+                  "max_abs": 0.0007023811340332031,
+                  "max_scaled": 0.00035858154296875
+                },
+                "energy_kjmol": 128344447.49294794,
+                "energy_relative_error": 0.0
+              },
+              "force_error": {
+                "nrmse": 0.0,
+                "max_abs": 0.0,
+                "max_scaled": 0.0
+              },
+              "energy_relative_error": 2.3220577882290426e-16
+            },
+            {
+              "snapshot": "restored",
+              "positions_sha256": "5c5799001be014d89c1352255cdb5ca2ea6c91ccb484c92ab7eb0643c4759d56",
+              "energy_kjmol": 128344446.88384102,
+              "combined_request": {
+                "force_error": {
+                  "nrmse": 7.331732914261656e-08,
+                  "max_abs": 0.0008544921875,
+                  "max_scaled": 0.000213623046875
+                },
+                "energy_kjmol": 128344446.88384102,
+                "energy_relative_error": 0.0
+              },
+              "force_error": {
+                "nrmse": 0.0,
+                "max_abs": 0.0,
+                "max_scaled": 0.0
+              },
+              "energy_relative_error": 1.161028899624621e-16
+            }
+          ],
+          "libraries": [
+            "/home/malixian/workspace/FastPo-openmm-opt/build-accum/libOpenMMCUDA.so",
+            "/home/malixian/workspace/cuda-compat-user/usr/local/cuda-13.4/compat/libcuda.so.615.71.10",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMM.so",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMAmoeba.so",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMDrude.so",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMRPMD.so",
+            "/usr/local/cuda-12.8/targets/x86_64-linux/lib/libnvrtc.so.12.8.93"
+          ],
+          "backend_metadata": {
+            "backend": "OpenMM native PME direct force group0; reciprocal group1 excluded",
+            "openmm": "8.4"
+          },
+          "settings": {},
+          "timing_semantics": "complete direct resident-input to host float64 Nx3 API wall time; profiled runs diagnostic only",
+          "library_sha256": {
+            "/home/malixian/workspace/FastPo-openmm-opt/build-accum/libOpenMMCUDA.so": "5b07285c7f7a4e1e2a60523f2fbfa5938beb7f38c1e1449dba1e4bb60aeda76e",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMM.so": "e475f2f7332d765c863b8f6dcbd963a78c0bea7b4c3535390e4a723d94f16e4d",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMAmoeba.so": "fd00b6d625804504e40e9d811bb783be1fdcc9f3a1c81e4ecd98a0aa34fdb17e",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMDrude.so": "7cce4774e5a3dc6189ca1fa243284adc8d9b2990e2bfb492283f58963e5acb6a",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMRPMD.so": "8cf435349c5e2f0732a1dba7339cbd6ce25d7a883776171f6772aa298fd9572c"
+          },
+          "paired_force_nrmse_vs_wheel": 0.0,
+          "profile": {
+            "pair_median_ms": 5.590811,
+            "pair_p95_ms": 5.65897,
+            "pair_samples_ms": [
+              5.536988,
+              5.513693,
+              5.640154,
+              5.514621,
+              5.500477,
+              5.593595,
+              5.581564,
+              5.518877,
+              5.619098,
+              5.63289,
+              5.65609,
+              5.495325,
+              5.557692,
+              5.591547,
+              5.610491,
+              5.551068,
+              5.615835,
+              5.584283,
+              5.65897,
+              5.644603,
+              5.664921,
+              5.651898,
+              5.653051,
+              5.657434,
+              5.585723,
+              5.600859,
+              5.516477,
+              5.554588,
+              5.564443,
+              5.590075
+            ],
+            "kernel_work_ms": 6.107421566666667,
+            "kernels": [
+              {
+                "kernel": "computeNonbonded",
+                "calls": 30,
+                "mean_ms": 5.588577666666667,
+                "median_ms": 5.590811,
+                "total_ms": 167.65733
+              },
+              {
+                "kernel": "computeBondedForces",
+                "calls": 30,
+                "mean_ms": 0.2298091,
+                "median_ms": 0.229788,
+                "total_ms": 6.894273
+              },
+              {
+                "kernel": "sortBuckets",
+                "calls": 30,
+                "mean_ms": 0.09226286666666667,
+                "median_ms": 0.092191,
+                "total_ms": 2.767886
+              },
+              {
+                "kernel": "clearThreeBuffers",
+                "calls": 30,
+                "mean_ms": 0.054988866666666664,
+                "median_ms": 0.054991,
+                "total_ms": 1.649666
+              },
+              {
+                "kernel": "sortBoxData",
+                "calls": 30,
+                "mean_ms": 0.049598133333333336,
+                "median_ms": 0.049583,
+                "total_ms": 1.487944
+              },
+              {
+                "kernel": "findBlockBounds",
+                "calls": 30,
+                "mean_ms": 0.04370586666666667,
+                "median_ms": 0.043663,
+                "total_ms": 1.311176
+              },
+              {
+                "kernel": "computeSortKeys",
+                "calls": 30,
+                "mean_ms": 0.0239505,
+                "median_ms": 0.024015,
+                "total_ms": 0.718515
+              },
+              {
+                "kernel": "assignElementsToBuckets2",
+                "calls": 30,
+                "mean_ms": 0.017496166666666667,
+                "median_ms": 0.017472,
+                "total_ms": 0.524885
+              },
+              {
+                "kernel": "copyDataToBuckets",
+                "calls": 30,
+                "mean_ms": 0.0021791,
+                "median_ms": 0.002176,
+                "total_ms": 0.065373
+              },
+              {
+                "kernel": "computeBucketPositions",
+                "calls": 30,
+                "mean_ms": 0.0020874666666666664,
+                "median_ms": 0.00208,
+                "total_ms": 0.062624
+              },
+              {
+                "kernel": "findBlocksWithInteractions",
+                "calls": 30,
+                "mean_ms": 0.0017994333333333334,
+                "median_ms": 0.001792,
+                "total_ms": 0.053983
+              },
+              {
+                "kernel": "computeRange",
+                "calls": 30,
+                "mean_ms": 0.0009664,
+                "median_ms": 0.00096,
+                "total_ms": 0.028992
+              }
+            ],
+            "launch": [
+              [
+                528,
+                256,
+                56,
+                1024,
+                0
+              ]
+            ],
+            "semantics": "sum of kernel durations excludes memcpy/memset and CPU work; not elapsed operator latency"
+          }
+        },
+        "best": {
+          "engine": "openmm",
+          "atoms": 2120220,
+          "exceptions": 3123810,
+          "gpu_identity": "GPU-3a6d868b-775e-3236-988f-2772678876f2, NVIDIA H100 80GB HBM3, 570.211.01",
+          "fixture_sha256": "0ce1be260b86f73bd677f7a943cc8389950d7e43d188fed833ac8b36c44df843",
+          "output_shape": [
+            2120220,
+            3
+          ],
+          "output_dtype": "float64",
+          "output_units": "kJ/mol/nm",
+          "profiled": false,
+          "warmup": 60,
+          "calls": 60,
+          "samples_ms": [
+            53.66537696681917,
+            46.68713302817196,
+            50.24505697656423,
+            44.99750700779259,
+            44.0235739806667,
+            43.54568396229297,
+            43.87006699107587,
+            43.551873066462576,
+            44.43271190393716,
+            43.81094092968851,
+            43.739891960285604,
+            43.10433496721089,
+            43.62159199081361,
+            43.15790603868663,
+            43.42746897600591,
+            43.25607791543007,
+            43.406855897046626,
+            43.334552901797,
+            43.37803495582193,
+            43.02303190343082,
+            43.309326050803065,
+            43.30389900133014,
+            43.56535302940756,
+            43.318500043824315,
+            43.248099042102695,
+            43.12200006097555,
+            43.577232980169356,
+            42.98109794035554,
+            43.61656692344695,
+            42.96924697700888,
+            45.19699211232364,
+            45.35269702319056,
+            45.28837592806667,
+            46.469188993796706,
+            46.31209291983396,
+            45.200249063782394,
+            45.29677703976631,
+            45.628134976141155,
+            46.97037406731397,
+            47.97346703708172,
+            46.18755495175719,
+            46.79557797499001,
+            43.97488199174404,
+            44.41879200749099,
+            45.98927206825465,
+            44.678305042907596,
+            45.82705395296216,
+            45.48781900666654,
+            45.65811005886644,
+            46.55934404581785,
+            45.408567995764315,
+            44.44640898145735,
+            47.02297202311456,
+            45.144014060497284,
+            44.84476300422102,
+            44.293640996329486,
+            43.81628008559346,
+            44.61413808166981,
+            44.34090596623719,
+            45.32502999063581
+          ],
+          "median_ms": 44.42575195571408,
+          "p95_ms": 47.97346703708172,
+          "validation_only": false,
+          "reference_accuracy": {
+            "nrmse": 0.0,
+            "max_abs": 0.0,
+            "max_scaled": 0.0
+          },
+          "post_accuracy": {
+            "nrmse": 0.0,
+            "max_abs": 0.0,
+            "max_scaled": 0.0
+          },
+          "direct_energy_kjmol": 128344446.97519939,
+          "combined_request": {
+            "force_error": {
+              "nrmse": 7.333306624603268e-08,
+              "max_abs": 0.0008544921875,
+              "max_scaled": 0.000213623046875
+            },
+            "energy_kjmol": 128344446.97519939,
+            "energy_relative_error": 0.0
+          },
+          "rebuild_checks": [
+            {
+              "snapshot": "translated",
+              "positions_sha256": "47d0d1c7e93824728fdd5ec842af0c1a24a914458239615b0ff71d67072d41ff",
+              "energy_kjmol": 128344446.4809921,
+              "combined_request": {
+                "force_error": {
+                  "nrmse": 7.334310862121658e-08,
+                  "max_abs": 0.0008544921875,
+                  "max_scaled": 0.0002593994140625
+                },
+                "energy_kjmol": 128344446.4809921,
+                "energy_relative_error": 0.0
+              },
+              "force_error": {
+                "nrmse": 0.0,
+                "max_abs": 0.0,
+                "max_scaled": 0.0
+              },
+              "energy_relative_error": 2.3220578065377424e-16
+            },
+            {
+              "snapshot": "jittered",
+              "positions_sha256": "1314407a20c04fd553adb07fd735a17e8e53335e47e769fe9055214761f51c7c",
+              "energy_kjmol": 128344447.49294795,
+              "combined_request": {
+                "force_error": {
+                  "nrmse": 7.350887048652803e-08,
+                  "max_abs": 0.0007023811340332031,
+                  "max_scaled": 0.00035858154296875
+                },
+                "energy_kjmol": 128344447.49294795,
+                "energy_relative_error": 0.0
+              },
+              "force_error": {
+                "nrmse": 0.0,
+                "max_abs": 0.0,
+                "max_scaled": 0.0
+              },
+              "energy_relative_error": 3.483086682343564e-16
+            },
+            {
+              "snapshot": "restored",
+              "positions_sha256": "5c5799001be014d89c1352255cdb5ca2ea6c91ccb484c92ab7eb0643c4759d56",
+              "energy_kjmol": 128344446.88384096,
+              "combined_request": {
+                "force_error": {
+                  "nrmse": 7.331732914261656e-08,
+                  "max_abs": 0.0008544921875,
+                  "max_scaled": 0.000213623046875
+                },
+                "energy_kjmol": 128344446.88384096,
+                "energy_relative_error": 0.0
+              },
+              "force_error": {
+                "nrmse": 0.0,
+                "max_abs": 0.0,
+                "max_scaled": 0.0
+              },
+              "energy_relative_error": 3.4830866988738634e-16
+            }
+          ],
+          "libraries": [
+            "/home/malixian/workspace/FastPo-openmm-opt/build-accum/libOpenMMCUDA.so",
+            "/home/malixian/workspace/cuda-compat-user/usr/local/cuda-13.4/compat/libcuda.so.615.71.10",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMM.so",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMAmoeba.so",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMDrude.so",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMRPMD.so",
+            "/usr/local/cuda-12.8/targets/x86_64-linux/lib/libnvrtc.so.12.8.93"
+          ],
+          "backend_metadata": {
+            "backend": "OpenMM native PME direct force group0; reciprocal group1 excluded",
+            "openmm": "8.4"
+          },
+          "settings": {
+            "FASTPO_FORCE_CACHE_CONFIG": "l1",
+            "FASTPO_FORCE_BLOCK_SIZE": "512"
+          },
+          "timing_semantics": "complete direct resident-input to host float64 Nx3 API wall time; profiled runs diagnostic only",
+          "library_sha256": {
+            "/home/malixian/workspace/FastPo-openmm-opt/build-accum/libOpenMMCUDA.so": "5b07285c7f7a4e1e2a60523f2fbfa5938beb7f38c1e1449dba1e4bb60aeda76e",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMM.so": "e475f2f7332d765c863b8f6dcbd963a78c0bea7b4c3535390e4a723d94f16e4d",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMAmoeba.so": "fd00b6d625804504e40e9d811bb783be1fdcc9f3a1c81e4ecd98a0aa34fdb17e",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMDrude.so": "7cce4774e5a3dc6189ca1fa243284adc8d9b2990e2bfb492283f58963e5acb6a",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMRPMD.so": "8cf435349c5e2f0732a1dba7339cbd6ce25d7a883776171f6772aa298fd9572c"
+          },
+          "paired_force_nrmse_vs_wheel": 0.0,
+          "profile": {
+            "pair_median_ms": 5.2196549999999995,
+            "pair_p95_ms": 5.250439,
+            "pair_samples_ms": [
+              5.241831,
+              5.218599,
+              5.236423,
+              5.227751,
+              5.276262,
+              5.220711,
+              5.205255,
+              5.217607,
+              5.195848,
+              5.250439,
+              5.226343,
+              5.196616,
+              5.241959,
+              5.202535,
+              5.176456,
+              5.193768,
+              5.231335,
+              5.185,
+              5.237991,
+              5.18308,
+              5.216648,
+              5.201864,
+              5.192487,
+              5.23124,
+              5.194344,
+              5.231111,
+              5.225767,
+              5.229223,
+              5.237095,
+              5.183431
+            ],
+            "kernel_work_ms": 5.737883166666666,
+            "kernels": [
+              {
+                "kernel": "computeNonbonded",
+                "calls": 30,
+                "mean_ms": 5.2169673,
+                "median_ms": 5.2196549999999995,
+                "total_ms": 156.509019
+              },
+              {
+                "kernel": "computeBondedForces",
+                "calls": 30,
+                "mean_ms": 0.23026383333333333,
+                "median_ms": 0.23021999999999998,
+                "total_ms": 6.907915
+              },
+              {
+                "kernel": "sortBuckets",
+                "calls": 30,
+                "mean_ms": 0.09163903333333333,
+                "median_ms": 0.091742,
+                "total_ms": 2.749171
+              },
+              {
+                "kernel": "clearThreeBuffers",
+                "calls": 30,
+                "mean_ms": 0.0556577,
+                "median_ms": 0.055551,
+                "total_ms": 1.669731
+              },
+              {
+                "kernel": "sortBoxData",
+                "calls": 30,
+                "mean_ms": 0.049495700000000004,
+                "median_ms": 0.049439,
+                "total_ms": 1.484871
+              },
+              {
+                "kernel": "findBlockBounds",
+                "calls": 30,
+                "mean_ms": 0.04377416666666667,
+                "median_ms": 0.043663,
+                "total_ms": 1.313225
+              },
+              {
+                "kernel": "computeSortKeys",
+                "calls": 30,
+                "mean_ms": 0.02244113333333333,
+                "median_ms": 0.0225275,
+                "total_ms": 0.673234
+              },
+              {
+                "kernel": "assignElementsToBuckets2",
+                "calls": 30,
+                "mean_ms": 0.020525466666666665,
+                "median_ms": 0.020543,
+                "total_ms": 0.615764
+              },
+              {
+                "kernel": "computeBucketPositions",
+                "calls": 30,
+                "mean_ms": 0.0021973,
+                "median_ms": 0.002208,
+                "total_ms": 0.06591899999999999
+              },
+              {
+                "kernel": "copyDataToBuckets",
+                "calls": 30,
+                "mean_ms": 0.002138633333333333,
+                "median_ms": 0.002144,
+                "total_ms": 0.064159
+              },
+              {
+                "kernel": "findBlocksWithInteractions",
+                "calls": 30,
+                "mean_ms": 0.0018133000000000001,
+                "median_ms": 0.001792,
+                "total_ms": 0.054399
+              },
+              {
+                "kernel": "computeRange",
+                "calls": 30,
+                "mean_ms": 0.0009696,
+                "median_ms": 0.00096,
+                "total_ms": 0.029088
+              }
+            ],
+            "launch": [
+              [
+                528,
+                512,
+                56,
+                2048,
+                0
+              ]
+            ],
+            "semantics": "sum of kernel durations excludes memcpy/memset and CPU work; not elapsed operator latency"
+          }
+        },
+        "aggregate": {
+          "engine": "openmm",
+          "atoms": 2120220,
+          "exceptions": 3123810,
+          "gpu_identity": "GPU-3a6d868b-775e-3236-988f-2772678876f2, NVIDIA H100 80GB HBM3, 570.211.01",
+          "fixture_sha256": "0ce1be260b86f73bd677f7a943cc8389950d7e43d188fed833ac8b36c44df843",
+          "output_shape": [
+            2120220,
+            3
+          ],
+          "output_dtype": "float64",
+          "output_units": "kJ/mol/nm",
+          "profiled": false,
+          "warmup": 5,
+          "calls": 5,
+          "samples_ms": [
+            54.44034107495099,
+            47.50582401175052,
+            52.023258060216904,
+            45.850731898099184,
+            44.84681994654238
+          ],
+          "median_ms": 47.50582401175052,
+          "p95_ms": 54.44034107495099,
+          "validation_only": false,
+          "reference_accuracy": {
+            "nrmse": 0.0,
+            "max_abs": 0.0,
+            "max_scaled": 0.0
+          },
+          "post_accuracy": {
+            "nrmse": 0.0,
+            "max_abs": 0.0,
+            "max_scaled": 0.0
+          },
+          "direct_energy_kjmol": 128344446.97519942,
+          "combined_request": {
+            "force_error": {
+              "nrmse": 7.333306624603268e-08,
+              "max_abs": 0.0008544921875,
+              "max_scaled": 0.000213623046875
+            },
+            "energy_kjmol": 128344446.97519942,
+            "energy_relative_error": 0.0
+          },
+          "rebuild_checks": [
+            {
+              "snapshot": "translated",
+              "positions_sha256": "47d0d1c7e93824728fdd5ec842af0c1a24a914458239615b0ff71d67072d41ff",
+              "energy_kjmol": 128344446.48099205,
+              "combined_request": {
+                "force_error": {
+                  "nrmse": 7.334310862121658e-08,
+                  "max_abs": 0.0008544921875,
+                  "max_scaled": 0.0002593994140625
+                },
+                "energy_kjmol": 128344446.48099205,
+                "energy_relative_error": 0.0
+              },
+              "force_error": {
+                "nrmse": 0.0,
+                "max_abs": 0.0,
+                "max_scaled": 0.0
+              },
+              "energy_relative_error": 1.1610289032688712e-16
+            },
+            {
+              "snapshot": "jittered",
+              "positions_sha256": "1314407a20c04fd553adb07fd735a17e8e53335e47e769fe9055214761f51c7c",
+              "energy_kjmol": 128344447.49294792,
+              "combined_request": {
+                "force_error": {
+                  "nrmse": 7.350887048652803e-08,
+                  "max_abs": 0.0007023811340332031,
+                  "max_scaled": 0.00035858154296875
+                },
+                "energy_kjmol": 128344447.49294792,
+                "energy_relative_error": 0.0
+              },
+              "force_error": {
+                "nrmse": 0.0,
+                "max_abs": 0.0,
+                "max_scaled": 0.0
+              },
+              "energy_relative_error": 1.1610288941145213e-16
+            },
+            {
+              "snapshot": "restored",
+              "positions_sha256": "5c5799001be014d89c1352255cdb5ca2ea6c91ccb484c92ab7eb0643c4759d56",
+              "energy_kjmol": 128344446.88384102,
+              "combined_request": {
+                "force_error": {
+                  "nrmse": 7.331732914261656e-08,
+                  "max_abs": 0.0008544921875,
+                  "max_scaled": 0.000213623046875
+                },
+                "energy_kjmol": 128344446.88384102,
+                "energy_relative_error": 0.0
+              },
+              "force_error": {
+                "nrmse": 0.0,
+                "max_abs": 0.0,
+                "max_scaled": 0.0
+              },
+              "energy_relative_error": 1.161028899624621e-16
+            }
+          ],
+          "libraries": [
+            "/home/malixian/workspace/FastPo-openmm-opt/build-accum/libOpenMMCUDA.so",
+            "/home/malixian/workspace/cuda-compat-user/usr/local/cuda-13.4/compat/libcuda.so.615.71.10",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMM.so",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMAmoeba.so",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMDrude.so",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMRPMD.so",
+            "/usr/local/cuda-12.8/targets/x86_64-linux/lib/libnvrtc.so.12.8.93"
+          ],
+          "backend_metadata": {
+            "backend": "OpenMM native PME direct force group0; reciprocal group1 excluded",
+            "openmm": "8.4"
+          },
+          "settings": {
+            "FASTPO_FORCE_CACHE_CONFIG": "l1",
+            "FASTPO_FORCE_BLOCK_SIZE": "512",
+            "FASTPO_FORCE_ACCUMULATE_TARGET": "1"
+          },
+          "timing_semantics": "complete direct resident-input to host float64 Nx3 API wall time; profiled runs diagnostic only",
+          "library_sha256": {
+            "/home/malixian/workspace/FastPo-openmm-opt/build-accum/libOpenMMCUDA.so": "5b07285c7f7a4e1e2a60523f2fbfa5938beb7f38c1e1449dba1e4bb60aeda76e",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMM.so": "e475f2f7332d765c863b8f6dcbd963a78c0bea7b4c3535390e4a723d94f16e4d",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMAmoeba.so": "fd00b6d625804504e40e9d811bb783be1fdcc9f3a1c81e4ecd98a0aa34fdb17e",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMDrude.so": "7cce4774e5a3dc6189ca1fa243284adc8d9b2990e2bfb492283f58963e5acb6a",
+            "/public-data/malixian/npt-benchmark/env/lib/libOpenMMRPMD.so": "8cf435349c5e2f0732a1dba7339cbd6ce25d7a883776171f6772aa298fd9572c"
+          },
+          "paired_force_nrmse_vs_wheel": 0.0
+        },
+        "cupo": {
+          "engine": "cupo",
+          "atoms": 2120220,
+          "exceptions": 3123810,
+          "gpu_identity": "GPU-3a6d868b-775e-3236-988f-2772678876f2, NVIDIA H100 80GB HBM3, 570.211.01",
+          "fixture_sha256": "0ce1be260b86f73bd677f7a943cc8389950d7e43d188fed833ac8b36c44df843",
+          "output_shape": [
+            2120220,
+            3
+          ],
+          "output_dtype": "float64",
+          "output_units": "kJ/mol/nm",
+          "profiled": false,
+          "warmup": 60,
+          "calls": 60,
+          "samples_ms": [
+            37.36394899897277,
+            29.26126797683537,
+            23.354034987278283,
+            23.195451009087265,
+            23.15761288627982,
+            23.099932936020195,
+            23.243776988238096,
+            23.270809091627598,
+            23.19849608466029,
+            22.879578988067806,
+            23.011531913653016,
+            22.71099400240928,
+            22.868167026899755,
+            22.695210063830018,
+            23.257552995346487,
+            22.90520491078496,
+            22.979494999162853,
+            22.684404044412076,
+            23.230097955092788,
+            23.49115500692278,
+            24.52238800469786,
+            23.92891701310873,
+            23.230506107211113,
+            23.125533014535904,
+            23.28199497424066,
+            23.002487956546247,
+            23.615119978785515,
+            23.974143085069954,
+            23.894265992566943,
+            23.737973999232054,
+            24.09347891807556,
+            23.824851028621197,
+            23.84829497896135,
+            23.20400206372142,
+            23.271298967301846,
+            23.414516006596386,
+            23.740504984743893,
+            23.166497936472297,
+            24.31329106912017,
+            22.96529698651284,
+            23.061725893057883,
+            24.49061698280275,
+            24.06928699929267,
+            23.76762800849974,
+            23.49328901618719,
+            24.888228974305093,
+            24.95031093712896,
+            23.406696040183306,
+            24.548010900616646,
+            23.294761078432202,
+            24.63532192632556,
+            23.708682972937822,
+            24.343533092178404,
+            23.603074019774795,
+            23.18232203833759,
+            22.768339957110584,
+            22.760716965422034,
+            23.16160500049591,
+            23.103822022676468,
+            22.25665596779436
+          ],
+          "median_ms": 23.276646970771253,
+          "p95_ms": 24.95031093712896,
+          "validation_only": false,
+          "reference_accuracy": {
+            "nrmse": 7.529247007399294e-06,
+            "max_abs": 0.334402434527874,
+            "max_scaled": 0.043341142291678805
+          },
+          "post_accuracy": {
+            "nrmse": 7.529247007399294e-06,
+            "max_abs": 0.334402434527874,
+            "max_scaled": 0.043341142291678805
+          },
+          "direct_energy_kjmol": null,
+          "combined_request": null,
+          "rebuild_checks": [],
+          "libraries": [
+            "/home/malixian/workspace/cuda-compat-user/usr/local/cuda-13.4/compat/libcuda.so.615.71.10",
+            "/public-data/malixian/npt-benchmark/env/targets/x86_64-linux/lib/libnvrtc.so.13.4.92"
+          ],
+          "backend_metadata": {
+            "backend": "cuPotential standalone standard Ewald direct C API, independent direct-only tuning",
+            "library_path": "/public-data/malixian/npt-benchmark/env/lib/python3.1/site-packages/nv_openmm_plugin/lib/libcupo.so.0.3",
+            "library_sha256": "471726f73edf597face70d314ad4d702a4d2de004110abe7ba9c89dfd282dd3e",
+            "pair_abi": 6,
+            "direct_abi": 9,
+            "box_safety_factor": 1.0,
+            "cutoff_nm": 0.8999999761581421,
+            "alpha_policy": 2.920289949448449,
+            "fixture_alpha_float32": 2.920289993286133,
+            "physical_exception_count": 590040,
+            "physical_exceptions_periodic": false,
+            "reciprocal_exclusion_correction": true,
+            "output": "host float64 Nx3 in original atom order; device intermediate fixed64 SoA"
+          },
+          "settings": {},
+          "timing_semantics": "complete direct resident-input to host float64 Nx3 API wall time; profiled runs diagnostic only",
+          "library_sha256": {},
+          "paired_force_nrmse_vs_wheel": 7.529247007399294e-06,
+          "profile": {
+            "pair_median_ms": 2.0913265,
+            "pair_p95_ms": 2.108639,
+            "pair_samples_ms": [
+              2.108286,
+              2.108255,
+              2.10803,
+              2.107775,
+              2.107615,
+              2.108958,
+              2.107775,
+              2.108223,
+              2.108478,
+              2.10819,
+              2.108639,
+              2.107326,
+              2.091614,
+              2.091039,
+              2.09187,
+              2.092127,
+              2.076607,
+              2.076927,
+              2.075455,
+              2.074591,
+              2.075007,
+              2.074911,
+              2.075007,
+              2.074399,
+              2.076575,
+              2.076159,
+              2.074239,
+              2.075487,
+              2.075903,
+              2.075071
+            ],
+            "kernel_work_ms": 2.4364680333333335,
+            "kernels": [
+              {
+                "kernel": "void ca_piece_352_force::piece_list_force<CaEwald, DsGeom<cupo::OrthoLattice>, (int)0, (int)64>(int, const float *, const float4 *, const CaPieceTraits<T1>::Source *, T1::Split, const unsigned int *, CaPieceTraits<T1>::Force *, bool, int)",
+                "calls": 30,
+                "mean_ms": 2.0906846,
+                "median_ms": 2.0913265,
+                "total_ms": 62.720538
+              },
+              {
+                "kernel": "void cuda_exclusion_cancel_windows<CaEwald, DsGeom<cupo::OrthoLattice>, (bool)0, (bool)1, (bool)0>(int, const float *, const float4 *, const cupo::LJPayload *, T1::Split, const int4 *, const unsigned int *, bool, int, const unsigned int *, int *, unsigned long long *, int, int, const int *, const unsigned int *)",
+                "calls": 30,
+                "mean_ms": 0.15347926666666667,
+                "median_ms": 0.1534855,
+                "total_ms": 4.604378
+              },
+              {
+                "kernel": "void cuda_matrix_rowsort<<unnamed>::PairRecordPack<(bool)1, unsigned char>, CellGeom<cupo::OrthoLattice>>(int, unsigned int *, unsigned char *, unsigned int *, unsigned int *, float, const float *, const float *, const void *, unsigned long, float4 *, T1, unsigned int *, unsigned int *, const unsigned int *, unsigned int *)",
+                "calls": 30,
+                "mean_ms": 0.08327230000000001,
+                "median_ms": 0.0834545,
+                "total_ms": 2.498169
+              },
+              {
+                "kernel": "cuda_unsort_force_to_fixed64(int, int, int, float, float, const unsigned int *, const int *, unsigned long long *)",
+                "calls": 30,
+                "mean_ms": 0.0561058,
+                "median_ms": 0.056126999999999996,
+                "total_ms": 1.683174
+              },
+              {
+                "kernel": "void cuda_matrix_migrate<CellGeom<cupo::OrthoLattice>>(int, int, float, const unsigned char *, const float *, const float *, int, unsigned int *, unsigned char *, unsigned int *, unsigned int *, unsigned int *, float *)",
+                "calls": 30,
+                "mean_ms": 0.03316853333333333,
+                "median_ms": 0.033151,
+                "total_ms": 0.995056
+              },
+              {
+                "kernel": "void grouped_bonded::evaluate<float, float4, (bool)1, (bool)0, (bool)0>(const grouped_bonded::Batch *, const int *, const grouped_bonded::Record<T1> *, const grouped_bonded::Record<T1> *, const grouped_bonded::Record<T1> *, const grouped_bonded::Record<T1> *, const T2 *, const double *, long *, int, double *, unsigned int)",
+                "calls": 30,
+                "mean_ms": 0.019757533333333334,
+                "median_ms": 0.0195835,
+                "total_ms": 0.592726
+              }
+            ],
+            "launch": [
+              [
+                27880,
+                512,
+                64,
+                240,
+                48640
+              ]
+            ],
+            "semantics": "sum of kernel durations excludes memcpy/memset and CPU work; not elapsed operator latency"
+          }
+        }
+      },
+      "kernel_speedup": 1.071107381618134,
+      "api_speedup": 0.9915294514111419
+    }
+  ]
+}

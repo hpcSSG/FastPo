@@ -1,0 +1,87 @@
+diff --git a/platforms/cuda/src/CudaNonbondedUtilities.cpp b/platforms/cuda/src/CudaNonbondedUtilities.cpp
+index adb187b..4eb5298 100644
+--- a/platforms/cuda/src/CudaNonbondedUtilities.cpp
++++ b/platforms/cuda/src/CudaNonbondedUtilities.cpp
+@@ -29,6 +29,8 @@
+ #include "CudaKernelSources.h"
+ #include "CudaExpressionUtilities.h"
+ #include <algorithm>
++#include <cerrno>
++#include <cstdlib>
+ #include <map>
+ #include <set>
+ #include <utility>
+@@ -36,6 +38,19 @@
+ using namespace OpenMM;
+ using namespace std;
+ 
++// Experimental launch controls. Absent variables preserve upstream defaults.
++static int getFastPoPositiveSetting(const char* name, int defaultValue, int maximum) {
++    const char* text = std::getenv(name);
++    if (text == NULL)
++        return defaultValue;
++    char* end = NULL;
++    errno = 0;
++    long value = std::strtol(text, &end, 10);
++    if (text[0] == '\0' || end == text || *end != '\0' || errno == ERANGE || value < 1 || value > maximum)
++        throw OpenMMException(string(name)+" must be an integer from 1 to "+std::to_string(maximum));
++    return (int) value;
++}
++
+ #define CHECK_RESULT(result) \
+     if (result != CUDA_SUCCESS) { \
+         std::stringstream m; \
+@@ -66,8 +81,11 @@ CudaNonbondedUtilities::CudaNonbondedUtilities(CudaContext& context) : context(c
+     CHECK_RESULT(cuDeviceGetAttribute(&multiprocessors, CU_DEVICE_ATTRIBUTE_MULTIPROCESSOR_COUNT, context.getDevice()));
+     CHECK_RESULT(cuEventCreate(&downloadCountEvent, context.getEventFlags()));
+     CHECK_RESULT(cuMemHostAlloc((void**) &pinnedCountBuffer, 2*sizeof(unsigned int), CU_MEMHOSTALLOC_PORTABLE));
+-    numForceThreadBlocks = 4*multiprocessors;
+-    forceThreadBlockSize = (context.getComputeCapability() < 2.0 ? 128 : 256);
++    const int blocksPerSM = getFastPoPositiveSetting("FASTPO_FORCE_BLOCKS_PER_SM", 4, 32);
++    numForceThreadBlocks = blocksPerSM*multiprocessors;
++    forceThreadBlockSize = getFastPoPositiveSetting("FASTPO_FORCE_BLOCK_SIZE", (context.getComputeCapability() < 2.0 ? 128 : 256), 512);
++    if (forceThreadBlockSize != 128 && forceThreadBlockSize != 256 && forceThreadBlockSize != 512)
++        throw OpenMMException("FASTPO_FORCE_BLOCK_SIZE must be 128, 256, or 512");
+     
+     // When building the neighbor list, we can optionally use large blocks (1024 atoms) to
+     // accelerate the process.  This makes building the neighbor list faster, but it prevents
+@@ -75,6 +93,16 @@ CudaNonbondedUtilities::CudaNonbondedUtilities(CudaContext& context) : context(c
+     // list.  We guess based on system size which will be faster.
+ 
+     useLargeBlocks = (context.getNumAtoms() > 90000);
++    const char* largeBlocksSetting = std::getenv("FASTPO_FORCE_LARGE_BLOCKS");
++    if (largeBlocksSetting != NULL) {
++        string value(largeBlocksSetting);
++        if (value == "0")
++            useLargeBlocks = false;
++        else if (value == "1")
++            useLargeBlocks = true;
++        else if (value != "auto")
++            throw OpenMMException("FASTPO_FORCE_LARGE_BLOCKS must be auto, 0, or 1");
++    }
+     setKernelSource(CudaKernelSources::nonbonded);
+ }
+ 
+@@ -710,6 +738,22 @@ CUfunction CudaNonbondedUtilities::createInteractionKernel(const string& source,
+         defines["PARAMETER_SIZE_IS_EVEN"] = "1";
+     CUmodule program = context.createModule(CudaKernelSources::vectorOps+context.replaceStrings(kernelSource, replacements), defines);
+     CUfunction kernel = context.getKernel(program, "computeNonbonded");
++    const char* cacheSetting = std::getenv("FASTPO_FORCE_CACHE_CONFIG");
++    if (cacheSetting != NULL && string(cacheSetting) != "default") {
++        string value(cacheSetting);
++        CUfunc_cache config;
++        if (value == "l1")
++            config = CU_FUNC_CACHE_PREFER_L1;
++        else if (value == "equal")
++            config = CU_FUNC_CACHE_PREFER_EQUAL;
++        else if (value == "shared")
++            config = CU_FUNC_CACHE_PREFER_SHARED;
++        else
++            throw OpenMMException("FASTPO_FORCE_CACHE_CONFIG must be default, l1, equal, or shared");
++        CUresult result = cuFuncSetCacheConfig(kernel, config);
++        if (result != CUDA_SUCCESS)
++            throw OpenMMException("Error setting FASTPO_FORCE_CACHE_CONFIG: "+context.getErrorString(result));
++    }
+     return kernel;
+ }
+ 

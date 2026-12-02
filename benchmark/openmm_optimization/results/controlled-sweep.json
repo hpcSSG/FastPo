@@ -1,0 +1,1295 @@
+[
+  {
+    "engine": "openmm",
+    "atoms": 2120220,
+    "exceptions": 3123810,
+    "fixture_sha256": "0ce1be260b86f73bd677f7a943cc8389950d7e43d188fed833ac8b36c44df843",
+    "output_shape": [
+      2120220,
+      3
+    ],
+    "output_dtype": "float64",
+    "output_units": "kJ/mol/nm",
+    "profiled": true,
+    "warmup": 30,
+    "calls": 30,
+    "samples_ms": [
+      66.08315405901521,
+      53.23873599991202,
+      58.38485003914684,
+      51.51727702468634,
+      51.15132499486208,
+      50.010827020742,
+      50.58643699157983,
+      50.40197796188295,
+      50.24824501015246,
+      49.056774005293846,
+      48.675128957256675,
+      45.13436695560813,
+      44.36835600063205,
+      43.37785497773439,
+      43.766067014075816,
+      43.50441705901176,
+      43.764668982475996,
+      43.36482600774616,
+      43.65408304147422,
+      43.807052075862885,
+      43.656221008859575,
+      43.26773399952799,
+      44.76607893593609,
+      45.47957889735699,
+      44.716444914229214,
+      43.68816106580198,
+      44.024250004440546,
+      43.50297909695655,
+      43.94967306870967,
+      43.87028107885271
+    ],
+    "median_ms": 44.54240045743063,
+    "p95_ms": 58.38485003914684,
+    "reference_accuracy": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "post_accuracy": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "direct_energy_kjmol": 128344446.97519948,
+    "rebuild_checks": [],
+    "libraries": [
+      "/home/malixian/workspace/FastPo-openmm-opt/build-accum/libOpenMMCUDA.so",
+      "/home/malixian/workspace/cuda-compat-user/usr/local/cuda-13.4/compat/libcuda.so.615.71.10",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMM.so",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMMAmoeba.so",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMMDrude.so",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMMRPMD.so",
+      "/usr/local/cuda-12.8/targets/x86_64-linux/lib/libnvrtc.so.12.8.93"
+    ],
+    "backend_metadata": {
+      "backend": "OpenMM native PME direct force group0; reciprocal group1 excluded",
+      "openmm": "8.4"
+    },
+    "settings": {
+      "FASTPO_FORCE_CACHE_CONFIG": "l1",
+      "FASTPO_FORCE_BLOCK_SIZE": "512"
+    },
+    "timing_semantics": "complete direct resident-input to host float64 Nx3 API wall time; profiled runs diagnostic only",
+    "library_sha256": {
+      "/home/malixian/workspace/FastPo-openmm-opt/build-accum/libOpenMMCUDA.so": "5b07285c7f7a4e1e2a60523f2fbfa5938beb7f38c1e1449dba1e4bb60aeda76e",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMM.so": "e475f2f7332d765c863b8f6dcbd963a78c0bea7b4c3535390e4a723d94f16e4d",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMMAmoeba.so": "fd00b6d625804504e40e9d811bb783be1fdcc9f3a1c81e4ecd98a0aa34fdb17e",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMMDrude.so": "7cce4774e5a3dc6189ca1fa243284adc8d9b2990e2bfb492283f58963e5acb6a",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMMRPMD.so": "8cf435349c5e2f0732a1dba7339cbd6ce25d7a883776171f6772aa298fd9572c"
+    },
+    "case": "l1-b512",
+    "pair_mean_ms": 5.771709033333333,
+    "pair_median_ms": 5.7727655,
+    "kernel_work_ms": 6.2903761000000005,
+    "launches": [
+      [
+        528,
+        512,
+        56,
+        2048,
+        0
+      ]
+    ],
+    "kernels": [
+      {
+        "kernel": "computeNonbonded",
+        "calls": 30,
+        "mean_ms": 5.771709033333333,
+        "median_ms": 5.7727655,
+        "total_ms": 173.151271
+      },
+      {
+        "kernel": "computeBondedForces",
+        "calls": 30,
+        "mean_ms": 0.2289873,
+        "median_ms": 0.229128,
+        "total_ms": 6.869619
+      },
+      {
+        "kernel": "sortBuckets",
+        "calls": 30,
+        "mean_ms": 0.09102930000000001,
+        "median_ms": 0.0910755,
+        "total_ms": 2.730879
+      },
+      {
+        "kernel": "clearThreeBuffers",
+        "calls": 30,
+        "mean_ms": 0.05573853333333333,
+        "median_ms": 0.055506,
+        "total_ms": 1.672156
+      },
+      {
+        "kernel": "sortBoxData",
+        "calls": 30,
+        "mean_ms": 0.0499187,
+        "median_ms": 0.049858,
+        "total_ms": 1.497561
+      },
+      {
+        "kernel": "findBlockBounds",
+        "calls": 30,
+        "mean_ms": 0.0437713,
+        "median_ms": 0.0436815,
+        "total_ms": 1.313139
+      },
+      {
+        "kernel": "computeSortKeys",
+        "calls": 30,
+        "mean_ms": 0.0219452,
+        "median_ms": 0.021888,
+        "total_ms": 0.658356
+      },
+      {
+        "kernel": "assignElementsToBuckets2",
+        "calls": 30,
+        "mean_ms": 0.0204028,
+        "median_ms": 0.020417,
+        "total_ms": 0.612084
+      },
+      {
+        "kernel": "copyDataToBuckets",
+        "calls": 30,
+        "mean_ms": 0.0021836666666666667,
+        "median_ms": 0.00216,
+        "total_ms": 0.06551
+      },
+      {
+        "kernel": "computeBucketPositions",
+        "calls": 30,
+        "mean_ms": 0.001968066666666667,
+        "median_ms": 0.001952,
+        "total_ms": 0.059042
+      },
+      {
+        "kernel": "findBlocksWithInteractions",
+        "calls": 30,
+        "mean_ms": 0.0017867,
+        "median_ms": 0.001792,
+        "total_ms": 0.053601
+      },
+      {
+        "kernel": "computeRange",
+        "calls": 30,
+        "mean_ms": 0.0009355,
+        "median_ms": 0.000928,
+        "total_ms": 0.028065
+      }
+    ]
+  },
+  {
+    "engine": "openmm",
+    "atoms": 2120220,
+    "exceptions": 3123810,
+    "fixture_sha256": "0ce1be260b86f73bd677f7a943cc8389950d7e43d188fed833ac8b36c44df843",
+    "output_shape": [
+      2120220,
+      3
+    ],
+    "output_dtype": "float64",
+    "output_units": "kJ/mol/nm",
+    "profiled": true,
+    "warmup": 30,
+    "calls": 30,
+    "samples_ms": [
+      60.38137001451105,
+      46.490399981848896,
+      51.42161704134196,
+      46.47913796361536,
+      45.093629974871874,
+      45.90658098459244,
+      45.684681041166186,
+      44.175593997351825,
+      44.37111702281982,
+      43.59093704260886,
+      43.66843099705875,
+      43.959404923953116,
+      45.495836064219475,
+      43.62987098284066,
+      43.84449799545109,
+      43.44057699199766,
+      43.05820702575147,
+      43.92189800273627,
+      43.45928691327572,
+      43.316656025126576,
+      44.44676800630987,
+      43.721406953409314,
+      43.69037598371506,
+      43.85461704805493,
+      44.66281400527805,
+      44.36024895403534,
+      44.08403404522687,
+      43.614229070954025,
+      43.77722297795117,
+      43.99060597643256
+    ],
+    "median_ms": 43.97500545019284,
+    "p95_ms": 51.42161704134196,
+    "reference_accuracy": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "post_accuracy": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "direct_energy_kjmol": 128344446.97519948,
+    "rebuild_checks": [],
+    "libraries": [
+      "/home/malixian/workspace/FastPo-openmm-opt/build-accum/libOpenMMCUDA.so",
+      "/home/malixian/workspace/cuda-compat-user/usr/local/cuda-13.4/compat/libcuda.so.615.71.10",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMM.so",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMMAmoeba.so",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMMDrude.so",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMMRPMD.so",
+      "/usr/local/cuda-12.8/targets/x86_64-linux/lib/libnvrtc.so.12.8.93"
+    ],
+    "backend_metadata": {
+      "backend": "OpenMM native PME direct force group0; reciprocal group1 excluded",
+      "openmm": "8.4"
+    },
+    "settings": {
+      "FASTPO_FORCE_CACHE_CONFIG": "l1",
+      "FASTPO_FORCE_BLOCK_SIZE": "512",
+      "FASTPO_FORCE_ACCUMULATE_TARGET": "1"
+    },
+    "timing_semantics": "complete direct resident-input to host float64 Nx3 API wall time; profiled runs diagnostic only",
+    "library_sha256": {
+      "/home/malixian/workspace/FastPo-openmm-opt/build-accum/libOpenMMCUDA.so": "5b07285c7f7a4e1e2a60523f2fbfa5938beb7f38c1e1449dba1e4bb60aeda76e",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMM.so": "e475f2f7332d765c863b8f6dcbd963a78c0bea7b4c3535390e4a723d94f16e4d",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMMAmoeba.so": "fd00b6d625804504e40e9d811bb783be1fdcc9f3a1c81e4ecd98a0aa34fdb17e",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMMDrude.so": "7cce4774e5a3dc6189ca1fa243284adc8d9b2990e2bfb492283f58963e5acb6a",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMMRPMD.so": "8cf435349c5e2f0732a1dba7339cbd6ce25d7a883776171f6772aa298fd9572c"
+    },
+    "case": "accum-l1-b512",
+    "pair_mean_ms": 5.767681366666666,
+    "pair_median_ms": 5.774966,
+    "kernel_work_ms": 6.286762133333332,
+    "launches": [
+      [
+        528,
+        512,
+        64,
+        2048,
+        0
+      ]
+    ],
+    "kernels": [
+      {
+        "kernel": "computeNonbonded",
+        "calls": 30,
+        "mean_ms": 5.767681366666666,
+        "median_ms": 5.774966,
+        "total_ms": 173.030441
+      },
+      {
+        "kernel": "computeBondedForces",
+        "calls": 30,
+        "mean_ms": 0.2291197,
+        "median_ms": 0.229271,
+        "total_ms": 6.873591
+      },
+      {
+        "kernel": "sortBuckets",
+        "calls": 30,
+        "mean_ms": 0.09144396666666667,
+        "median_ms": 0.091395,
+        "total_ms": 2.743319
+      },
+      {
+        "kernel": "clearThreeBuffers",
+        "calls": 30,
+        "mean_ms": 0.05547696666666667,
+        "median_ms": 0.055394,
+        "total_ms": 1.664309
+      },
+      {
+        "kernel": "sortBoxData",
+        "calls": 30,
+        "mean_ms": 0.049903333333333334,
+        "median_ms": 0.049953,
+        "total_ms": 1.4971
+      },
+      {
+        "kernel": "findBlockBounds",
+        "calls": 30,
+        "mean_ms": 0.0438136,
+        "median_ms": 0.043665499999999996,
+        "total_ms": 1.314408
+      },
+      {
+        "kernel": "computeSortKeys",
+        "calls": 30,
+        "mean_ms": 0.021980433333333334,
+        "median_ms": 0.021936999999999998,
+        "total_ms": 0.659413
+      },
+      {
+        "kernel": "assignElementsToBuckets2",
+        "calls": 30,
+        "mean_ms": 0.020373966666666667,
+        "median_ms": 0.020353,
+        "total_ms": 0.611219
+      },
+      {
+        "kernel": "copyDataToBuckets",
+        "calls": 30,
+        "mean_ms": 0.0022102,
+        "median_ms": 0.002208,
+        "total_ms": 0.066306
+      },
+      {
+        "kernel": "computeBucketPositions",
+        "calls": 30,
+        "mean_ms": 0.001985133333333333,
+        "median_ms": 0.001984,
+        "total_ms": 0.059554
+      },
+      {
+        "kernel": "findBlocksWithInteractions",
+        "calls": 30,
+        "mean_ms": 0.0018134333333333333,
+        "median_ms": 0.001792,
+        "total_ms": 0.054403
+      },
+      {
+        "kernel": "computeRange",
+        "calls": 30,
+        "mean_ms": 0.0009600333333333334,
+        "median_ms": 0.00096,
+        "total_ms": 0.028801
+      }
+    ]
+  },
+  {
+    "engine": "openmm",
+    "atoms": 2120220,
+    "exceptions": 3123810,
+    "fixture_sha256": "0ce1be260b86f73bd677f7a943cc8389950d7e43d188fed833ac8b36c44df843",
+    "output_shape": [
+      2120220,
+      3
+    ],
+    "output_dtype": "float64",
+    "output_units": "kJ/mol/nm",
+    "profiled": true,
+    "warmup": 30,
+    "calls": 30,
+    "samples_ms": [
+      60.23560091853142,
+      47.10577393416315,
+      52.795764058828354,
+      47.48298297636211,
+      45.80191196873784,
+      45.78861000481993,
+      45.067400904372334,
+      43.519382015801966,
+      47.10191208869219,
+      44.96087797451764,
+      45.323756989091635,
+      44.35552400536835,
+      46.056003076955676,
+      45.123063027858734,
+      45.05816800519824,
+      44.38614298123866,
+      45.257598045282066,
+      44.9829320423305,
+      45.53147801198065,
+      44.81978702824563,
+      45.18648004159331,
+      44.61337497923523,
+      45.33614602405578,
+      44.82188599649817,
+      45.579681056551635,
+      48.07363997679204,
+      45.2908999286592,
+      44.5493619190529,
+      44.28877402096987,
+      43.9123249379918
+    ],
+    "median_ms": 45.22203904343769,
+    "p95_ms": 52.795764058828354,
+    "reference_accuracy": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "post_accuracy": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "direct_energy_kjmol": 128344446.97519949,
+    "rebuild_checks": [],
+    "libraries": [
+      "/home/malixian/workspace/FastPo-openmm-opt/build-accum/libOpenMMCUDA.so",
+      "/home/malixian/workspace/cuda-compat-user/usr/local/cuda-13.4/compat/libcuda.so.615.71.10",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMM.so",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMMAmoeba.so",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMMDrude.so",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMMRPMD.so",
+      "/usr/local/cuda-12.8/targets/x86_64-linux/lib/libnvrtc.so.12.8.93"
+    ],
+    "backend_metadata": {
+      "backend": "OpenMM native PME direct force group0; reciprocal group1 excluded",
+      "openmm": "8.4"
+    },
+    "settings": {
+      "FASTPO_FORCE_BLOCK_SIZE": "512"
+    },
+    "timing_semantics": "complete direct resident-input to host float64 Nx3 API wall time; profiled runs diagnostic only",
+    "library_sha256": {
+      "/home/malixian/workspace/FastPo-openmm-opt/build-accum/libOpenMMCUDA.so": "5b07285c7f7a4e1e2a60523f2fbfa5938beb7f38c1e1449dba1e4bb60aeda76e",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMM.so": "e475f2f7332d765c863b8f6dcbd963a78c0bea7b4c3535390e4a723d94f16e4d",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMMAmoeba.so": "fd00b6d625804504e40e9d811bb783be1fdcc9f3a1c81e4ecd98a0aa34fdb17e",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMMDrude.so": "7cce4774e5a3dc6189ca1fa243284adc8d9b2990e2bfb492283f58963e5acb6a",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMMRPMD.so": "8cf435349c5e2f0732a1dba7339cbd6ce25d7a883776171f6772aa298fd9572c"
+    },
+    "case": "b512",
+    "pair_mean_ms": 5.913230733333333,
+    "pair_median_ms": 5.9181045,
+    "kernel_work_ms": 6.4333369,
+    "launches": [
+      [
+        528,
+        512,
+        56,
+        2048,
+        0
+      ]
+    ],
+    "kernels": [
+      {
+        "kernel": "computeNonbonded",
+        "calls": 30,
+        "mean_ms": 5.913230733333333,
+        "median_ms": 5.9181045,
+        "total_ms": 177.396922
+      },
+      {
+        "kernel": "computeBondedForces",
+        "calls": 30,
+        "mean_ms": 0.22939053333333334,
+        "median_ms": 0.229174,
+        "total_ms": 6.881716
+      },
+      {
+        "kernel": "sortBuckets",
+        "calls": 30,
+        "mean_ms": 0.09160766666666667,
+        "median_ms": 0.09166650000000001,
+        "total_ms": 2.74823
+      },
+      {
+        "kernel": "clearThreeBuffers",
+        "calls": 30,
+        "mean_ms": 0.05568036666666667,
+        "median_ms": 0.0554895,
+        "total_ms": 1.670411
+      },
+      {
+        "kernel": "sortBoxData",
+        "calls": 30,
+        "mean_ms": 0.050015033333333334,
+        "median_ms": 0.050033,
+        "total_ms": 1.500451
+      },
+      {
+        "kernel": "findBlockBounds",
+        "calls": 30,
+        "mean_ms": 0.04396156666666667,
+        "median_ms": 0.043745,
+        "total_ms": 1.318847
+      },
+      {
+        "kernel": "computeSortKeys",
+        "calls": 30,
+        "mean_ms": 0.022146866666666667,
+        "median_ms": 0.022081,
+        "total_ms": 0.664406
+      },
+      {
+        "kernel": "assignElementsToBuckets2",
+        "calls": 30,
+        "mean_ms": 0.0203781,
+        "median_ms": 0.0203525,
+        "total_ms": 0.611343
+      },
+      {
+        "kernel": "copyDataToBuckets",
+        "calls": 30,
+        "mean_ms": 0.0021867666666666665,
+        "median_ms": 0.002176,
+        "total_ms": 0.065603
+      },
+      {
+        "kernel": "computeBucketPositions",
+        "calls": 30,
+        "mean_ms": 0.0019861333333333333,
+        "median_ms": 0.001984,
+        "total_ms": 0.059584000000000005
+      },
+      {
+        "kernel": "findBlocksWithInteractions",
+        "calls": 30,
+        "mean_ms": 0.001807,
+        "median_ms": 0.0017925,
+        "total_ms": 0.05421
+      },
+      {
+        "kernel": "computeRange",
+        "calls": 30,
+        "mean_ms": 0.0009461333333333333,
+        "median_ms": 0.000928,
+        "total_ms": 0.028384
+      }
+    ]
+  },
+  {
+    "engine": "openmm",
+    "atoms": 2120220,
+    "exceptions": 3123810,
+    "fixture_sha256": "0ce1be260b86f73bd677f7a943cc8389950d7e43d188fed833ac8b36c44df843",
+    "output_shape": [
+      2120220,
+      3
+    ],
+    "output_dtype": "float64",
+    "output_units": "kJ/mol/nm",
+    "profiled": true,
+    "warmup": 30,
+    "calls": 30,
+    "samples_ms": [
+      58.07656794786453,
+      45.22639501374215,
+      50.48533796798438,
+      44.678529957309365,
+      43.69738802779466,
+      43.41458098497242,
+      43.908050982281566,
+      44.13428099360317,
+      43.6799080343917,
+      45.04970309790224,
+      43.63938397727907,
+      43.240512954071164,
+      43.82099397480488,
+      43.41903096064925,
+      43.62677305471152,
+      43.92714204732329,
+      43.48670598119497,
+      44.005483970977366,
+      43.45810692757368,
+      44.13494805339724,
+      43.75052300747484,
+      43.71014703065157,
+      50.51126494072378,
+      43.5314440401271,
+      43.839331017807126,
+      43.62978192511946,
+      44.123425032012165,
+      43.710127007216215,
+      43.375140987336636,
+      43.911725981161
+    ],
+    "median_ms": 43.78575849113986,
+    "p95_ms": 50.51126494072378,
+    "reference_accuracy": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "post_accuracy": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "direct_energy_kjmol": 128344446.9751994,
+    "rebuild_checks": [],
+    "libraries": [
+      "/home/malixian/workspace/FastPo-openmm-opt/build-accum/libOpenMMCUDA.so",
+      "/home/malixian/workspace/cuda-compat-user/usr/local/cuda-13.4/compat/libcuda.so.615.71.10",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMM.so",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMMAmoeba.so",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMMDrude.so",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMMRPMD.so",
+      "/usr/local/cuda-12.8/targets/x86_64-linux/lib/libnvrtc.so.12.8.93"
+    ],
+    "backend_metadata": {
+      "backend": "OpenMM native PME direct force group0; reciprocal group1 excluded",
+      "openmm": "8.4"
+    },
+    "settings": {
+      "FASTPO_FORCE_CACHE_CONFIG": "l1",
+      "FASTPO_FORCE_ACCUMULATE_TARGET": "1"
+    },
+    "timing_semantics": "complete direct resident-input to host float64 Nx3 API wall time; profiled runs diagnostic only",
+    "library_sha256": {
+      "/home/malixian/workspace/FastPo-openmm-opt/build-accum/libOpenMMCUDA.so": "5b07285c7f7a4e1e2a60523f2fbfa5938beb7f38c1e1449dba1e4bb60aeda76e",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMM.so": "e475f2f7332d765c863b8f6dcbd963a78c0bea7b4c3535390e4a723d94f16e4d",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMMAmoeba.so": "fd00b6d625804504e40e9d811bb783be1fdcc9f3a1c81e4ecd98a0aa34fdb17e",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMMDrude.so": "7cce4774e5a3dc6189ca1fa243284adc8d9b2990e2bfb492283f58963e5acb6a",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMMRPMD.so": "8cf435349c5e2f0732a1dba7339cbd6ce25d7a883776171f6772aa298fd9572c"
+    },
+    "case": "accum-l1",
+    "pair_mean_ms": 6.058983133333333,
+    "pair_median_ms": 6.07935,
+    "kernel_work_ms": 6.5810256,
+    "launches": [
+      [
+        528,
+        256,
+        64,
+        1024,
+        0
+      ]
+    ],
+    "kernels": [
+      {
+        "kernel": "computeNonbonded",
+        "calls": 30,
+        "mean_ms": 6.058983133333333,
+        "median_ms": 6.07935,
+        "total_ms": 181.769494
+      },
+      {
+        "kernel": "computeBondedForces",
+        "calls": 30,
+        "mean_ms": 0.229633,
+        "median_ms": 0.229767,
+        "total_ms": 6.88899
+      },
+      {
+        "kernel": "sortBuckets",
+        "calls": 30,
+        "mean_ms": 0.0927945,
+        "median_ms": 0.092755,
+        "total_ms": 2.783835
+      },
+      {
+        "kernel": "clearThreeBuffers",
+        "calls": 30,
+        "mean_ms": 0.055003366666666664,
+        "median_ms": 0.055074,
+        "total_ms": 1.650101
+      },
+      {
+        "kernel": "sortBoxData",
+        "calls": 30,
+        "mean_ms": 0.04949903333333333,
+        "median_ms": 0.049361,
+        "total_ms": 1.484971
+      },
+      {
+        "kernel": "findBlockBounds",
+        "calls": 30,
+        "mean_ms": 0.0438971,
+        "median_ms": 0.043730000000000005,
+        "total_ms": 1.316913
+      },
+      {
+        "kernel": "computeSortKeys",
+        "calls": 30,
+        "mean_ms": 0.024161833333333334,
+        "median_ms": 0.024209,
+        "total_ms": 0.724855
+      },
+      {
+        "kernel": "assignElementsToBuckets2",
+        "calls": 30,
+        "mean_ms": 0.0200218,
+        "median_ms": 0.0200485,
+        "total_ms": 0.600654
+      },
+      {
+        "kernel": "copyDataToBuckets",
+        "calls": 30,
+        "mean_ms": 0.0021569000000000002,
+        "median_ms": 0.002144,
+        "total_ms": 0.064707
+      },
+      {
+        "kernel": "computeBucketPositions",
+        "calls": 30,
+        "mean_ms": 0.0021025666666666665,
+        "median_ms": 0.00208,
+        "total_ms": 0.063077
+      },
+      {
+        "kernel": "findBlocksWithInteractions",
+        "calls": 30,
+        "mean_ms": 0.0018197666666666668,
+        "median_ms": 0.001792,
+        "total_ms": 0.054593
+      },
+      {
+        "kernel": "computeRange",
+        "calls": 30,
+        "mean_ms": 0.0009526000000000001,
+        "median_ms": 0.00096,
+        "total_ms": 0.028578
+      }
+    ]
+  },
+  {
+    "engine": "openmm",
+    "atoms": 2120220,
+    "exceptions": 3123810,
+    "fixture_sha256": "0ce1be260b86f73bd677f7a943cc8389950d7e43d188fed833ac8b36c44df843",
+    "output_shape": [
+      2120220,
+      3
+    ],
+    "output_dtype": "float64",
+    "output_units": "kJ/mol/nm",
+    "profiled": true,
+    "warmup": 30,
+    "calls": 30,
+    "samples_ms": [
+      60.368690988980234,
+      47.711537103168666,
+      51.734693930484354,
+      46.2804869748652,
+      46.102755004540086,
+      45.92479998245835,
+      45.59897293802351,
+      44.59965298883617,
+      43.69547904934734,
+      46.25712800770998,
+      46.07040400151163,
+      44.58928504027426,
+      45.844897045753896,
+      46.56075593084097,
+      44.902784982696176,
+      44.801378971897066,
+      44.76002894807607,
+      45.8526280708611,
+      46.17672099266201,
+      44.638818013481796,
+      44.147377950139344,
+      46.29480408038944,
+      46.86321294866502,
+      46.2135539855808,
+      44.56992109771818,
+      46.189354034140706,
+      46.613248996436596,
+      45.63725902698934,
+      44.65279506985098,
+      45.008121989667416
+    ],
+    "median_ms": 45.88871402665973,
+    "p95_ms": 51.734693930484354,
+    "reference_accuracy": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "post_accuracy": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "direct_energy_kjmol": 128344446.9751994,
+    "rebuild_checks": [],
+    "libraries": [
+      "/home/malixian/workspace/FastPo-openmm-opt/build-accum/libOpenMMCUDA.so",
+      "/home/malixian/workspace/cuda-compat-user/usr/local/cuda-13.4/compat/libcuda.so.615.71.10",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMM.so",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMMAmoeba.so",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMMDrude.so",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMMRPMD.so",
+      "/usr/local/cuda-12.8/targets/x86_64-linux/lib/libnvrtc.so.12.8.93"
+    ],
+    "backend_metadata": {
+      "backend": "OpenMM native PME direct force group0; reciprocal group1 excluded",
+      "openmm": "8.4"
+    },
+    "settings": {
+      "FASTPO_FORCE_CACHE_CONFIG": "l1",
+      "FASTPO_FORCE_ACCUMULATE_TARGET": "1",
+      "FASTPO_FORCE_BLOCKS_PER_SM": "6",
+      "FASTPO_FORCE_BLOCK_SIZE": "128"
+    },
+    "timing_semantics": "complete direct resident-input to host float64 Nx3 API wall time; profiled runs diagnostic only",
+    "library_sha256": {
+      "/home/malixian/workspace/FastPo-openmm-opt/build-accum/libOpenMMCUDA.so": "5b07285c7f7a4e1e2a60523f2fbfa5938beb7f38c1e1449dba1e4bb60aeda76e",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMM.so": "e475f2f7332d765c863b8f6dcbd963a78c0bea7b4c3535390e4a723d94f16e4d",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMMAmoeba.so": "fd00b6d625804504e40e9d811bb783be1fdcc9f3a1c81e4ecd98a0aa34fdb17e",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMMDrude.so": "7cce4774e5a3dc6189ca1fa243284adc8d9b2990e2bfb492283f58963e5acb6a",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMMRPMD.so": "8cf435349c5e2f0732a1dba7339cbd6ce25d7a883776171f6772aa298fd9572c"
+    },
+    "case": "accum-l1-grid6-b128",
+    "pair_mean_ms": 6.096939266666666,
+    "pair_median_ms": 6.1133690000000005,
+    "kernel_work_ms": 6.6164548666666665,
+    "launches": [
+      [
+        792,
+        128,
+        64,
+        512,
+        0
+      ]
+    ],
+    "kernels": [
+      {
+        "kernel": "computeNonbonded",
+        "calls": 30,
+        "mean_ms": 6.096939266666666,
+        "median_ms": 6.1133690000000005,
+        "total_ms": 182.908178
+      },
+      {
+        "kernel": "computeBondedForces",
+        "calls": 30,
+        "mean_ms": 0.22961443333333334,
+        "median_ms": 0.229655,
+        "total_ms": 6.888433
+      },
+      {
+        "kernel": "sortBuckets",
+        "calls": 30,
+        "mean_ms": 0.09138096666666666,
+        "median_ms": 0.091395,
+        "total_ms": 2.741429
+      },
+      {
+        "kernel": "clearThreeBuffers",
+        "calls": 30,
+        "mean_ms": 0.05492756666666666,
+        "median_ms": 0.0548815,
+        "total_ms": 1.647827
+      },
+      {
+        "kernel": "sortBoxData",
+        "calls": 30,
+        "mean_ms": 0.04942973333333334,
+        "median_ms": 0.0493295,
+        "total_ms": 1.482892
+      },
+      {
+        "kernel": "findBlockBounds",
+        "calls": 30,
+        "mean_ms": 0.04390736666666667,
+        "median_ms": 0.0439055,
+        "total_ms": 1.317221
+      },
+      {
+        "kernel": "computeSortKeys",
+        "calls": 30,
+        "mean_ms": 0.022977733333333333,
+        "median_ms": 0.022913,
+        "total_ms": 0.689332
+      },
+      {
+        "kernel": "assignElementsToBuckets2",
+        "calls": 30,
+        "mean_ms": 0.020361266666666666,
+        "median_ms": 0.020368999999999998,
+        "total_ms": 0.610838
+      },
+      {
+        "kernel": "copyDataToBuckets",
+        "calls": 30,
+        "mean_ms": 0.0021303,
+        "median_ms": 0.002112,
+        "total_ms": 0.063909
+      },
+      {
+        "kernel": "computeBucketPositions",
+        "calls": 30,
+        "mean_ms": 0.0019925333333333335,
+        "median_ms": 0.001984,
+        "total_ms": 0.059776
+      },
+      {
+        "kernel": "findBlocksWithInteractions",
+        "calls": 30,
+        "mean_ms": 0.0018379666666666667,
+        "median_ms": 0.0017925,
+        "total_ms": 0.055139
+      },
+      {
+        "kernel": "computeRange",
+        "calls": 30,
+        "mean_ms": 0.0009557333333333333,
+        "median_ms": 0.00096,
+        "total_ms": 0.028672
+      }
+    ]
+  },
+  {
+    "engine": "openmm",
+    "atoms": 2120220,
+    "exceptions": 3123810,
+    "fixture_sha256": "0ce1be260b86f73bd677f7a943cc8389950d7e43d188fed833ac8b36c44df843",
+    "output_shape": [
+      2120220,
+      3
+    ],
+    "output_dtype": "float64",
+    "output_units": "kJ/mol/nm",
+    "profiled": true,
+    "warmup": 30,
+    "calls": 30,
+    "samples_ms": [
+      58.96578298415989,
+      46.31678992882371,
+      51.131974905729294,
+      45.740438043139875,
+      44.80368096847087,
+      44.220845913514495,
+      45.346476952545345,
+      44.034532038494945,
+      43.6703689629212,
+      43.32702397368848,
+      43.34792192094028,
+      44.00569305289537,
+      44.682112988084555,
+      44.5600840030238,
+      44.439063989557326,
+      44.184760889038444,
+      44.10360206384212,
+      44.38522399868816,
+      50.383465946651995,
+      44.391821953468025,
+      44.21278601512313,
+      44.54186710063368,
+      44.209058047272265,
+      43.968443060293794,
+      44.61356601677835,
+      44.34060899075121,
+      44.27480499725789,
+      44.26769202109426,
+      44.93696196004748,
+      44.361835112795234
+    ],
+    "median_ms": 44.3735295557417,
+    "p95_ms": 51.131974905729294,
+    "reference_accuracy": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "post_accuracy": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "direct_energy_kjmol": 128344446.97519946,
+    "rebuild_checks": [],
+    "libraries": [
+      "/home/malixian/workspace/FastPo-openmm-opt/build-accum/libOpenMMCUDA.so",
+      "/home/malixian/workspace/cuda-compat-user/usr/local/cuda-13.4/compat/libcuda.so.615.71.10",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMM.so",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMMAmoeba.so",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMMDrude.so",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMMRPMD.so",
+      "/usr/local/cuda-12.8/targets/x86_64-linux/lib/libnvrtc.so.12.8.93"
+    ],
+    "backend_metadata": {
+      "backend": "OpenMM native PME direct force group0; reciprocal group1 excluded",
+      "openmm": "8.4"
+    },
+    "settings": {
+      "FASTPO_FORCE_ACCUMULATE_TARGET": "1"
+    },
+    "timing_semantics": "complete direct resident-input to host float64 Nx3 API wall time; profiled runs diagnostic only",
+    "library_sha256": {
+      "/home/malixian/workspace/FastPo-openmm-opt/build-accum/libOpenMMCUDA.so": "5b07285c7f7a4e1e2a60523f2fbfa5938beb7f38c1e1449dba1e4bb60aeda76e",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMM.so": "e475f2f7332d765c863b8f6dcbd963a78c0bea7b4c3535390e4a723d94f16e4d",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMMAmoeba.so": "fd00b6d625804504e40e9d811bb783be1fdcc9f3a1c81e4ecd98a0aa34fdb17e",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMMDrude.so": "7cce4774e5a3dc6189ca1fa243284adc8d9b2990e2bfb492283f58963e5acb6a",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMMRPMD.so": "8cf435349c5e2f0732a1dba7339cbd6ce25d7a883776171f6772aa298fd9572c"
+    },
+    "case": "accum",
+    "pair_mean_ms": 6.171605166666667,
+    "pair_median_ms": 6.186674,
+    "kernel_work_ms": 6.694150133333333,
+    "launches": [
+      [
+        528,
+        256,
+        64,
+        1024,
+        0
+      ]
+    ],
+    "kernels": [
+      {
+        "kernel": "computeNonbonded",
+        "calls": 30,
+        "mean_ms": 6.171605166666667,
+        "median_ms": 6.186674,
+        "total_ms": 185.148155
+      },
+      {
+        "kernel": "computeBondedForces",
+        "calls": 30,
+        "mean_ms": 0.22979233333333332,
+        "median_ms": 0.22983150000000002,
+        "total_ms": 6.89377
+      },
+      {
+        "kernel": "sortBuckets",
+        "calls": 30,
+        "mean_ms": 0.09275293333333333,
+        "median_ms": 0.092531,
+        "total_ms": 2.782588
+      },
+      {
+        "kernel": "clearThreeBuffers",
+        "calls": 30,
+        "mean_ms": 0.05524456666666667,
+        "median_ms": 0.055234,
+        "total_ms": 1.657337
+      },
+      {
+        "kernel": "sortBoxData",
+        "calls": 30,
+        "mean_ms": 0.0494471,
+        "median_ms": 0.049393,
+        "total_ms": 1.483413
+      },
+      {
+        "kernel": "findBlockBounds",
+        "calls": 30,
+        "mean_ms": 0.044072,
+        "median_ms": 0.0438895,
+        "total_ms": 1.32216
+      },
+      {
+        "kernel": "computeSortKeys",
+        "calls": 30,
+        "mean_ms": 0.024141666666666665,
+        "median_ms": 0.024161,
+        "total_ms": 0.72425
+      },
+      {
+        "kernel": "assignElementsToBuckets2",
+        "calls": 30,
+        "mean_ms": 0.020029433333333332,
+        "median_ms": 0.020048999999999997,
+        "total_ms": 0.6008830000000001
+      },
+      {
+        "kernel": "copyDataToBuckets",
+        "calls": 30,
+        "mean_ms": 0.0021504666666666665,
+        "median_ms": 0.002144,
+        "total_ms": 0.064514
+      },
+      {
+        "kernel": "computeBucketPositions",
+        "calls": 30,
+        "mean_ms": 0.0021227999999999998,
+        "median_ms": 0.00208,
+        "total_ms": 0.06368399999999999
+      },
+      {
+        "kernel": "findBlocksWithInteractions",
+        "calls": 30,
+        "mean_ms": 0.0018337333333333333,
+        "median_ms": 0.001824,
+        "total_ms": 0.055012
+      },
+      {
+        "kernel": "computeRange",
+        "calls": 30,
+        "mean_ms": 0.0009579333333333334,
+        "median_ms": 0.00096,
+        "total_ms": 0.028738
+      }
+    ]
+  },
+  {
+    "engine": "openmm",
+    "atoms": 2120220,
+    "exceptions": 3123810,
+    "fixture_sha256": "0ce1be260b86f73bd677f7a943cc8389950d7e43d188fed833ac8b36c44df843",
+    "output_shape": [
+      2120220,
+      3
+    ],
+    "output_dtype": "float64",
+    "output_units": "kJ/mol/nm",
+    "profiled": true,
+    "warmup": 30,
+    "calls": 30,
+    "samples_ms": [
+      62.61921301484108,
+      48.328163917176425,
+      54.77601394522935,
+      47.785458038561046,
+      46.60762695129961,
+      46.51012900285423,
+      45.58316699694842,
+      45.72533303871751,
+      47.69402998499572,
+      46.59033799543977,
+      46.55147099401802,
+      45.66333501134068,
+      44.97209191322327,
+      46.95659701246768,
+      47.12813603691757,
+      45.72323802858591,
+      45.485371025279164,
+      45.75948999263346,
+      45.32156605273485,
+      47.83793701790273,
+      48.40857395902276,
+      45.93206604477018,
+      45.08331697434187,
+      45.292789000086486,
+      45.347998035140336,
+      45.40603095665574,
+      45.281789964064956,
+      45.7082410575822,
+      45.62266590073705,
+      45.654350076802075
+    ],
+    "median_ms": 45.742411515675485,
+    "p95_ms": 54.77601394522935,
+    "reference_accuracy": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "post_accuracy": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "direct_energy_kjmol": 128344446.97519948,
+    "rebuild_checks": [],
+    "libraries": [
+      "/home/malixian/workspace/FastPo-openmm-opt/build-accum/libOpenMMCUDA.so",
+      "/home/malixian/workspace/cuda-compat-user/usr/local/cuda-13.4/compat/libcuda.so.615.71.10",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMM.so",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMMAmoeba.so",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMMDrude.so",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMMRPMD.so",
+      "/usr/local/cuda-12.8/targets/x86_64-linux/lib/libnvrtc.so.12.8.93"
+    ],
+    "backend_metadata": {
+      "backend": "OpenMM native PME direct force group0; reciprocal group1 excluded",
+      "openmm": "8.4"
+    },
+    "settings": {},
+    "timing_semantics": "complete direct resident-input to host float64 Nx3 API wall time; profiled runs diagnostic only",
+    "library_sha256": {
+      "/home/malixian/workspace/FastPo-openmm-opt/build-accum/libOpenMMCUDA.so": "5b07285c7f7a4e1e2a60523f2fbfa5938beb7f38c1e1449dba1e4bb60aeda76e",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMM.so": "e475f2f7332d765c863b8f6dcbd963a78c0bea7b4c3535390e4a723d94f16e4d",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMMAmoeba.so": "fd00b6d625804504e40e9d811bb783be1fdcc9f3a1c81e4ecd98a0aa34fdb17e",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMMDrude.so": "7cce4774e5a3dc6189ca1fa243284adc8d9b2990e2bfb492283f58963e5acb6a",
+      "/public-data/malixian/npt-benchmark/env/lib/libOpenMMRPMD.so": "8cf435349c5e2f0732a1dba7339cbd6ce25d7a883776171f6772aa298fd9572c"
+    },
+    "case": "default",
+    "pair_mean_ms": 6.195299733333333,
+    "pair_median_ms": 6.2057175,
+    "kernel_work_ms": 6.7170906666666665,
+    "launches": [
+      [
+        528,
+        256,
+        56,
+        1024,
+        0
+      ]
+    ],
+    "kernels": [
+      {
+        "kernel": "computeNonbonded",
+        "calls": 30,
+        "mean_ms": 6.195299733333333,
+        "median_ms": 6.2057175,
+        "total_ms": 185.858992
+      },
+      {
+        "kernel": "computeBondedForces",
+        "calls": 30,
+        "mean_ms": 0.2300149,
+        "median_ms": 0.22994399999999998,
+        "total_ms": 6.900447
+      },
+      {
+        "kernel": "sortBuckets",
+        "calls": 30,
+        "mean_ms": 0.09216116666666667,
+        "median_ms": 0.092051,
+        "total_ms": 2.764835
+      },
+      {
+        "kernel": "clearThreeBuffers",
+        "calls": 30,
+        "mean_ms": 0.05525426666666667,
+        "median_ms": 0.055122000000000004,
+        "total_ms": 1.657628
+      },
+      {
+        "kernel": "sortBoxData",
+        "calls": 30,
+        "mean_ms": 0.04928283333333333,
+        "median_ms": 0.049234,
+        "total_ms": 1.478485
+      },
+      {
+        "kernel": "findBlockBounds",
+        "calls": 30,
+        "mean_ms": 0.04396016666666667,
+        "median_ms": 0.0438895,
+        "total_ms": 1.318805
+      },
+      {
+        "kernel": "computeSortKeys",
+        "calls": 30,
+        "mean_ms": 0.024174833333333333,
+        "median_ms": 0.024241,
+        "total_ms": 0.725245
+      },
+      {
+        "kernel": "assignElementsToBuckets2",
+        "calls": 30,
+        "mean_ms": 0.019979466666666668,
+        "median_ms": 0.020033,
+        "total_ms": 0.599384
+      },
+      {
+        "kernel": "copyDataToBuckets",
+        "calls": 30,
+        "mean_ms": 0.0021419,
+        "median_ms": 0.002144,
+        "total_ms": 0.06425700000000001
+      },
+      {
+        "kernel": "computeBucketPositions",
+        "calls": 30,
+        "mean_ms": 0.0020767999999999997,
+        "median_ms": 0.00208,
+        "total_ms": 0.062304
+      },
+      {
+        "kernel": "findBlocksWithInteractions",
+        "calls": 30,
+        "mean_ms": 0.0018016666666666667,
+        "median_ms": 0.001776,
+        "total_ms": 0.05405
+      },
+      {
+        "kernel": "computeRange",
+        "calls": 30,
+        "mean_ms": 0.0009429333333333333,
+        "median_ms": 0.000928,
+        "total_ms": 0.028288
+      }
+    ]
+  }
+]

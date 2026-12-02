@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-03",
+  "host": "gxn70",
+  "openmm_python_full_version": "8.4.0.dev-4768436",
+  "installed_revision": "47684368dbbe4185d068be77d32a962059cfc37c",
+  "official_revision": "47684368dbbe4185d068be77d32a962059cfc37c",
+  "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+  "cmake": "cmake version 3.22.1",
+  "nvcc": "Build cuda_12.8.r12.8/compiler.35583870_0",
+  "files": {
+    "installed_core": {
+      "path": "/public-data/malixian/npt-benchmark/env/lib/libOpenMM.so",
+      "sha256": "e475f2f7332d765c863b8f6dcbd963a78c0bea7b4c3535390e4a723d94f16e4d"
+    },
+    "installed_cuda": {
+      "path": "/public-data/malixian/npt-benchmark/env/lib/libOpenMMCUDA.so",
+      "sha256": "50fd384e50330ecc9026a8ebda2b0bdbbc9cf56a988f478af52324305283147e"
+    },
+    "tunable_cuda": {
+      "path": "/home/malixian/workspace/FastPo-openmm-opt/build/libOpenMMCUDA.so",
+      "sha256": "371ca237008000671adefcaf1bf0eacf8e80d21e2df33e7c3e1a350f423933c1"
+    },
+    "aggregation_cuda": {
+      "path": "/home/malixian/workspace/FastPo-openmm-opt/build-accum/libOpenMMCUDA.so",
+      "sha256": "5b07285c7f7a4e1e2a60523f2fbfa5938beb7f38c1e1449dba1e4bb60aeda76e"
+    },
+    "compat_driver": {
+      "path": "/home/malixian/workspace/cuda-compat-user/usr/local/cuda-13.4/compat/libcuda.so.1",
+      "sha256": "cbb5066afe62a76570d1d8100b94ad0d691327917bd51f3be917241855bba2a1"
+    }
+  },
+  "actual_sources": {
+    "openmm-src/platforms/cuda/src/CudaNonbondedUtilities.cpp": "dafb857ac61abe9b890b071f234e75b80a7cdfe8d0c03c574ab6b12e1fb13be1",
+    "openmm-accum-src/platforms/cuda/src/CudaNonbondedUtilities.cpp": "653a8a3a094fc6009b3364d946ce0258707e72b62ebbe89884e07614574c22f5",
+    "openmm-accum-src/platforms/cuda/src/kernels/nonbonded.cu": "c2469cace0334e559e9323cb9ba7f56711a63a30598f980cca65ffe552b721e3"
+  },
+  "note": "No environment libraries overwritten; source builds use NVRTC12.8 and installed CUDA backend uses13.4. Primary gain must compare within the same build. Compat driver preload is target-process only for NCU."
+}

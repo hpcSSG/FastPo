@@ -1,0 +1,64 @@
+{
+  "profiled": true,
+  "diagnostic_only": true,
+  "replay": "kernel",
+  "cache_control": "all",
+  "clock_control": "none",
+  "launch_skip": 2,
+  "launch_count": 3,
+  "warmup": 30,
+  "calls": 8,
+  "kernel": "computeNonbonded",
+  "sections": [
+    "SpeedOfLight",
+    "LaunchStats",
+    "Occupancy"
+  ],
+  "extra_metrics": {
+    "dram_read_bytes": "dram__bytes_read.sum",
+    "dram_write_bytes": "dram__bytes_write.sum",
+    "l2_traffic_bytes": "lts__t_bytes.sum",
+    "global_reduction_sectors": "l1tex__t_sectors_pipe_lsu_mem_global_op_red.sum",
+    "global_atomic_sectors": "l1tex__t_sectors_pipe_lsu_mem_global_op_atom.sum"
+  },
+  "plugin": "/home/malixian/workspace/FastPo-openmm-opt/plugins-accum/libOpenMMCUDA.so",
+  "plugin_sha256": "5b07285c7f7a4e1e2a60523f2fbfa5938beb7f38c1e1449dba1e4bb60aeda76e",
+  "compatibility_driver": "/home/malixian/workspace/cuda-compat-user/usr/local/cuda-13.4/compat/libcuda.so.615.71.10",
+  "compatibility_driver_sha256": "cbb5066afe62a76570d1d8100b94ad0d691327917bd51f3be917241855bba2a1",
+  "fixture_sha256": "0ce1be260b86f73bd677f7a943cc8389950d7e43d188fed833ac8b36c44df843",
+  "fixture_metadata": {
+    "atoms": 2120220,
+    "cells": 90,
+    "shape": [
+      3,
+      5,
+      6
+    ],
+    "exceptions": 3123810,
+    "input_sha256": "64274d1bb31cdf55f8ca278d10c2a85d942beeb2fe77b0420ac6171e56e74d77",
+    "fixture_sha256": "0ce1be260b86f73bd677f7a943cc8389950d7e43d188fed833ac8b36c44df843",
+    "alpha": 2.9202899494484487,
+    "mesh": [
+      168,
+      280,
+      336
+    ],
+    "openmm": "8.4",
+    "reference_force_norm": 1427386.9549256202,
+    "quantization": "float32 coordinates, particle/exception parameters and orthorhombic box before all contexts",
+    "scope": "Native PME direct force group; reciprocal exclusion correction and physical exceptions included"
+  },
+  "helper_and_patch_sha256": {
+    "ncu.py": "7845dbcd48f2c263ba94ff3abb283eed3f1b0b80239316881d670de181ed5462",
+    "case.py": "7e30fae9f3bad4484b0c19564cc1f4c0fffcd14da48ad18da4917c4d09e6d4dc",
+    "openmm.patch": "f8738ee25f11d98504434c2d38a1556b64570cf74736ab5e8f586dcec8a33531",
+    "target_accum.patch": "c994647c761435734f640c454d6f88744e899ce76984d57ae6395f4fd5ffeb98"
+  },
+  "source_root": "/home/malixian/workspace/FastPo-openmm-opt/openmm-accum-src",
+  "source_sha256": {
+    "platforms/cuda/src/CudaNonbondedUtilities.cpp": "653a8a3a094fc6009b3364d946ce0258707e72b62ebbe89884e07614574c22f5",
+    "platforms/cuda/src/kernels/nonbonded.cu": "c2469cace0334e559e9323cb9ba7f56711a63a30598f980cca65ffe552b721e3"
+  },
+  "ncu_version": "NVIDIA (R) Nsight Compute Command Line Profiler\nCopyright (c) 2018-2025 NVIDIA Corporation\nVersion 2025.1.1.0 (build 35528883) (public-release)\n",
+  "gpu_identity": "GPU-3a6d868b-775e-3236-988f-2772678876f2, NVIDIA H100 80GB HBM3, 570.211.01"
+}

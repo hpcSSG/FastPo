@@ -29,6 +29,12 @@ CLI help and the scan controller import no NumPy/OpenMM/cuPotential modules.
 
 ## Nonbonded kernel profiling and CUDA reproduction
 
+The [OpenMM optimization experiment](openmm_optimization/REPORT.md) analyzes
+cuPo's parallel/data-access evidence, supplies opt-in OpenMM source patches,
+and compares same-build defaults with launch/cache tuning on identical DHFR
+inputs. It includes correctness, independent kernel/API timings, NCU counters,
+and the negative result from fixed64 target-force write aggregation.
+
 The [matched real-DHFR comparison](dhfr_matched/REPORT.md) uses identical
 coordinates, per-particle force-field parameters, exceptions and periodic boxes
 for native OpenMM, explicit cuPotential PME, and the CUDA direct-space kernel.

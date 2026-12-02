@@ -1,0 +1,21 @@
+{
+  "arithmetic_model": {
+    "randomized_cases": 10000,
+    "deterministic_cases": 5,
+    "warp_boundary_splits_checked": 10000,
+    "status": "equal"
+  },
+  "actual_patch_and_source": {
+    "base_revision": "47684368dbbe4185d068be77d32a962059cfc37c",
+    "patches_applied": true,
+    "macro_off_equal_combinations": 8,
+    "macro_on_inactive_equal_combinations": 6,
+    "patched_tree_byte_match": true,
+    "sha256": {
+      "openmm.patch": "f8738ee25f11d98504434c2d38a1556b64570cf74736ab5e8f586dcec8a33531",
+      "target_accum.patch": "c994647c761435734f640c454d6f88744e899ce76984d57ae6395f4fd5ffeb98",
+      "platforms/cuda/src/CudaNonbondedUtilities.cpp": "653a8a3a094fc6009b3364d946ce0258707e72b62ebbe89884e07614574c22f5",
+      "platforms/cuda/src/kernels/nonbonded.cu": "c2469cace0334e559e9323cb9ba7f56711a63a30598f980cca65ffe552b721e3"
+    }
+  }
+}

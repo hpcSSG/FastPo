@@ -1,0 +1,72 @@
+{
+  "engine": "openmm",
+  "atoms": 2120220,
+  "exceptions": 3123810,
+  "gpu_identity": "GPU-3a6d868b-775e-3236-988f-2772678876f2, NVIDIA H100 80GB HBM3, 570.211.01",
+  "fixture_sha256": "0ce1be260b86f73bd677f7a943cc8389950d7e43d188fed833ac8b36c44df843",
+  "output_shape": [
+    2120220,
+    3
+  ],
+  "output_dtype": "float64",
+  "output_units": "kJ/mol/nm",
+  "profiled": true,
+  "warmup": 30,
+  "calls": 8,
+  "samples_ms": [
+    56.91302800551057,
+    45.52923294249922,
+    1781.3203999539837,
+    513.1571639794856,
+    569.5798330707476,
+    45.4480160260573,
+    44.94814702775329,
+    44.3586609326303
+  ],
+  "median_ms": 51.221130474004894,
+  "p95_ms": 1781.3203999539837,
+  "validation_only": false,
+  "reference_accuracy": {
+    "nrmse": 0.0,
+    "max_abs": 0.0,
+    "max_scaled": 0.0
+  },
+  "post_accuracy": {
+    "nrmse": 0.0,
+    "max_abs": 0.0,
+    "max_scaled": 0.0
+  },
+  "direct_energy_kjmol": 128344446.97519952,
+  "combined_request": {
+    "force_error": {
+      "nrmse": 7.333306624603268e-08,
+      "max_abs": 0.0008544921875,
+      "max_scaled": 0.000213623046875
+    },
+    "energy_kjmol": 128344446.97519952,
+    "energy_relative_error": 0.0
+  },
+  "rebuild_checks": [],
+  "libraries": [
+    "/home/malixian/workspace/FastPo-openmm-opt/build-accum/libOpenMMCUDA.so",
+    "/home/malixian/workspace/cuda-compat-user/usr/local/cuda-13.4/compat/libcuda.so.615.71.10",
+    "/public-data/malixian/npt-benchmark/env/lib/libOpenMM.so",
+    "/public-data/malixian/npt-benchmark/env/lib/libOpenMMAmoeba.so",
+    "/public-data/malixian/npt-benchmark/env/lib/libOpenMMDrude.so",
+    "/public-data/malixian/npt-benchmark/env/lib/libOpenMMRPMD.so",
+    "/usr/local/cuda-12.8/targets/x86_64-linux/lib/libnvrtc.so.12.8.93"
+  ],
+  "backend_metadata": {
+    "backend": "OpenMM native PME direct force group0; reciprocal group1 excluded",
+    "openmm": "8.4"
+  },
+  "settings": {},
+  "timing_semantics": "complete direct resident-input to host float64 Nx3 API wall time; profiled runs diagnostic only",
+  "library_sha256": {
+    "/home/malixian/workspace/FastPo-openmm-opt/build-accum/libOpenMMCUDA.so": "5b07285c7f7a4e1e2a60523f2fbfa5938beb7f38c1e1449dba1e4bb60aeda76e",
+    "/public-data/malixian/npt-benchmark/env/lib/libOpenMM.so": "e475f2f7332d765c863b8f6dcbd963a78c0bea7b4c3535390e4a723d94f16e4d",
+    "/public-data/malixian/npt-benchmark/env/lib/libOpenMMAmoeba.so": "fd00b6d625804504e40e9d811bb783be1fdcc9f3a1c81e4ecd98a0aa34fdb17e",
+    "/public-data/malixian/npt-benchmark/env/lib/libOpenMMDrude.so": "7cce4774e5a3dc6189ca1fa243284adc8d9b2990e2bfb492283f58963e5acb6a",
+    "/public-data/malixian/npt-benchmark/env/lib/libOpenMMRPMD.so": "8cf435349c5e2f0732a1dba7339cbd6ce25d7a883776171f6772aa298fd9572c"
+  }
+}

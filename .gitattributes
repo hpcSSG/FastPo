@@ -3,6 +3,8 @@
 *.cu text eol=lf
 *.cuh text eol=lf
 *.sh text eol=lf
+# Patch context includes significant blank-line prefixes; preserve exact bytes.
+*.patch text eol=lf -whitespace
 *.jsonl text eol=lf
 *.md text eol=lf
 *.json text eol=lf

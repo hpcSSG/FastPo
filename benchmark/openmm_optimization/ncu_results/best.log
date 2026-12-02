@@ -1,0 +1,8 @@
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 915091 (/public-data/malixian/npt-benchmark/env/bin/python-cupo)
+==PROF== Profiling "computeNonbonded": 0%....50%....100% - 10 passes
+==PROF== Profiling "computeNonbonded": 0%....50%....100% - 10 passes
+==PROF== Profiling "computeNonbonded": 0%....50%....100% - 10 passes
+{"output": "/public-data/malixian/npt-benchmark/openmm-opt/ncu/best.json", "median_ms": 57.05064657377079, "accuracy": {"nrmse": 0.0, "max_abs": 0.0, "max_scaled": 0.0}}
+==PROF== Disconnected from process 915091
+==PROF== Report: /public-data/malixian/npt-benchmark/openmm-opt/ncu/best.ncu-rep

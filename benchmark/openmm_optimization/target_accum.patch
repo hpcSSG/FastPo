@@ -1,0 +1,70 @@
+--- a/platforms/cuda/src/CudaNonbondedUtilities.cpp
++++ b/platforms/cuda/src/CudaNonbondedUtilities.cpp
+@@ -713,6 +713,14 @@
+     if (includeEnergy)
+         defines["INCLUDE_ENERGY"] = "1";
+     defines["THREAD_BLOCK_SIZE"] = context.intToString(forceThreadBlockSize);
++    const char* accumulateTarget = std::getenv("FASTPO_FORCE_ACCUMULATE_TARGET");
++    if (accumulateTarget != NULL) {
++        string value(accumulateTarget);
++        if (value == "1")
++            defines["FASTPO_FORCE_ACCUMULATE_TARGET"] = "1";
++        else if (value != "0")
++            throw OpenMMException("FASTPO_FORCE_ACCUMULATE_TARGET must be 0 or 1");
++    }
+     double maxCutoff = 0.0;
+     for (int i = 0; i < 32; i++) {
+         if ((groups&(1<<i)) != 0) {
+--- a/platforms/cuda/src/kernels/nonbonded.cu
++++ b/platforms/cuda/src/kernels/nonbonded.cu
+@@ -284,6 +284,11 @@
+     // atomIndices can probably be shuffled as well
+     // but it probably wouldn't make things any faster
+     __shared__ int atomIndices[THREAD_BLOCK_SIZE];
++#if defined(FASTPO_FORCE_ACCUMULATE_TARGET) && defined(INCLUDE_FORCES) && defined(USE_NEIGHBOR_LIST)
++    // Sum already-rounded tile forces modulo 2^64; do not sum floating forces.
++    unsigned long long targetForceX = 0, targetForceY = 0, targetForceZ = 0;
++    unsigned int accumulatedTarget = 0xFFFFFFFFu;
++#endif
+     
+     while (pos < end) {
+         const bool hasExclusions = false;
+@@ -456,9 +461,24 @@
+ 
+             // Write results.
+ #ifdef INCLUDE_FORCES
++#if defined(FASTPO_FORCE_ACCUMULATE_TARGET) && defined(INCLUDE_FORCES) && defined(USE_NEIGHBOR_LIST)
++            if (accumulatedTarget != atom1) {
++                if (accumulatedTarget < NUM_ATOMS) {
++                    atomicAdd(&forceBuffers[accumulatedTarget], targetForceX);
++                    atomicAdd(&forceBuffers[accumulatedTarget+PADDED_NUM_ATOMS], targetForceY);
++                    atomicAdd(&forceBuffers[accumulatedTarget+2*PADDED_NUM_ATOMS], targetForceZ);
++                }
++                accumulatedTarget = atom1;
++                targetForceX = targetForceY = targetForceZ = 0;
++            }
++            targetForceX += static_cast<unsigned long long>(realToFixedPoint(force.x));
++            targetForceY += static_cast<unsigned long long>(realToFixedPoint(force.y));
++            targetForceZ += static_cast<unsigned long long>(realToFixedPoint(force.z));
++#else
+             atomicAdd(&forceBuffers[atom1], static_cast<unsigned long long>(realToFixedPoint(force.x)));
+             atomicAdd(&forceBuffers[atom1+PADDED_NUM_ATOMS], static_cast<unsigned long long>(realToFixedPoint(force.y)));
+             atomicAdd(&forceBuffers[atom1+2*PADDED_NUM_ATOMS], static_cast<unsigned long long>(realToFixedPoint(force.z)));
++#endif
+ #ifdef USE_NEIGHBOR_LIST
+             unsigned int atom2 = atomIndices[threadIdx.x];
+ #else
+@@ -473,6 +493,13 @@
+         }
+         pos++;
+     }
++#if defined(FASTPO_FORCE_ACCUMULATE_TARGET) && defined(INCLUDE_FORCES) && defined(USE_NEIGHBOR_LIST)
++    if (accumulatedTarget < NUM_ATOMS) {
++        atomicAdd(&forceBuffers[accumulatedTarget], targetForceX);
++        atomicAdd(&forceBuffers[accumulatedTarget+PADDED_NUM_ATOMS], targetForceY);
++        atomicAdd(&forceBuffers[accumulatedTarget+2*PADDED_NUM_ATOMS], targetForceZ);
++    }
++#endif
+     
+     // Third loop: single pairs that aren't part of a tile.
+     

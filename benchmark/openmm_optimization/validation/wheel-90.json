@@ -1,0 +1,129 @@
+{
+  "engine": "openmm",
+  "atoms": 2120220,
+  "exceptions": 3123810,
+  "fixture_sha256": "0ce1be260b86f73bd677f7a943cc8389950d7e43d188fed833ac8b36c44df843",
+  "output_shape": [
+    2120220,
+    3
+  ],
+  "output_dtype": "float64",
+  "output_units": "kJ/mol/nm",
+  "profiled": false,
+  "warmup": 1,
+  "calls": 0,
+  "samples_ms": [],
+  "median_ms": null,
+  "p95_ms": null,
+  "validation_only": true,
+  "reference_accuracy": {
+    "nrmse": 0.0,
+    "max_abs": 0.0,
+    "max_scaled": 0.0
+  },
+  "post_accuracy": {
+    "nrmse": 0.0,
+    "max_abs": 0.0,
+    "max_scaled": 0.0
+  },
+  "direct_energy_kjmol": 128344446.97519942,
+  "combined_request": {
+    "force_error": {
+      "nrmse": 7.333306624603268e-08,
+      "max_abs": 0.0008544921875,
+      "max_scaled": 0.000213623046875
+    },
+    "energy_kjmol": 128344446.97519942,
+    "energy_relative_error": 0.0
+  },
+  "rebuild_checks": [
+    {
+      "snapshot": "translated",
+      "positions_sha256": "47d0d1c7e93824728fdd5ec842af0c1a24a914458239615b0ff71d67072d41ff",
+      "energy_kjmol": 128344446.48099205,
+      "combined_request": {
+        "force_error": {
+          "nrmse": 7.334310862121658e-08,
+          "max_abs": 0.0008544921875,
+          "max_scaled": 0.0002593994140625
+        },
+        "energy_kjmol": 128344446.48099205,
+        "energy_relative_error": 0.0
+      }
+    },
+    {
+      "snapshot": "jittered",
+      "positions_sha256": "1314407a20c04fd553adb07fd735a17e8e53335e47e769fe9055214761f51c7c",
+      "energy_kjmol": 128344447.49294789,
+      "combined_request": {
+        "force_error": {
+          "nrmse": 7.350887048652803e-08,
+          "max_abs": 0.0007023811340332031,
+          "max_scaled": 0.00035858154296875
+        },
+        "energy_kjmol": 128344447.49294789,
+        "energy_relative_error": 0.0
+      }
+    },
+    {
+      "snapshot": "restored",
+      "positions_sha256": "5c5799001be014d89c1352255cdb5ca2ea6c91ccb484c92ab7eb0643c4759d56",
+      "energy_kjmol": 128344446.883841,
+      "combined_request": {
+        "force_error": {
+          "nrmse": 7.331732914261656e-08,
+          "max_abs": 0.0008544921875,
+          "max_scaled": 0.000213623046875
+        },
+        "energy_kjmol": 128344446.883841,
+        "energy_relative_error": 0.0
+      }
+    }
+  ],
+  "libraries": [
+    "/home/malixian/workspace/cuda-compat-user/usr/local/cuda-13.4/compat/libcuda.so.615.71.10",
+    "/public-data/malixian/npt-benchmark/env/lib/libOpenMM.so",
+    "/public-data/malixian/npt-benchmark/env/lib/libOpenMMAmoeba.so",
+    "/public-data/malixian/npt-benchmark/env/lib/libOpenMMDrude.so",
+    "/public-data/malixian/npt-benchmark/env/lib/libOpenMMRPMD.so",
+    "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMAmoebaCUDA.so",
+    "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMAmoebaOpenCL.so",
+    "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMAmoebaReference.so",
+    "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMCPU.so",
+    "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMCUDA.so",
+    "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMDrudeCUDA.so",
+    "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMDrudeOpenCL.so",
+    "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMDrudeReference.so",
+    "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMOpenCL.so",
+    "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMPME.so",
+    "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMRPMDCUDA.so",
+    "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMRPMDOpenCL.so",
+    "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMRPMDReference.so",
+    "/public-data/malixian/npt-benchmark/env/targets/x86_64-linux/lib/libnvrtc.so.13.4.92"
+  ],
+  "backend_metadata": {
+    "backend": "OpenMM native PME direct force group0; reciprocal group1 excluded",
+    "openmm": "8.4"
+  },
+  "settings": {},
+  "timing_semantics": "correctness only; no timing samples",
+  "library_sha256": {
+    "/public-data/malixian/npt-benchmark/env/lib/libOpenMM.so": "e475f2f7332d765c863b8f6dcbd963a78c0bea7b4c3535390e4a723d94f16e4d",
+    "/public-data/malixian/npt-benchmark/env/lib/libOpenMMAmoeba.so": "fd00b6d625804504e40e9d811bb783be1fdcc9f3a1c81e4ecd98a0aa34fdb17e",
+    "/public-data/malixian/npt-benchmark/env/lib/libOpenMMDrude.so": "7cce4774e5a3dc6189ca1fa243284adc8d9b2990e2bfb492283f58963e5acb6a",
+    "/public-data/malixian/npt-benchmark/env/lib/libOpenMMRPMD.so": "8cf435349c5e2f0732a1dba7339cbd6ce25d7a883776171f6772aa298fd9572c",
+    "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMAmoebaCUDA.so": "b51efb6fbc139508dcb5abc5e03c8b778cd2697addd15e89afcc2af501c2704a",
+    "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMAmoebaOpenCL.so": "0bccfbd9014e78703100263acde51078621a6b589b6ab1db1a8ffac3d3a0fd19",
+    "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMAmoebaReference.so": "d16a04ba6272faad825c90a47dc805077bc506d1ad25bda275f1537fcbb2fde3",
+    "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMCPU.so": "d4f664b5f52ad53f82e1984815cd871ccd593781220228ef25f5397cebeb3b7e",
+    "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMCUDA.so": "50fd384e50330ecc9026a8ebda2b0bdbbc9cf56a988f478af52324305283147e",
+    "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMDrudeCUDA.so": "259885d124b7055413d776caa1c42dd27a748264954f38e2a4b3420cab0c1455",
+    "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMDrudeOpenCL.so": "7288f2aef219119143f89d9fff4259371877ed98287148b61c0c083fe3f32a77",
+    "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMDrudeReference.so": "b5ef301baa4a1425f6474d4e28c7a249a17d1a4f375ced83445ea02040a95f76",
+    "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMOpenCL.so": "54759da1bf38285e0f749d551592c7ad2bc151da5f1874afc7fa1f5a66bbaf43",
+    "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMPME.so": "7234991250dee5b6e8c9eb086d665498f1be4bdd907733cfe0ff8247e425e000",
+    "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMRPMDCUDA.so": "3eacbb2342faf120ec2eaeb5b52ecbb7fb933200839d0bec1d09de9755040617",
+    "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMRPMDOpenCL.so": "1e5a9fefebe13d96548d95e7d1fb236ab5177597bbfe6c0af2810a83fd8710e2",
+    "/public-data/malixian/npt-benchmark/env/lib/plugins/libOpenMMRPMDReference.so": "d7d38bb885ef355f0c4cf38e4346bfb80d6a8da5f2f9a1059fcbbbed24e86f38"
+  }
+}
