@@ -1,5 +1,7 @@
 # OpenMM/cuPo PME 短程主核并行与访存对照
 
+后续 [SASS分析](SASS_ANALYSIS.md) 已确认目标sm_90函数包含HMMA候选筛选、shared整数力累加及global归约路径，细化了下文仅基于grid/block提出的假设；仍未证明64目标×8线程映射。
+
 2026-12-02，在相同物理GPU3（H10080GB）上，对同一份2,120,220原子DHFR公共输入补测各3次NCU样本。两者均为PME，非Prolate。输入SHA256为 `0ce1be260b86f73bd677f7a943cc8389950d7e43d188fed833ac8b36c44df843`。原始CSV和日志、三次样本与中位数见 [ncu-pair/metrics.json](ncu-pair/metrics.json)。
 
 ## 实测对照
