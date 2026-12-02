@@ -7,6 +7,7 @@ benchmark/results*/
 benchmark/*.nsys-rep
 benchmark/*.sqlite
 *.nsys-rep
+*.ncu-rep
 *.sqlite
 *.tar.gz
 *.zip

@@ -1,0 +1,26 @@
+{"args": ["--n"], "exit_code": 2, "stderr": "missing value for --n"}
+{"args": ["--repeats"], "exit_code": 2, "stderr": "missing value for --repeats"}
+{"args": ["--mode"], "exit_code": 2, "stderr": "missing value for --mode"}
+{"args": ["--block"], "exit_code": 2, "stderr": "missing value for --block"}
+{"args": ["--n", "abc"], "exit_code": 2, "stderr": "invalid integer: abc"}
+{"args": ["--n", "4096garbage"], "exit_code": 2, "stderr": "invalid integer: 4096garbage"}
+{"args": ["--n", "9999999999999999999999999999"], "exit_code": 2, "stderr": "invalid integer: 9999999999999999999999999999"}
+{"args": ["--n", ""], "exit_code": 2, "stderr": "invalid integer:"}
+{"args": ["--n", "-1"], "exit_code": 2, "stderr": ""}
+{"args": ["--n", "215"], "exit_code": 2, "stderr": ""}
+{"args": ["--repeats", "0"], "exit_code": 2, "stderr": ""}
+{"args": ["--mode", "3"], "exit_code": 2, "stderr": ""}
+{"args": ["--mode", "-2"], "exit_code": 2, "stderr": ""}
+{"args": ["--block", "32"], "exit_code": 2, "stderr": ""}
+{"args": ["--unknown"], "exit_code": 2, "stderr": ""}
+{"args": ["--spacing"], "exit_code": 2, "stderr": "missing value for --spacing"}
+{"args": ["--spacing", "abc"], "exit_code": 2, "stderr": "spacing must be a finite number greater than 0.1: abc"}
+{"args": ["--spacing", "0"], "exit_code": 2, "stderr": "spacing must be a finite number greater than 0.1: 0"}
+{"args": ["--spacing", "-1"], "exit_code": 2, "stderr": "spacing must be a finite number greater than 0.1: -1"}
+{"args": ["--spacing", "inf"], "exit_code": 2, "stderr": "spacing must be a finite number greater than 0.1: inf"}
+{"args": ["--spacing", "nan"], "exit_code": 2, "stderr": "spacing must be a finite number greater than 0.1: nan"}
+{"args": ["--spacing", "1e30"], "exit_code": 2, "stderr": "derived cell grid exceeds int indexing range"}
+{"args": ["--spacing", "3.4028234e38"], "exit_code": 2, "stderr": "derived box exceeds finite float range"}
+{"args": ["--spacing", "1000"], "exit_code": 2, "stderr": "derived cell grid exceeds int indexing range"}
+{"args": ["--spacing", "201.8"], "exit_code": 2, "stderr": "derived cell grid exceeds int indexing range"}
+{"args": ["--n", "8193", "--validate"], "exit_code": 2, "stderr": ""}

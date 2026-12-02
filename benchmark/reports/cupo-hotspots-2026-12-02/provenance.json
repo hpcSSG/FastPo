@@ -1,0 +1,22 @@
+{
+  "analysis_source_sha256": {
+    "analyze_hotspots.py": "1b81ec186a5482c326cd23ce39367bfcb211dfd576f0566662cd3e390e8f5158",
+    "profile_hotspots.py": "1948a855cdde252885c5c44666b20973b6a2c7e68bae0d6ae715c018c09a566e",
+    "plot_hotspots.py": "6c48b4c74ef726b29dd80ffacf10731188f691e8330faed2a898da4e8a506748",
+    "profiling_tools/__init__.py": "235edcadf0aaa95a77a04520f762d28d41ddf3cfe0fd413f79e9e65b1dbc2271",
+    "profiling_tools/hotspots.py": "9d696589d80706a36c91e7a83bf2113e044c696e1bf035bd307c4832683e1eeb",
+    "profiling_tools/ncu.py": "38face3552f22cd418c3bee087860c9728ac356eaf299e7be72507a2add460f5"
+  },
+  "vendor_worker_base_commit": "d2217898d6104a98048a263a7459dce83656403f",
+  "timing_windows": 8,
+  "vendor_ncu_launches": 30,
+  "python_regressions": 36,
+  "timing_capture_steps_each": 150,
+  "ncu_replay": "kernel",
+  "ncu_clock_control": "none",
+  "ncu_cache_control": "all(default)",
+  "vendor_target_env": "private CUDA13.4/glibc2.39 Python; same-version GCONV_PATH, UTF-8",
+  "public_path_normalization": "home roots only; numeric fields unchanged",
+  "csv_hashes": "timing records retain both original and LF-normalized CSV hashes",
+  "cuda_repro_source_sha256": "0ddc3d2e5d0580d3973302cbbbda5806c6426b862175ab7c3daf8f56ad411ff7"
+}

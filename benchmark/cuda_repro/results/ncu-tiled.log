@@ -1,0 +1,6 @@
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 4191665 ($REPRO_ROOT/repro)
+==PROF== Profiling "tiled_kernel" - 0: 0%....50%....100% - 10 passes
+{"type":"device","gpu":"NVIDIA H100 80GB HBM3","n":2000000,"spacing":1.25}
+==PROF== Disconnected from process 4191665
+==PROF== Report: $OUTPUT/ncu-tiled.ncu-rep

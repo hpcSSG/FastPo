@@ -1,0 +1,26 @@
+{
+  "ncu_version": "NVIDIA (R) Nsight Compute Command Line Profiler\nCopyright (c) 2018-2025 NVIDIA Corporation\nVersion 2025.1.1.0 (build 35528883) (public-release)\n",
+  "gpu": "NVIDIA H100 80GB HBM3, GPU-f070b1c1-83b3-cc1e-3962-136b69446838, 570.211.01",
+  "replay": "kernel",
+  "cache_control": "all (NCU default)",
+  "clock_control": "none",
+  "sections": [
+    "SpeedOfLight",
+    "LaunchStats",
+    "Occupancy"
+  ],
+  "launch_skip": 2,
+  "launches": 3,
+  "scenario": "dhfr",
+  "cells": [
+    45,
+    90
+  ],
+  "targets": [
+    "pair",
+    "interpolate",
+    "rowsort",
+    "migrate",
+    "spread"
+  ]
+}

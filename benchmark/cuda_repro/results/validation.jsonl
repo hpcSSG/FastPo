@@ -1,0 +1,10 @@
+{"type":"device","gpu":"NVIDIA H100 80GB HBM3","n":4096,"spacing":1.25}
+{"type":"validation","n":4096,"mode":0,"block":64,"nrmse":4.11826611e-06,"max_abs":1.08749766e-06,"coverage":4096,"max_reference_abs":0.154019803,"abs_limit":0.0002}
+{"type":"validation","n":4096,"mode":0,"block":128,"nrmse":4.11826611e-06,"max_abs":1.08749766e-06,"coverage":4096,"max_reference_abs":0.154019803,"abs_limit":0.0002}
+{"type":"validation","n":4096,"mode":0,"block":256,"nrmse":4.11826611e-06,"max_abs":1.08749766e-06,"coverage":4096,"max_reference_abs":0.154019803,"abs_limit":0.0002}
+{"type":"validation","n":4096,"mode":1,"block":64,"nrmse":4.08884672e-06,"max_abs":1.06422651e-06,"coverage":4096,"max_reference_abs":0.154019803,"abs_limit":0.0002}
+{"type":"validation","n":4096,"mode":1,"block":128,"nrmse":4.08884672e-06,"max_abs":1.06422651e-06,"coverage":4096,"max_reference_abs":0.154019803,"abs_limit":0.0002}
+{"type":"validation","n":4096,"mode":1,"block":256,"nrmse":4.08884672e-06,"max_abs":1.06422651e-06,"coverage":4096,"max_reference_abs":0.154019803,"abs_limit":0.0002}
+{"type":"validation","n":4096,"mode":2,"block":64,"nrmse":4.08884672e-06,"max_abs":1.06422651e-06,"coverage":4096,"max_reference_abs":0.154019803,"abs_limit":0.0002}
+{"type":"validation","n":4096,"mode":2,"block":128,"nrmse":4.08884672e-06,"max_abs":1.06422651e-06,"coverage":4096,"max_reference_abs":0.154019803,"abs_limit":0.0002}
+{"type":"validation","n":4096,"mode":2,"block":256,"nrmse":4.08884672e-06,"max_abs":1.06422651e-06,"coverage":4096,"max_reference_abs":0.154019803,"abs_limit":0.0002}

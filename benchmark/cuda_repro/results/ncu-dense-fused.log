@@ -1,0 +1,6 @@
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 4191918 ($REPRO_ROOT/repro)
+==PROF== Profiling "force_kernel" - 0: 0%....50%....100% - 10 passes
+{"type":"device","gpu":"NVIDIA H100 80GB HBM3","n":1000000,"spacing":0.625}
+==PROF== Disconnected from process 4191918
+==PROF== Report: $OUTPUT/ncu-dense-fused.ncu-rep

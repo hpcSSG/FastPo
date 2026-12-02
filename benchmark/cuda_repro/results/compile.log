@@ -1,0 +1,86 @@
+ptxas info    : 39 bytes gmem
+ptxas info    : Compiling entry function '_ZN3cub17CUB_200700_900_NS29DeviceRadixSortOnesweepKernelINS0_21DeviceRadixSortPolicyIjjjE9Policy900ELb0EjjjiiNS0_6detail21identity_decomposer_tEEEvPT5_S8_PT3_PKS9_PT1_PKSD_PT2_PKSH_T4_iiT6_' for 'sm_90'
+ptxas info    : Function properties for _ZN3cub17CUB_200700_900_NS29DeviceRadixSortOnesweepKernelINS0_21DeviceRadixSortPolicyIjjjE9Policy900ELb0EjjjiiNS0_6detail21identity_decomposer_tEEEvPT5_S8_PT3_PKS9_PT1_PKSD_PT2_PKSH_T4_iiT6_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 80 registers, used 1 barriers, 36352 bytes smem
+ptxas info    : Compile time = 178.996 ms
+ptxas info    : Compiling entry function '_ZN3cub17CUB_200700_900_NS33DeviceRadixSortExclusiveSumKernelINS0_21DeviceRadixSortPolicyIjjjE9Policy900EjEEvPT0_' for 'sm_90'
+ptxas info    : Function properties for _ZN3cub17CUB_200700_900_NS33DeviceRadixSortExclusiveSumKernelINS0_21DeviceRadixSortPolicyIjjjE9Policy900EjEEvPT0_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 24 registers, used 1 barriers, 1184 bytes smem
+ptxas info    : Compile time = 5.015 ms
+ptxas info    : Compiling entry function '_ZN3cub17CUB_200700_900_NS30DeviceRadixSortHistogramKernelINS0_21DeviceRadixSortPolicyIjjjE9Policy900ELb0EjjNS0_6detail21identity_decomposer_tEEEvPT2_PKT1_S7_iiT3_' for 'sm_90'
+ptxas info    : Function properties for _ZN3cub17CUB_200700_900_NS30DeviceRadixSortHistogramKernelINS0_21DeviceRadixSortPolicyIjjjE9Policy900ELb0EjjNS0_6detail21identity_decomposer_tEEEvPT2_PKT1_S7_iiT3_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 38 registers, used 1 barriers, 4096 bytes smem
+ptxas info    : Compile time = 27.777 ms
+ptxas info    : Compiling entry function '_ZN3cub17CUB_200700_900_NS30DeviceRadixSortDownsweepKernelINS0_21DeviceRadixSortPolicyIjjjE9Policy900ELb1ELb0EjjjNS0_6detail21identity_decomposer_tEEEvPKT2_PS7_PKT3_PSB_PT4_SF_iiNS0_13GridEvenShareISF_EET5_' for 'sm_90'
+ptxas info    : Function properties for _ZN3cub17CUB_200700_900_NS30DeviceRadixSortDownsweepKernelINS0_21DeviceRadixSortPolicyIjjjE9Policy900ELb1ELb0EjjjNS0_6detail21identity_decomposer_tEEEvPKT2_PS7_PKT3_PSB_PT4_SF_iiNS0_13GridEvenShareISF_EET5_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 48384 bytes smem
+ptxas info    : Compile time = 256.345 ms
+ptxas info    : Compiling entry function '_ZN3cub17CUB_200700_900_NS30DeviceRadixSortDownsweepKernelINS0_21DeviceRadixSortPolicyIjjjE9Policy900ELb0ELb0EjjjNS0_6detail21identity_decomposer_tEEEvPKT2_PS7_PKT3_PSB_PT4_SF_iiNS0_13GridEvenShareISF_EET5_' for 'sm_90'
+ptxas info    : Function properties for _ZN3cub17CUB_200700_900_NS30DeviceRadixSortDownsweepKernelINS0_21DeviceRadixSortPolicyIjjjE9Policy900ELb0ELb0EjjjNS0_6detail21identity_decomposer_tEEEvPKT2_PS7_PKT3_PSB_PT4_SF_iiNS0_13GridEvenShareISF_EET5_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 47616 bytes smem
+ptxas info    : Compile time = 160.417 ms
+ptxas info    : Compiling entry function '_ZN3cub17CUB_200700_900_NS23RadixSortScanBinsKernelINS0_21DeviceRadixSortPolicyIjjjE9Policy900EjEEvPT0_i' for 'sm_90'
+ptxas info    : Function properties for _ZN3cub17CUB_200700_900_NS23RadixSortScanBinsKernelINS0_21DeviceRadixSortPolicyIjjjE9Policy900EjEEvPT0_i
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 80 registers, used 1 barriers, 47120 bytes smem
+ptxas info    : Compile time = 21.094 ms
+ptxas info    : Compiling entry function '_ZN3cub17CUB_200700_900_NS28DeviceRadixSortUpsweepKernelINS0_21DeviceRadixSortPolicyIjjjE9Policy900ELb1ELb0EjjNS0_6detail21identity_decomposer_tEEEvPKT2_PT3_SA_iiNS0_13GridEvenShareISA_EET4_' for 'sm_90'
+ptxas info    : Function properties for _ZN3cub17CUB_200700_900_NS28DeviceRadixSortUpsweepKernelINS0_21DeviceRadixSortPolicyIjjjE9Policy900ELb1ELb0EjjNS0_6detail21identity_decomposer_tEEEvPKT2_PT3_SA_iiNS0_13GridEvenShareISA_EET4_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 16384 bytes smem
+ptxas info    : Compile time = 45.587 ms
+ptxas info    : Compiling entry function '_ZN3cub17CUB_200700_900_NS28DeviceRadixSortUpsweepKernelINS0_21DeviceRadixSortPolicyIjjjE9Policy900ELb0ELb0EjjNS0_6detail21identity_decomposer_tEEEvPKT2_PT3_SA_iiNS0_13GridEvenShareISA_EET4_' for 'sm_90'
+ptxas info    : Function properties for _ZN3cub17CUB_200700_900_NS28DeviceRadixSortUpsweepKernelINS0_21DeviceRadixSortPolicyIjjjE9Policy900ELb0ELb0EjjNS0_6detail21identity_decomposer_tEEEvPKT2_PT3_SA_iiNS0_13GridEvenShareISA_EET4_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, used 1 barriers, 32768 bytes smem
+ptxas info    : Compile time = 35.013 ms
+ptxas info    : Compiling entry function '_ZN3cub17CUB_200700_900_NS31DeviceRadixSortSingleTileKernelINS0_21DeviceRadixSortPolicyIjjjE9Policy900ELb0EjjjNS0_6detail21identity_decomposer_tEEEvPKT1_PS7_PKT2_PSB_T3_iiT4_' for 'sm_90'
+ptxas info    : Function properties for _ZN3cub17CUB_200700_900_NS31DeviceRadixSortSingleTileKernelINS0_21DeviceRadixSortPolicyIjjjE9Policy900ELb0EjjjNS0_6detail21identity_decomposer_tEEEvPKT1_PS7_PKT2_PSB_T3_iiT4_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 33856 bytes smem
+ptxas info    : Compile time = 39.115 ms
+ptxas info    : Compiling entry function '_ZN3cub17CUB_200700_900_NS11EmptyKernelIvEEvv' for 'sm_90'
+ptxas info    : Function properties for _ZN3cub17CUB_200700_900_NS11EmptyKernelIvEEvv
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 4 registers, used 0 barriers
+ptxas info    : Compile time = 0.412 ms
+ptxas info    : Compiling entry function '_Z12force_kernelILi0EEvPK6float4PKjPKiS6_P6float3iif' for 'sm_90'
+ptxas info    : Function properties for _Z12force_kernelILi0EEvPK6float4PKjPKiS6_P6float3iif
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 39 registers, used 0 barriers
+ptxas info    : Compile time = 14.721 ms
+ptxas info    : Compiling entry function '_Z12force_kernelILi2EEvPK6float4PKjPKiS6_P6float3iif' for 'sm_90'
+ptxas info    : Function properties for _Z12force_kernelILi2EEvPK6float4PKjPKiS6_P6float3iif
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 36 registers, used 0 barriers
+ptxas info    : Compile time = 18.409 ms
+ptxas info    : Compiling entry function '_Z12force_kernelILi1EEvPK6float4PKjPKiS6_P6float3iif' for 'sm_90'
+ptxas info    : Function properties for _Z12force_kernelILi1EEvPK6float4PKjPKiS6_P6float3iif
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers
+ptxas info    : Compile time = 13.401 ms
+ptxas info    : Compiling entry function '_Z12tiled_kernelPK6float4PKiS3_P6float3if' for 'sm_90'
+ptxas info    : Function properties for _Z12tiled_kernelPK6float4PKiS3_P6float3if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 46 registers, used 1 barriers
+ptxas info    : Compile time = 16.511 ms
+ptxas info    : Compiling entry function '_Z14combine_kernelPK6float3S1_PS_i' for 'sm_90'
+ptxas info    : Function properties for _Z14combine_kernelPK6float3S1_PS_i
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 18 registers, used 0 barriers
+ptxas info    : Compile time = 1.277 ms
+ptxas info    : Compiling entry function '_Z13ranges_kernelPKjS0_PK6float4PS1_PiS5_i' for 'sm_90'
+ptxas info    : Function properties for _Z13ranges_kernelPKjS0_PK6float4PS1_PiS5_i
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 16 registers, used 0 barriers
+ptxas info    : Compile time = 1.937 ms
+ptxas info    : Compiling entry function '_Z11keys_kernelPK6float4PjS2_iif' for 'sm_90'
+ptxas info    : Function properties for _Z11keys_kernelPK6float4PjS2_iif
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 14 registers, used 0 barriers
+ptxas info    : Compile time = 1.318 ms

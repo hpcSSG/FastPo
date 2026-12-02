@@ -27,6 +27,18 @@ Numerical failures and timeouts stop a scan and are never counted as GPU OOM.
 `summarize.py` and `plot_results.py` remain separate utility commands.
 CLI help and the scan controller import no NumPy/OpenMM/cuPotential modules.
 
+## Nonbonded kernel profiling and CUDA reproduction
+
+The [cuPotential hotspot study](reports/cupo-hotspots-2026-12-02/REPORT.md)
+contains per-kernel timing/call distributions, 30 vendor NCU samples covering
+SM/memory/DRAM utilization, launch dimensions, registers and shared memory, and
+an [independent CUDA/CUB prototype](cuda_repro/README.md) with CPU-reference
+checks, fusion/tiling/block-size experiments and sparse/dense cell fixtures.
+The timing study finds direct pairs first, reciprocal work second, and the
+cell/matrix update chain only about5% of summed nonbonded kernel time.
+`analyze_hotspots.py`, `profile_hotspots.py`, `plot_hotspots.py` and the focused
+`profiling_tools` modules provide the reproducible analysis/capture interfaces.
+
 ## Environment
 
 Python 3.12, OpenMM 8.4, NVIDIA cuPotential OpenMM plugin 0.3.5, and a CUDA GPU.

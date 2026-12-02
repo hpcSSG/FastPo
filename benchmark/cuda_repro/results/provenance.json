@@ -1,0 +1,54 @@
+{
+  "source_sha256": "0ddc3d2e5d0580d3973302cbbbda5806c6426b862175ab7c3daf8f56ad411ff7",
+  "binary_sha256": "d2647c252676eeb0e970cbe973619f9a7bcb20e4e82645248034644672d5cd94",
+  "compiler_flags": "-O3 -std=c++17 -arch=sm_90 -lineinfo -Xptxas=-v",
+  "profiles_match_final_source": true,
+  "clock_control": "none",
+  "sections": [
+    "LaunchStats",
+    "SpeedOfLight",
+    "Occupancy"
+  ],
+  "warmup_force_iterations": 5,
+  "captures": [
+    {
+      "name": "split",
+      "n": 2000000,
+      "spacing": 1.25,
+      "mode": 0,
+      "block": 128
+    },
+    {
+      "name": "fused",
+      "n": 2000000,
+      "spacing": 1.25,
+      "mode": 1,
+      "block": 128
+    },
+    {
+      "name": "tiled",
+      "n": 2000000,
+      "spacing": 1.25,
+      "mode": 2,
+      "block": 128
+    },
+    {
+      "name": "dense-fused",
+      "n": 1000000,
+      "spacing": 0.625,
+      "mode": 1,
+      "block": 256
+    },
+    {
+      "name": "dense-tiled",
+      "n": 1000000,
+      "spacing": 0.625,
+      "mode": 2,
+      "block": 64
+    }
+  ],
+  "binary_report_path": "$OUTPUT/ncu-<name>.ncu-rep",
+  "source_path": "$REPRO_ROOT/repro.cu",
+  "sanitization": "Machine-specific absolute roots replaced with portable placeholders; original hashes and numerical values retained.",
+  "cli_negative_checks": 26
+}

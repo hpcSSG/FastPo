@@ -1,0 +1,10 @@
+{"type":"device","gpu":"NVIDIA H100 80GB HBM3","n":1000000,"spacing":0.625}
+{"type":"scale_check","n":1000000,"mode":0,"block":64,"nrmse_vs_split":0,"max_abs":0,"coverage":1000000,"nonempty_cells":15625,"max_cell_occupancy":64,"max_reference_abs":546.39447,"abs_limit":0.109278894}
+{"type":"scale_check","n":1000000,"mode":0,"block":128,"nrmse_vs_split":0,"max_abs":0,"coverage":1000000,"nonempty_cells":15625,"max_cell_occupancy":64,"max_reference_abs":546.39447,"abs_limit":0.109278894}
+{"type":"scale_check","n":1000000,"mode":0,"block":256,"nrmse_vs_split":0,"max_abs":0,"coverage":1000000,"nonempty_cells":15625,"max_cell_occupancy":64,"max_reference_abs":546.39447,"abs_limit":0.109278894}
+{"type":"scale_check","n":1000000,"mode":1,"block":64,"nrmse_vs_split":4.80919997e-07,"max_abs":0.000854492188,"coverage":1000000,"nonempty_cells":15625,"max_cell_occupancy":64,"max_reference_abs":546.39447,"abs_limit":0.109278894}
+{"type":"scale_check","n":1000000,"mode":1,"block":128,"nrmse_vs_split":4.80919997e-07,"max_abs":0.000854492188,"coverage":1000000,"nonempty_cells":15625,"max_cell_occupancy":64,"max_reference_abs":546.39447,"abs_limit":0.109278894}
+{"type":"scale_check","n":1000000,"mode":1,"block":256,"nrmse_vs_split":4.80919997e-07,"max_abs":0.000854492188,"coverage":1000000,"nonempty_cells":15625,"max_cell_occupancy":64,"max_reference_abs":546.39447,"abs_limit":0.109278894}
+{"type":"scale_check","n":1000000,"mode":2,"block":64,"nrmse_vs_split":4.80919997e-07,"max_abs":0.000854492188,"coverage":1000000,"nonempty_cells":15625,"max_cell_occupancy":64,"max_reference_abs":546.39447,"abs_limit":0.109278894}
+{"type":"scale_check","n":1000000,"mode":2,"block":128,"nrmse_vs_split":4.80919997e-07,"max_abs":0.000854492188,"coverage":1000000,"nonempty_cells":15625,"max_cell_occupancy":64,"max_reference_abs":546.39447,"abs_limit":0.109278894}
+{"type":"scale_check","n":1000000,"mode":2,"block":256,"nrmse_vs_split":4.80919997e-07,"max_abs":0.000854492188,"coverage":1000000,"nonempty_cells":15625,"max_cell_occupancy":64,"max_reference_abs":546.39447,"abs_limit":0.109278894}

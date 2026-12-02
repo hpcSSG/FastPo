@@ -1,0 +1,42 @@
+test_balanced_candidates (test_benchmark.ScaleTests.test_balanced_candidates) ... ok
+test_bracket (test_benchmark.ScaleTests.test_bracket) ... ok
+test_failures (test_benchmark.ScaleTests.test_failures) ... ok
+test_resume_requires_exact_settings (test_benchmark.ScaleTests.test_resume_requires_exact_settings) ... ok
+test_shape (test_benchmark.ScaleTests.test_shape) ... ok
+test_call_counts_and_nonbonded_denominator_do_not_include_integrator (test_hotspots.HotspotTest.test_call_counts_and_nonbonded_denominator_do_not_include_integrator) ... ok
+test_pair_force_and_neighbor_update_are_distinct_from_reciprocal (test_hotspots.HotspotTest.test_pair_force_and_neighbor_update_are_distinct_from_reciprocal) ... ok
+test_sqlite_distribution_requires_matching_capture_and_sampling (test_hotspots.HotspotTest.test_sqlite_distribution_requires_matching_capture_and_sampling) ... ok
+test_unknown_work_is_kept_and_group_totals_are_conserved (test_hotspots.HotspotTest.test_unknown_work_is_kept_and_group_totals_are_conserved) ... ok
+test_backend_module_edits_invalidate_resume_fingerprint (test_modular_contract.ModularContractTest.test_backend_module_edits_invalidate_resume_fingerprint) ... ok
+test_case_executes_root_entry_point_from_another_directory (test_modular_contract.ModularContractTest.test_case_executes_root_entry_point_from_another_directory) ... {"status": "ok", "entry": "root", "peak_gpu_memory_mib_sampled": 0, "elapsed_seconds": 0.43731045722961426}
+ok
+test_cli_help_does_not_import_gpu_packages (test_modular_contract.ModularContractTest.test_cli_help_does_not_import_gpu_packages) ... ok
+test_compact_export_rejects_scaled_units_instead_of_mislabeling_ns (test_ncu.NcuCsvTest.test_compact_export_rejects_scaled_units_instead_of_mislabeling_ns) ... ok
+test_compact_metrics_keep_dram_distinct_from_memory_hierarchy (test_ncu.NcuCsvTest.test_compact_metrics_keep_dram_distinct_from_memory_hierarchy) ... ok
+test_vertical_export_groups_metrics_by_launch (test_ncu.NcuCsvTest.test_vertical_export_groups_metrics_by_launch) ... ok
+test_wide_raw_export_skips_unit_row_and_preserves_launch_dimensions (test_ncu.NcuCsvTest.test_wide_raw_export_skips_unit_row_and_preserves_launch_dimensions) ... ok
+test_operator_plot_rejects_stale_trace_metadata (test_plot.PlotInputTest.test_operator_plot_rejects_stale_trace_metadata) ... ok
+test_fingerprint_changes_with_minimization_and_gpu (test_process.ProcessTest.test_fingerprint_changes_with_minimization_and_gpu) ... ok
+test_timeout_kills_grandchild (test_process.ProcessTest.test_timeout_kills_grandchild) ... ok
+test_worker_arguments_share_settings (test_process.ProcessTest.test_worker_arguments_share_settings) ... ok
+test_stats_reads_explicit_sqlite_export (test_profile.ProfileTest.test_stats_reads_explicit_sqlite_export) ... ok
+test_missing_runtime_is_explicit (test_runtime.RuntimeTest.test_missing_runtime_is_explicit) ... ok
+test_supports_both_runtime_majors (test_runtime.RuntimeTest.test_supports_both_runtime_majors) ... ok
+test_attempts_upper_limit_before_stopping (test_scan.ScanTest.test_attempts_upper_limit_before_stopping) ... ok
+test_oom_at_start_has_no_success_bracket (test_scan.ScanTest.test_oom_at_start_has_no_success_bracket) ... ok
+test_refines_real_oom_bracket (test_scan.ScanTest.test_refines_real_oom_bracket) ... ok
+test_stops_at_observed_memory_headroom_goal (test_scan.ScanTest.test_stops_at_observed_memory_headroom_goal) ... ok
+test_incompatible_components_are_not_joined_to_new_npt (test_summary.SummaryTest.test_incompatible_components_are_not_joined_to_new_npt) ... ok
+test_joins_only_matching_trace (test_summary.SummaryTest.test_joins_only_matching_trace) ... ok
+test_old_trace_is_rejected_after_input_or_sampling_changes (test_summary.SummaryTest.test_old_trace_is_rejected_after_input_or_sampling_changes) ... ok
+test_parameter_indices_and_counts (test_system.ReplicateSystemTest.test_parameter_indices_and_counts) ... ok
+test_topology_bonds_and_box (test_topology.ReplicationTest.test_topology_bonds_and_box) ... ok
+test_categories (test_trace.TraceTests.test_categories) ... ok
+test_extensive_energy_passes (test_validation.ValidationTest.test_extensive_energy_passes) ... ok
+test_finite_but_wrong_energy_is_rejected (test_validation.ValidationTest.test_finite_but_wrong_energy_is_rejected) ... ok
+test_nonfinite_energy_is_numerical_failure (test_validation.ValidationTest.test_nonfinite_energy_is_numerical_failure) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 2.278s
+
+OK
