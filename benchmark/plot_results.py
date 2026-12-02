@@ -2,6 +2,24 @@
 import argparse
 import json
 from pathlib import Path
+from nptbench.validation import matching_measurement
+
+
+def operator_points(directories,scenario,backend,category):
+    """Return chart points only for traces matching complete NPT identity."""
+    records=[]
+    for directory in directories:
+        for file in (Path(directory)/'profiles').glob(f'{scenario}-{backend}-*-operators.json'):
+            trace=json.loads(file.read_text())
+            name=file.name.removesuffix('-operators.json')
+            npt_path=Path(directory)/(name+'-npt.json')
+            if not npt_path.exists():continue
+            npt=json.loads(npt_path.read_text())
+            if not matching_measurement(npt,trace):continue
+            value=trace['operator_ms_per_step'].get(category)
+            if value is not None and value>0:records.append((npt['atoms'],value))
+    return sorted(records)
+
 
 def main():
     import matplotlib
@@ -48,18 +66,7 @@ def main():
         for j,backend in enumerate(['openmm','cupotential']):
             ax=axes[i,j]
             for category,color in colors.items():
-                records=[]
-                for directory in args.directories:
-                    for file in (Path(directory)/'profiles').glob(f'{scenario}-{backend}-*-operators.json'):
-                        trace=json.loads(file.read_text())
-                        name=file.name.removesuffix('-operators.json')
-                        npt_path=Path(directory)/(name+'-npt.json')
-                        if not npt_path.exists():continue
-                        npt=json.loads(npt_path.read_text())
-                        if trace.get('status')!='ok' or trace.get('experiment_fingerprint')!=npt.get('experiment_fingerprint'):continue
-                        value=trace['operator_ms_per_step'].get(category)
-                        if value is not None and value>0:records.append((npt['atoms'],value))
-                records.sort()
+                records=operator_points(args.directories,scenario,backend,category)
                 if records:ax.plot(*zip(*records),marker='o',markersize=3,color=color,label=category)
             ax.set(title=f'{scenario.upper()} / {backend}',xlabel='Atoms',ylabel='Summed GPU kernel time (ms/step)',xscale='log',yscale='log')
             ax.grid(alpha=.25)

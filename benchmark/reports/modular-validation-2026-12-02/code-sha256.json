@@ -1,0 +1,17 @@
+{
+  "benchmark.py": "ce8dd37f2fa1ded10db34c4023a89c20fbb0d47aff5a0b7f1b354dc75f451be1",
+  "profile_case.py": "f2e3733fe74ca057185e19addffed63ad1f7ca3e2f67e1d1135b8cc4c20211ba",
+  "trace_summary.py": "632a25a54c053fb06284a81b877d7d6e0e7f5bb51f7af41a6e4e81a44d5f0f65",
+  "nptbench/__init__.py": "d9817cc8e177059069fff2f0acb155108999c8001c6975e5fd0ce80ea1fa6d82",
+  "nptbench/backends.py": "d0dee8feaa725ab28f0f84bf4f4d74d475041f7134e2ddde515035299d1f82ba",
+  "nptbench/cli.py": "4a22aa6b3203073c454967d6731cc537026d10b59e3611dca7774ee5ef4c0727",
+  "nptbench/process.py": "16ee5bf19e57e9bd64dc932ca377f77a8ec2c2fa3d8f5acfc0e043f1e3a6923f",
+  "nptbench/profiling.py": "e26306ac582a44a7d403e3cfcd004053231efa91db7df899610a9b1ac5062704",
+  "nptbench/runtime.py": "7ee2c8f89a45ccd7d1b66406b06763a09c31a8f5b03bebbe1d25c5b145cf2d41",
+  "nptbench/scaling.py": "0748e4a2035d9e7275073651c491552a99b7f2a9dfb1701567f974db5d8900a9",
+  "nptbench/scan.py": "e457e96d13d8ecc292050f5f8bd3ad3d7dcb5ed0814e325bf14dcf2253f59234",
+  "nptbench/scenarios.py": "d26b724a75c2491095002ed59cff4696c153f2a6bb62cee27d61d9086babcbfb",
+  "nptbench/systems.py": "1d84687d8828d4f526222c1c30c79b47127d55d191f65a54bcf6e359a05e7a5e",
+  "nptbench/validation.py": "c7fde21f70afc0ea76fbe40f9794a79a6489cb0b801c2853d2e093a615bccddf",
+  "nptbench/worker.py": "fb9c8655156faf52848de9fd50864ff282f64097ab6b70b0a9af6c20e13e06b3"
+}

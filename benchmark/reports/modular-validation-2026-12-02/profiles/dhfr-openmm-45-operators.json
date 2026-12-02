@@ -20,11 +20,11 @@
     ]
   ],
   "operator_ms_per_step": {
-    "nonbonded": 7.113733073333333,
-    "bonded": 0.3315917133333333,
-    "other": 0.16541738666666667,
-    "integrator": 0.34696936666666667,
-    "barostat": 0.028157913333333333
+    "nonbonded": 7.1035066,
+    "bonded": 0.33292679333333336,
+    "other": 0.16504838666666666,
+    "integrator": 0.34672929999999996,
+    "barostat": 0.027732133333333332
   },
   "scenario": "dhfr",
   "backend": "openmm",
@@ -33,6 +33,6 @@
   "provenance_sha256": "76f6fc8e9db3b6b1e4a72bbe1bbbe169d71436f0d7b6d0a0ef6b4e9fc272ca83",
   "warmup": 50,
   "repeats": 3,
-  "experiment_fingerprint": "f98d13394798dbec0bda8e8b16ae0915f4c1c4e36ef22833311cbd168bd8e964",
+  "experiment_fingerprint": "3a61e807ae0e2e165ae9af28519116f64276db0440485d7139095035f9215aad",
   "status": "ok"
 }

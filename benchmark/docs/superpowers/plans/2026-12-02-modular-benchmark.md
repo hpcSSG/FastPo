@@ -28,5 +28,21 @@ Historical performance is not re-labelled as measurements of the new layout.
   the CLI and GPU worker behavior; run unit and remote integration tests.
 - [x] Add portable README, prepared fixtures, compact historical reports and CI;
   verify links and exclude credentials/environment/raw trace files.
-- [ ] Run million-atom NPT and captured profiling through the new package on both
+- [x] Run million-atom NPT and captured profiling through the new package on both
   backends, request independent review, fix material issues, commit and push.
+
+## Verification and review ledger
+
+The isolated remote environment passed28 tests. Both backends completed
+DHFR1,060,110-atom NPT and matching Nsight captures through the final package.
+Evidence and exact executable-source hashes are under
+`reports/modular-validation-2026-12-02`.
+
+Independent review confirmed the extraction preserves the physics paths and
+identified two inherited reporting hazards. Complete identity matching now
+rejects stale trace or component records after input, sampling or code changes.
+The new regressions were observed failing before the fixes and passing after.
+An existing Linux cleanup test also now accepts ESRCH when a process disappears
+between opening and reading /proc/status. LF attributes keep checked-out Python
+source bytes consistent with the recorded code hashes. No material review issues
+remain. Publication uses a normal fast-forward update, preserving the base README.

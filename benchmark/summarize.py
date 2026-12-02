@@ -3,6 +3,7 @@ import csv
 import json
 from pathlib import Path
 import sys
+from nptbench.validation import matching_measurement
 
 def summarize(root):
     groups={}
@@ -20,14 +21,14 @@ def summarize(root):
         profile=Path(root)/'profiles'/f'{scenario}-{backend}-{cells}-operators.json'
         if profile.exists():
             trace=json.loads(profile.read_text())
-            if trace.get('status')=='ok' and trace.get('experiment_fingerprint')==npt.get('experiment_fingerprint'):
+            if matching_measurement(npt,trace):
                 for name,value in trace['operator_ms_per_step'].items():
                     row[name+'_gpu_trace_ms']=value
-        if 'nvt' in modes:
+        if 'nvt' in modes and matching_measurement(npt,modes['nvt']):
             row['barostat_incremental_ms']=row['npt_ms']-modes['nvt']['step']['median_ms']
-        if 'integrator' in modes:
+        if 'integrator' in modes and matching_measurement(npt,modes['integrator']):
             row['integrator_force_free_ms']=modes['integrator']['step']['median_ms']
-        if 'forces' in modes:
+        if 'forces' in modes and matching_measurement(npt,modes['forces']):
             for name in ('nonbonded','bonded'):
                 row[name+'_diagnostic_ms']=modes['forces'][name]['median_ms']
         rows.append(row)

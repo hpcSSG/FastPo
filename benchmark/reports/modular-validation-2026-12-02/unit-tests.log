@@ -4,9 +4,10 @@ test_failures (test_benchmark.ScaleTests.test_failures) ... ok
 test_resume_requires_exact_settings (test_benchmark.ScaleTests.test_resume_requires_exact_settings) ... ok
 test_shape (test_benchmark.ScaleTests.test_shape) ... ok
 test_backend_module_edits_invalidate_resume_fingerprint (test_modular_contract.ModularContractTest.test_backend_module_edits_invalidate_resume_fingerprint) ... ok
-test_case_executes_root_entry_point_from_another_directory (test_modular_contract.ModularContractTest.test_case_executes_root_entry_point_from_another_directory) ... {"status": "ok", "entry": "root", "peak_gpu_memory_mib_sampled": 0, "elapsed_seconds": 0.35546064376831055}
+test_case_executes_root_entry_point_from_another_directory (test_modular_contract.ModularContractTest.test_case_executes_root_entry_point_from_another_directory) ... {"status": "ok", "entry": "root", "peak_gpu_memory_mib_sampled": 0, "elapsed_seconds": 0.40398669242858887}
 ok
 test_cli_help_does_not_import_gpu_packages (test_modular_contract.ModularContractTest.test_cli_help_does_not_import_gpu_packages) ... ok
+test_operator_plot_rejects_stale_trace_metadata (test_plot.PlotInputTest.test_operator_plot_rejects_stale_trace_metadata) ... ok
 test_fingerprint_changes_with_minimization_and_gpu (test_process.ProcessTest.test_fingerprint_changes_with_minimization_and_gpu) ... ok
 test_timeout_kills_grandchild (test_process.ProcessTest.test_timeout_kills_grandchild) ... ok
 test_worker_arguments_share_settings (test_process.ProcessTest.test_worker_arguments_share_settings) ... ok
@@ -17,7 +18,9 @@ test_attempts_upper_limit_before_stopping (test_scan.ScanTest.test_attempts_uppe
 test_oom_at_start_has_no_success_bracket (test_scan.ScanTest.test_oom_at_start_has_no_success_bracket) ... ok
 test_refines_real_oom_bracket (test_scan.ScanTest.test_refines_real_oom_bracket) ... ok
 test_stops_at_observed_memory_headroom_goal (test_scan.ScanTest.test_stops_at_observed_memory_headroom_goal) ... ok
+test_incompatible_components_are_not_joined_to_new_npt (test_summary.SummaryTest.test_incompatible_components_are_not_joined_to_new_npt) ... ok
 test_joins_only_matching_trace (test_summary.SummaryTest.test_joins_only_matching_trace) ... ok
+test_old_trace_is_rejected_after_input_or_sampling_changes (test_summary.SummaryTest.test_old_trace_is_rejected_after_input_or_sampling_changes) ... ok
 test_parameter_indices_and_counts (test_system.ReplicateSystemTest.test_parameter_indices_and_counts) ... ok
 test_topology_bonds_and_box (test_topology.ReplicationTest.test_topology_bonds_and_box) ... ok
 test_categories (test_trace.TraceTests.test_categories) ... ok
@@ -26,6 +29,6 @@ test_finite_but_wrong_energy_is_rejected (test_validation.ValidationTest.test_fi
 test_nonfinite_energy_is_numerical_failure (test_validation.ValidationTest.test_nonfinite_energy_is_numerical_failure) ... ok
 
 ----------------------------------------------------------------------
-Ran 25 tests in 2.014s
+Ran 28 tests in 2.190s
 
 OK

@@ -42,7 +42,7 @@ class ProcessTest(unittest.TestCase):
                 status=Path(f'/proc/{pid}/status')
                 try:
                     if '\nState:\tZ' in status.read_text():break
-                except FileNotFoundError:break
+                except (FileNotFoundError,ProcessLookupError):break
                 time.sleep(.05)
             else:self.fail('Grandchild survived timeout')
 

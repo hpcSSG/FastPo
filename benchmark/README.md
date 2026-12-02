@@ -112,6 +112,6 @@ points, not maximum supported sizes. See [backend findings](docs/backend-finding
 Historical results predate this module extraction; their original fingerprints
 are preserved and are not presented as a new run of this source layout.
 The [modular regression run](reports/modular-validation-2026-12-02/README.md)
-records 25 passing tests and a new million-atom NPT+trace case for each backend.
+records 28 passing tests and a new million-atom NPT+trace case for each backend.
 Raw Nsight databases, environments and machine-specific operational logs are
 not checked into Git. Compact JSON, kernel CSV, summaries and figures are included.

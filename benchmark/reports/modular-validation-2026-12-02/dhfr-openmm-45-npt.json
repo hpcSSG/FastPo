@@ -12,28 +12,28 @@
   "atoms": 1060110,
   "input_sha256": "64274d1bb31cdf55f8ca278d10c2a85d942beeb2fe77b0420ac6171e56e74d77",
   "openmm": "8.4",
-  "initial_energy_kj_mol": -13626498.36618559,
+  "initial_energy_kj_mol": -13626498.366025008,
   "steps": 50,
   "warmup": 50,
   "repeats": 3,
   "timestep_fs": 2.0,
   "com_frequency": 1,
   "minimize": false,
-  "experiment_fingerprint": "f98d13394798dbec0bda8e8b16ae0915f4c1c4e36ef22833311cbd168bd8e964",
+  "experiment_fingerprint": "3a61e807ae0e2e165ae9af28519116f64276db0440485d7139095035f9215aad",
   "gpu_identity": "GPU-f070b1c1-83b3-cc1e-3962-136b69446838, 570.211.01, 81559",
-  "initial_energy_relative_deviation": 1.6812042825643043e-06,
+  "initial_energy_relative_deviation": 1.6811924979789133e-06,
   "energy_tolerance": 0.01,
   "provenance_sha256": "76f6fc8e9db3b6b1e4a72bbe1bbbe169d71436f0d7b6d0a0ef6b4e9fc272ca83",
   "timing_semantics": "synchronized wall time; components are independent diagnostics, not additive trace",
   "step": {
-    "median_ms": 5.147225619293749,
+    "median_ms": 5.129050880204886,
     "samples_ms": [
-      5.1448370586149395,
-      5.147225619293749,
-      5.182364259380847
+      5.142751098610461,
+      5.085191959515214,
+      5.129050880204886
     ]
   },
-  "maximum_energy_relative_deviation": 0.005022275157354951,
+  "maximum_energy_relative_deviation": 0.005022668365130333,
   "peak_gpu_memory_mib_sampled": 1404,
-  "elapsed_seconds": 10.86027216911316
+  "elapsed_seconds": 11.132167339324951
 }

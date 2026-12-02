@@ -21,3 +21,19 @@ def validate_periodic_energy(energy,cells,reference,tolerance):
 
 def can_reuse(record,expected):
     return record.get('status')=='ok' and all(record.get(k)==v for k,v in expected.items())
+
+
+def matching_measurement(reference, candidate):
+    """Join only successful records with complete, identical experiment identity.
+
+    Mode is intentionally excluded: NPT can be compared with NVT or a separate
+    force diagnostic, but their inputs, runtime and sampling must agree.
+    """
+    fields = ('scenario', 'backend', 'cells', 'input_sha256', 'provenance_sha256',
+              'steps', 'warmup', 'repeats', 'experiment_fingerprint')
+    if reference.get('status') != 'ok' or candidate.get('status') != 'ok':
+        return False
+    if not reference.get('experiment_fingerprint'):
+        return False
+    return all(key in reference and key in candidate and reference[key] == candidate[key]
+               for key in fields)
