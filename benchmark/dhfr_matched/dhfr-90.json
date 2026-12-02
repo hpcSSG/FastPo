@@ -1,0 +1,22 @@
+{
+  "atoms": 2120220,
+  "cells": 90,
+  "shape": [
+    3,
+    5,
+    6
+  ],
+  "exceptions": 3123810,
+  "input_sha256": "64274d1bb31cdf55f8ca278d10c2a85d942beeb2fe77b0420ac6171e56e74d77",
+  "fixture_sha256": "0ce1be260b86f73bd677f7a943cc8389950d7e43d188fed833ac8b36c44df843",
+  "alpha": 2.9202899494484487,
+  "mesh": [
+    168,
+    280,
+    336
+  ],
+  "openmm": "8.4",
+  "reference_force_norm": 1427386.9549256202,
+  "quantization": "float32 coordinates, particle/exception parameters and orthorhombic box before all contexts",
+  "scope": "Native PME direct force group; reciprocal exclusion correction and physical exceptions included"
+}

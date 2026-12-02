@@ -1,0 +1,6 @@
+*.bin
+*.forces.npy
+*.sqlite
+*.nsys-rep
+dhfr_pair
+build/

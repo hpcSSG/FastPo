@@ -29,6 +29,12 @@ CLI help and the scan controller import no NumPy/OpenMM/cuPotential modules.
 
 ## Nonbonded kernel profiling and CUDA reproduction
 
+The [matched real-DHFR comparison](dhfr_matched/REPORT.md) uses identical
+coordinates, per-particle force-field parameters, exceptions and periodic boxes
+for native OpenMM, explicit cuPotential PME, and the CUDA direct-space kernel.
+Its [modular entry points](dhfr_matched/README.md) preserve input fingerprints,
+full-component force validation and graph-node capture coverage.
+
 The [cuPotential hotspot study](reports/cupo-hotspots-2026-12-02/REPORT.md)
 contains per-kernel timing/call distributions, 30 vendor NCU samples covering
 SM/memory/DRAM utilization, launch dimensions, registers and shared memory, and
