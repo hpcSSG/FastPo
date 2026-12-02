@@ -2,6 +2,8 @@
 
 最新[并行方式与实际访存分析](PARALLEL_ANALYSIS.md)包含相同PME输入下OpenMM/cuPo各3次NCU样本，区分已测事实与线程映射假设。
 
+[严格完整短程比较](STRICT_REPORT.md)统一为相同输入到原始顺序N×3 float64力输出，包含排除/例外修正、输出恢复及下载；使用原生OpenMM direct group和cuPo标准Ewald C API，分别记录无剖析接口耗时和独立GPU kernel统计。
+
 入口按职责拆分：`export_fixture.py` 导出公共输入与 OpenMM direct-space 力；`fixture.py` 定义二进制协议；`vendor_bench.py` 提供 OpenMM、cuPo PME、cuPo Prolate 的统一调用入口；`capture.py` 顺序采集 Nsight Systems；`summarize.py` 校验输入指纹、调用次数并统计 kernel；`dhfr_pair.cu` 实现 CUDA 直接空间力。CUDA 编译及数值细节见 `CUDA_README.md`。测量结果见 `REPORT.md`。
 
 从 `benchmark/` 运行，准备好的 DHFR 输入沿用原 benchmark 的 `data-prepared/dhfr/input.pdb.gz`：

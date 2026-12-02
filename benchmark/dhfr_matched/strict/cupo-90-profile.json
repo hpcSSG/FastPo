@@ -1,0 +1,55 @@
+{
+  "engine": "cupo",
+  "atoms": 2120220,
+  "exceptions": 3123810,
+  "fixture_sha256": "0ce1be260b86f73bd677f7a943cc8389950d7e43d188fed833ac8b36c44df843",
+  "input_particles_shape": [
+    2120220,
+    6
+  ],
+  "output_shape": [
+    2120220,
+    3
+  ],
+  "output_dtype": "float64",
+  "output_units": "kJ/mol/nm",
+  "warmup": 60,
+  "calls": 5,
+  "profiled": true,
+  "samples_ms": [
+    25.887929019518197,
+    25.223286938853562,
+    22.082087001763284,
+    22.774618002586067,
+    22.300931974314153
+  ],
+  "median_ms": 22.774618002586067,
+  "p95_ms": 25.887929019518197,
+  "reference_accuracy": {
+    "nrmse": 7.529247007399294e-06,
+    "max_abs": 0.334402434527874,
+    "max_scaled": 0.043341142291678805
+  },
+  "post_accuracy": {
+    "nrmse": 7.529247007399294e-06,
+    "max_abs": 0.334402434527874,
+    "max_scaled": 0.043341142291678805
+  },
+  "pre_post_nrmse": 0.0,
+  "semantics": "PROFILED diagnostic wall time; do not use for performance comparisons. Includes required neighbor maintenance, complete Ewald direct force, exceptions, output download and host float64 Nx3 conversion; fixed resident snapshot, setup and reciprocal mesh excluded",
+  "backend_metadata": {
+    "backend": "cuPotential standalone standard Ewald direct C API, independent direct-only tuning",
+    "library_path": "/public-data/malixian/npt-benchmark/env/lib/python3.1/site-packages/nv_openmm_plugin/lib/libcupo.so.0.3",
+    "library_sha256": "471726f73edf597face70d314ad4d702a4d2de004110abe7ba9c89dfd282dd3e",
+    "pair_abi": 6,
+    "direct_abi": 9,
+    "box_safety_factor": 1.0,
+    "cutoff_nm": 0.8999999761581421,
+    "alpha_policy": 2.920289949448449,
+    "fixture_alpha_float32": 2.920289993286133,
+    "physical_exception_count": 590040,
+    "physical_exceptions_periodic": false,
+    "reciprocal_exclusion_correction": true,
+    "output": "host float64 Nx3 in original atom order; device intermediate fixed64 SoA"
+  }
+}

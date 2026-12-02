@@ -1,0 +1,42 @@
+{
+  "engine": "openmm",
+  "atoms": 23558,
+  "exceptions": 34709,
+  "fixture_sha256": "f19dc3f19e29089d570f46b1a7f913728caf1a07aa737d4297ce0cf8be891769",
+  "input_particles_shape": [
+    23558,
+    6
+  ],
+  "output_shape": [
+    23558,
+    3
+  ],
+  "output_dtype": "float64",
+  "output_units": "kJ/mol/nm",
+  "warmup": 5,
+  "calls": 3,
+  "profiled": false,
+  "samples_ms": [
+    0.5001969402655959,
+    0.42135303374379873,
+    0.3984110662713647
+  ],
+  "median_ms": 0.42135303374379873,
+  "p95_ms": 0.5001969402655959,
+  "reference_accuracy": {
+    "nrmse": 0.0,
+    "max_abs": 0.0,
+    "max_scaled": 0.0
+  },
+  "post_accuracy": {
+    "nrmse": 0.0,
+    "max_abs": 0.0,
+    "max_scaled": 0.0
+  },
+  "pre_post_nrmse": 0.0,
+  "semantics": "unprofiled API wall time includes required neighbor maintenance, complete Ewald direct force, exceptions, output download and host float64 Nx3 conversion; fixed resident snapshot, setup and reciprocal mesh excluded",
+  "backend_metadata": {
+    "backend": "OpenMM native PME direct force group0; reciprocal group1 excluded",
+    "openmm": "8.4"
+  }
+}

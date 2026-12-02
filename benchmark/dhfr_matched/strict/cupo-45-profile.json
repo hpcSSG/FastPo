@@ -1,0 +1,41 @@
+{
+  "engine": "cupo",
+  "atoms": 1060110,
+  "exceptions": 1561905,
+  "fixture_sha256": "ee7251a8e602f29918d3cb1a86f92cfa3e7b229df549f832118317b3794a538d",
+  "input_particles_shape": [
+    1060110,
+    6
+  ],
+  "output_shape": [
+    1060110,
+    3
+  ],
+  "output_dtype": "float64",
+  "output_units": "kJ/mol/nm",
+  "warmup": 60,
+  "calls": 5,
+  "profiled": true,
+  "samples_ms": [
+    11.418840033002198,
+    12.780859018675983,
+    8.556699031032622,
+    8.150845998898149,
+    8.86454596184194
+  ],
+  "median_ms": 8.86454596184194,
+  "p95_ms": 12.780859018675983,
+  "reference_accuracy": {
+    "nrmse": 5.782665571756564e-06,
+    "max_abs": 0.33381714206188917,
+    "max_scaled": 0.03817160171456635
+  },
+  "post_accuracy": {
+    "nrmse": 5.782665571756564e-06,
+    "max_abs": 0.33381714206188917,
+    "max_scaled": 0.03817160171456635
+  },
+  "pre_post_nrmse": 0.0,
+  "semantics": "unprofiled API wall time includes required neighbor maintenance, complete Ewald direct force, exceptions, output download and host float64 Nx3 conversion; fixed resident snapshot, setup and reciprocal mesh excluded",
+  "backend_metadata": {}
+}
