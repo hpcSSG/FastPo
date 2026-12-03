@@ -98,7 +98,8 @@ def transform(cpp, cu):
         defines["FASTPO_SCREEN_K"]=context.intToString(K);
     }
 '''+anchor)
-    return cpp, cu
+    from .instrument import transform as instrument
+    return instrument(cpp, cu, once)
 
 
 def main():

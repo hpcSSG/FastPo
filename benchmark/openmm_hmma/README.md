@@ -47,3 +47,9 @@ python -m openmm_hmma.profile --data-root /path/to/fixtures \
 `validate` 检查力、能量、联合请求以及初始／平移／扰动／恢复坐标。`profile` 比较同一插件的 off、hmma、scalar，提取 Nsight Systems 中 `computeNonbonded` 实际 GPU body，不将 host Nx3 拷贝或完整 PME 算入 kernel 时间。开始、采样期间和结束检查外部 GPU 进程；检测到竞争即拒收。采样检查无法排除短于轮询周期的活动。
 
 本次 H100、CUDA/NVRTC12.8 的结果和限制见 `results/`。未实现 cuPo 的候选队列和后续 work redistribution；预过滤成功接入并不自动意味着完整 kernel 更快。
+
+## Pair／warp 计数
+
+`python -m openmm_hmma.counts --data-root ... --plugin .../plugins/libOpenMMCUDA.so --output ... --gpu 2` 可运行独立诊断：有效候选、padding 槽位、精确 cutoff 内候选、fallback、预测与实际 warp 步骤分别计数。每个输入每模式重复3次，并校验完整力与关闭预过滤逐位一致。底层开关 `FASTPO_FORCE_PREFILTER_STATS=/path/to/output.jsonl` 会引入额外 oracle、原子操作和同步，不能用于计时。
+
+DHFR45/90 实测候选 pair 分别减少63.93%／63.33%，实际 warp 步骤只减少0.372%／0.400%；完整计数与范围说明见 [计数报告](results/counts/REPORT.md)。
