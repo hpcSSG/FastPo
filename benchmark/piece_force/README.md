@@ -1,5 +1,7 @@
 # 完整原生 piece_list_force 复现
 
+后续已基于cuPo SASS优化候选消费，当前默认worker为stream1：106万／212万原子分别为1.328412／2.668093 ms，完整力仍与cuPo相同，约比原自实现快2倍。详见 [汇编数据流与最新实测](WORKER_SASS.md)。下表保留上一阶段baseline（cursor2）结果。
+
 在 `cupo_repro` 的预筛选基础上，接通了完整的独立 CUDA force kernel。直接接收原始 cuPo 的九个参数，读取真实 cell-list 输出，不依赖上一轮捕获的shared快照，也不包含厂商设备指令体。
 
 ```text

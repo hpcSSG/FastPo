@@ -1,0 +1,139 @@
+{
+  "valid": true,
+  "engine": "original",
+  "calls": 30,
+  "invocation": [
+    "/public-data/malixian/npt-benchmark/cupo-worker-stream/source/benchmark/piece_force/profile_case.py",
+    "/public-data/malixian/npt-benchmark/dhfr-matched/final/dhfr-90.bin",
+    "--hook",
+    "/public-data/malixian/npt-benchmark/cupo-worker-stream/build-best/piece.so",
+    "--output",
+    "/public-data/malixian/npt-benchmark/cupo-worker-stream/confirm/baseline/original-90-r1.json",
+    "--engine",
+    "original",
+    "--calls",
+    "30"
+  ],
+  "profiling": "cudaProfilerStart/Stop; no CUDA events",
+  "profile_api": "backend.execute_force(refresh=True)",
+  "timing_resource_checked": true,
+  "idle_wait_polls": 0,
+  "initial_original_warmup_calls": 3,
+  "engine_warmup_calls": 5,
+  "atoms": 2120220,
+  "force_components": 6360660,
+  "force_shape": [
+    2120220,
+    3
+  ],
+  "fixture_sha256": "0ce1be260b86f73bd677f7a943cc8389950d7e43d188fed833ac8b36c44df843",
+  "hook_sha256": "d186032e6a96ab1115a02700ea861eff4ea2e5c07ff734e9b1e9d4c7809e8597",
+  "ptx_sha256": "4f1dfd62079b16745d10926efe5940d6eba7f79c718f84177d210020d855502b",
+  "backend": {
+    "backend": "cuPotential standalone standard Ewald direct C API, independent direct-only tuning",
+    "library_path": "/public-data/malixian/npt-benchmark/env/lib/python3.1/site-packages/nv_openmm_plugin/lib/libcupo.so.0.3",
+    "library_sha256": "471726f73edf597face70d314ad4d702a4d2de004110abe7ba9c89dfd282dd3e",
+    "pair_abi": 6,
+    "direct_abi": 9,
+    "box_safety_factor": 1.0,
+    "cutoff_nm": 0.8999999761581421,
+    "alpha_policy": 2.920289949448449,
+    "fixture_alpha_float32": 2.920289993286133,
+    "physical_exception_count": 590040,
+    "physical_exceptions_periodic": false,
+    "reciprocal_exclusion_correction": true,
+    "output": "host float64 Nx3 in original atom order; device intermediate fixed64 SoA"
+  },
+  "matched_launches": 0,
+  "expected_matched_launches": 0,
+  "timed_unsupported_ctas": 0,
+  "timed_unsupported_status_bits": 0,
+  "diagnostic_matched_launches": null,
+  "diagnostic_counters": null,
+  "accuracy_force_error_vs_original_cupo": {
+    "nrmse": 0.0,
+    "max_abs": 0.0,
+    "max_scaled": 0.0
+  },
+  "force_error_vs_original_cupo": {
+    "nrmse": 0.0,
+    "max_abs": 0.0,
+    "max_scaled": 0.0
+  },
+  "force_error_vs_openmm": {
+    "nrmse": 7.529247007399294e-06,
+    "max_abs": 0.334402434527874,
+    "max_scaled": 0.043341142291678805
+  },
+  "original_cupo_error_vs_openmm": {
+    "nrmse": 7.529247007399294e-06,
+    "max_abs": 0.334402434527874,
+    "max_scaled": 0.043341142291678805
+  },
+  "different_force_components": 0,
+  "exact_force_equal_original": true,
+  "exact_force_equal_openmm": false,
+  "nonfinite_force_components": 0,
+  "tolerance": 1e-05,
+  "trace": {
+    "kernel": "void ca_piece_352_force::piece_list_force<CaEwald, DsGeom<cupo::OrthoLattice>, (int)0, (int)64>(int, const float *, const float4 *, const CaPieceTraits<T1>::Source *, T1::Split, const unsigned int *, CaPieceTraits<T1>::Force *, bool, int)",
+    "calls": 30,
+    "samples_ms": [
+      2.075801,
+      2.075385,
+      2.074776,
+      2.075033,
+      2.074521,
+      2.075417,
+      2.074776,
+      2.075513,
+      2.075353,
+      2.07532,
+      2.075737,
+      2.074137,
+      2.075097,
+      2.07452,
+      2.074937,
+      2.075129,
+      2.075032,
+      2.074553,
+      2.074841,
+      2.074681,
+      2.074936,
+      2.075193,
+      2.072985,
+      2.072952,
+      2.074169,
+      2.074105,
+      2.074008,
+      2.074265,
+      2.074137,
+      2.073817
+    ],
+    "median_ms": 2.0748085,
+    "grid": [
+      27880,
+      1,
+      1
+    ],
+    "block": [
+      512,
+      1,
+      1
+    ],
+    "registers_per_thread": [
+      64
+    ],
+    "static_shared_bytes": [
+      240
+    ],
+    "dynamic_shared_bytes": [
+      48640
+    ],
+    "timing": "Nsight Systems actual GPU kernel body duration"
+  },
+  "gpu_uuid": "GPU-e707ab0b-2342-526f-0993-e9e3af19dc14",
+  "resource_policy": "No external compute process observed before/during/after capture; only the measurement range is gated; sampled checks cannot exclude shorter activity",
+  "resource_polls": 18,
+  "attempt": 1
+}

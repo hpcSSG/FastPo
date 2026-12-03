@@ -4,10 +4,19 @@
 #include "staging.cuh"
 #include "pair_math.cuh"
 #ifndef FASTPO_QUEUE_CURSOR
-#define FASTPO_QUEUE_CURSOR 2
+#define FASTPO_QUEUE_CURSOR 3
 #endif
 #ifndef FASTPO_QUEUE_LIMIT
 #define FASTPO_QUEUE_LIMIT 2048
+#endif
+#ifndef FASTPO_SKIP_EMPTY_RESERVATIONS
+#define FASTPO_SKIP_EMPTY_RESERVATIONS 0
+#endif
+#ifndef FASTPO_WARP_CLASS_DISPATCH
+#define FASTPO_WARP_CLASS_DISPATCH 0
+#endif
+#ifndef FASTPO_PIPELINED_RESERVATIONS
+#define FASTPO_PIPELINED_RESERVATIONS 0
 #endif
 static_assert(FASTPO_QUEUE_LIMIT>0&&FASTPO_QUEUE_LIMIT<=2048,"queue capacity");
 extern "C" {
@@ -120,13 +129,14 @@ __device__ __forceinline__ unsigned consumeClass(unsigned* shared,const uint2* q
     if(previous>=0)sharedAdd(shared,previous,sum);
     return passed;
 }
+#include "worker_stream.cuh"
 }
 extern "C" __global__ __launch_bounds__(512) void fastpo_piece_force(
  int stride,const float* box,const float4* positions,const float2* parameters,
  piece_force::Split split,const unsigned* cells,unsigned* force,bool halfSplit,int flags){
     using namespace piece_force;
     extern __shared__ unsigned shared[];
-    __shared__ unsigned meta[64],state[5]; // zero/lj packed reserve,total records,raw count,unused
+    __shared__ unsigned meta[64],state[5]; // class reserves,total packed,raw count,debug full-zero packed
     bool debug=fastpo_debug_enabled!=0;
     if(threadIdx.x==0&&debug)atomicAdd(fastpo_counts,1ull);
     if(!stageNative(split.cutoff,box,positions,parameters,cells,halfSplit,flags,shared,meta)){
@@ -137,10 +147,14 @@ extern "C" __global__ __launch_bounds__(512) void fastpo_piece_force(
     __syncthreads();
     uint2* queue=reinterpret_cast<uint2*>(shared+32256/4);
     unsigned lane=threadIdx.x&31;
-    // A CTA-uniform batch boundary makes the capacity decision before any
-    // two-ended queue writes. Overflow never creates colliding shared stores.
+    // Legacy mode uses CTA-wide capacity checks. Pipeline mode atomically
+    // reserves total capacity first, allowing independent warp progress.
+#if FASTPO_PIPELINED_RESERVATIONS
+    for(int base=(threadIdx.x&~31);base<int(meta[5]);base+=512){
+#else
     for(int batch=0;batch<int(meta[5]);batch+=512){
         int base=batch+(threadIdx.x&~31);
+#endif
         unsigned masks[11],pairs=0,records=0;int physical;bool lj;
         unsigned raw=0;physical=0;lj=false;
         if(base<int(meta[5]))raw=makeMasks(shared,meta,base,masks,physical,lj);
@@ -153,32 +167,70 @@ extern "C" __global__ __launch_bounds__(512) void fastpo_piece_force(
         unsigned packed=pairs+(records<<18);
         unsigned z=lj?0:packed,l=lj?packed:0,zScan=scan(z),lScan=scan(l);
         unsigned zTotal=__shfl_sync(~0u,zScan,31),lTotal=__shfl_sync(~0u,lScan,31);
-        unsigned zBase=0,lBase=0;
+        unsigned zBase=0,lBase=0,warpAccepted=1;
         unsigned rawSum=debug?warpSum(raw):0;
-        if(lane==0){zBase=atomicAdd(state,zTotal);lBase=atomicAdd(state+1,lTotal);if(debug)atomicAdd(state+3,rawSum);}
+        if(lane==0){
+#if FASTPO_PIPELINED_RESERVATIONS
+            unsigned combined=zTotal+lTotal;
+            if(combined) {
+                unsigned previous=atomicAdd(state+2,combined);
+                warpAccepted=((previous+combined)>>18)<=FASTPO_QUEUE_LIMIT;
+            }
+            if(debug && zTotal) atomicAdd(state+4,zTotal);
+            if(warpAccepted) {
+#endif
+#if FASTPO_SKIP_EMPTY_RESERVATIONS
+            if(zTotal) zBase=atomicAdd(state,zTotal);
+            else if(debug) atomicAdd(fastpo_counts+12,1ull);
+            if(lTotal) lBase=atomicAdd(state+1,lTotal);
+            else if(debug) atomicAdd(fastpo_counts+13,1ull);
+#else
+            zBase=atomicAdd(state,zTotal);lBase=atomicAdd(state+1,lTotal);
+#endif
+#if FASTPO_PIPELINED_RESERVATIONS
+            }
+#endif
+            if(debug)atomicAdd(state+3,rawSum);
+        }
         zBase=__shfl_sync(~0u,zBase,0);lBase=__shfl_sync(~0u,lBase,0);
         unsigned prefix=(lj?lBase+lScan-l:zBase+zScan-z),pairPrefix=prefix&262143,recordPrefix=prefix>>18;
+#if FASTPO_PIPELINED_RESERVATIONS
+        bool capacity=__shfl_sync(~0u,warpAccepted,0)!=0;
+#else
         __syncthreads();
         bool capacity=((state[0]>>18)+(state[1]>>18))<=FASTPO_QUEUE_LIMIT;
+#endif
         #pragma unroll
         for(int j=0;j<11;j++)if(capacity&&masks[j]){
             unsigned slot=lj?2047-recordPrefix:recordPrefix;
             if(recordPrefix<2048)queue[slot]=make_uint2((pairPrefix<<14)|(j<<10)|physical,masks[j]);
             pairPrefix+=__popc(masks[j]);recordPrefix++;
         }
+#if !FASTPO_PIPELINED_RESERVATIONS
         __syncthreads();
+#endif
     }
     __syncthreads();
     unsigned zeroPairs=state[0]&262143,ljPairs=state[1]&262143;
-    unsigned zeroRecords=state[0]>>18,ljRecords=state[1]>>18,totalPairs=zeroPairs+ljPairs,totalRecords=zeroRecords+ljRecords;
+    unsigned zeroRecords=state[0]>>18,ljRecords=state[1]>>18;
+#if FASTPO_PIPELINED_RESERVATIONS
+    unsigned totalPairs=state[2]&262143,totalRecords=state[2]>>18;
+#else
+    unsigned totalPairs=zeroPairs+ljPairs,totalRecords=zeroRecords+ljRecords;
+#endif
     bool overflow=totalRecords>FASTPO_QUEUE_LIMIT;
     if(threadIdx.x==0&&debug){
         atomicAdd(fastpo_counts+2,static_cast<unsigned long long>(overflow));
         atomicAdd(fastpo_counts+3,static_cast<unsigned long long>(state[3]));
         atomicAdd(fastpo_counts+4,static_cast<unsigned long long>(totalPairs));
         atomicAdd(fastpo_counts+6,static_cast<unsigned long long>(totalRecords));
+#if FASTPO_PIPELINED_RESERVATIONS
+        atomicAdd(fastpo_counts+7,static_cast<unsigned long long>(state[4]&262143));
+        atomicAdd(fastpo_counts+8,static_cast<unsigned long long>((state[2]-state[4])&262143));
+#else
         atomicAdd(fastpo_counts+7,static_cast<unsigned long long>(zeroPairs));
         atomicAdd(fastpo_counts+8,static_cast<unsigned long long>(ljPairs));
+#endif
         atomicMax(fastpo_counts+9,static_cast<unsigned long long>(totalRecords));
     }
     unsigned passed=0;
@@ -197,7 +249,26 @@ extern "C" __global__ __launch_bounds__(512) void fastpo_piece_force(
         }
     }else{
         unsigned begin=(totalPairs*threadIdx.x)/512,end=(totalPairs*(threadIdx.x+1))/512;
-#if FASTPO_QUEUE_CURSOR == 2
+#if FASTPO_QUEUE_CURSOR >= 3
+        constexpr int Unroll=FASTPO_QUEUE_CURSOR==4?2:1;
+#if FASTPO_WARP_CLASS_DISPATCH
+        unsigned warpFirst=threadIdx.x&~31u;
+        unsigned warpBegin=(totalPairs*warpFirst)>>9,warpEnd=(totalPairs*(warpFirst+32))>>9;
+        if(warpEnd<=zeroPairs) {
+            if(debug && lane==0) atomicAdd(fastpo_counts+20,1ull);
+            passed+=streamDispatch<false,Unroll>(shared,queue,split,begin,end,zeroRecords,debug);
+        } else if(warpBegin>=zeroPairs) {
+            if(debug && lane==0) atomicAdd(fastpo_counts+21,1ull);
+            passed+=streamDispatch<true,Unroll>(shared,queue,split,begin-zeroPairs,end-zeroPairs,ljRecords,debug);
+        } else {
+            if(debug && lane==0) atomicAdd(fastpo_counts+22,1ull);
+#endif
+            if(begin<zeroPairs) passed+=streamDispatch<false,Unroll>(shared,queue,split,begin,min(end,zeroPairs),zeroRecords,debug);
+            if(end>zeroPairs) passed+=streamDispatch<true,Unroll>(shared,queue,split,max(begin,zeroPairs)-zeroPairs,end-zeroPairs,ljRecords,debug);
+#if FASTPO_WARP_CLASS_DISPATCH
+        }
+#endif
+#elif FASTPO_QUEUE_CURSOR == 2
         if(begin<zeroPairs)passed+=consumeClass<false>(shared,queue,split,begin,min(end,zeroPairs),zeroRecords);
         if(end>zeroPairs)passed+=consumeClass<true>(shared,queue,split,max(begin,zeroPairs)-zeroPairs,end-zeroPairs,ljRecords);
 #else

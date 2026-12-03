@@ -12,7 +12,11 @@ from cupo_repro.capture_case import sha
 
 NAMES=['entry_ctas','unsupported_ctas','queue_overflow_ctas','raw_geometry_pairs',
        'retained_pairs','strict_cutoff_passes','nonempty_records','zero_class_pairs',
-       'lj_class_pairs','maximum_records','inactive_ctas','unsupported_status_bits']
+       'lj_class_pairs','maximum_records','inactive_ctas','unsupported_status_bits',
+       'skipped_zero_class_reservations','skipped_lj_class_reservations',
+       'worker_initial_searches','worker_record_loads','worker_target_reloads',
+       'worker_consumed_candidates','worker_double_iterations','worker_odd_tails',
+       'pure_zero_warps','pure_lj_warps','cross_class_warps']
 
 
 def main():
