@@ -29,6 +29,11 @@ CLI help and the scan controller import no NumPy/OpenMM/cuPotential modules.
 
 ## Nonbonded kernel profiling and CUDA reproduction
 
+The [isolated screening comparison](screening/REPORT.md) extracts only the
+OpenMM-style geometry predicate/warp traversal and compares original HMMA
+implementations using cuPo-observed piece/shared/mask mechanisms. Exact cutoff
+masks and conservative prescreen masks are validated and reported separately.
+
 The [OpenMM optimization experiment](openmm_optimization/REPORT.md) analyzes
 cuPo's parallel/data-access evidence, supplies opt-in OpenMM source patches,
 and compares same-build defaults with launch/cache tuning on identical DHFR

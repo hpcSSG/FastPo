@@ -1,0 +1,141 @@
+{
+  "atoms": 160,
+  "pieces": 159,
+  "masks": 10176,
+  "padded_pairs": 325632,
+  "device": "NVIDIA H100 80GB HBM3",
+  "sm_count": 132,
+  "warmup": 0,
+  "calls": 1,
+  "records": [
+    {
+      "name": "openmm-warp",
+      "grid": 528,
+      "block": 256,
+      "dynamic_shared": 0,
+      "output_contract": "exact-cutoff-mask",
+      "false_negative_words": 0,
+      "mismatch_words": 0,
+      "accepted_pairs": 178,
+      "cpu_checked_pairs": 260,
+      "cpu_borderline_skipped": 14,
+      "samples_ms": [
+        0.012448
+      ],
+      "median_ms": 0.012448
+    },
+    {
+      "name": "piece-fp32",
+      "grid": 159,
+      "block": 512,
+      "dynamic_shared": 48640,
+      "output_contract": "exact-cutoff-mask",
+      "false_negative_words": 0,
+      "mismatch_words": 0,
+      "accepted_pairs": 178,
+      "cpu_checked_pairs": 260,
+      "cpu_borderline_skipped": 14,
+      "samples_ms": [
+        0.009888
+      ],
+      "median_ms": 0.009888
+    },
+    {
+      "name": "piece-scalar-mask",
+      "grid": 159,
+      "block": 512,
+      "dynamic_shared": 48640,
+      "output_contract": "exact-cutoff-mask",
+      "false_negative_words": 0,
+      "mismatch_words": 0,
+      "accepted_pairs": 178,
+      "cpu_checked_pairs": 260,
+      "cpu_borderline_skipped": 14,
+      "samples_ms": [
+        0.009184
+      ],
+      "median_ms": 0.009184
+    },
+    {
+      "name": "piece-hmma-shuffle",
+      "grid": 159,
+      "block": 512,
+      "dynamic_shared": 48640,
+      "output_contract": "exact-cutoff-mask",
+      "false_negative_words": 0,
+      "mismatch_words": 0,
+      "accepted_pairs": 178,
+      "cpu_checked_pairs": 260,
+      "cpu_borderline_skipped": 14,
+      "samples_ms": [
+        0.009216
+      ],
+      "median_ms": 0.009216
+    },
+    {
+      "name": "piece-hmma-packed",
+      "grid": 159,
+      "block": 512,
+      "dynamic_shared": 48640,
+      "output_contract": "exact-cutoff-mask",
+      "false_negative_words": 0,
+      "mismatch_words": 0,
+      "accepted_pairs": 178,
+      "cpu_checked_pairs": 260,
+      "cpu_borderline_skipped": 14,
+      "samples_ms": [
+        0.009792
+      ],
+      "median_ms": 0.009792
+    },
+    {
+      "name": "scalar-prescreen-only",
+      "grid": 159,
+      "block": 512,
+      "dynamic_shared": 48640,
+      "output_contract": "conservative-prescreen-mask",
+      "false_negative_words": 0,
+      "mismatch_words": 65,
+      "accepted_pairs": 276,
+      "cpu_checked_pairs": 260,
+      "cpu_borderline_skipped": 14,
+      "samples_ms": [
+        0.008576
+      ],
+      "median_ms": 0.008576
+    },
+    {
+      "name": "hmma-prescreen-only",
+      "grid": 159,
+      "block": 512,
+      "dynamic_shared": 48640,
+      "output_contract": "conservative-prescreen-mask",
+      "false_negative_words": 0,
+      "mismatch_words": 65,
+      "accepted_pairs": 276,
+      "cpu_checked_pairs": 260,
+      "cpu_borderline_skipped": 14,
+      "samples_ms": [
+        0.009632
+      ],
+      "median_ms": 0.009632
+    },
+    {
+      "name": "piece-hmma-pair-workers",
+      "grid": 159,
+      "block": 512,
+      "dynamic_shared": 48640,
+      "output_contract": "exact-cutoff-mask",
+      "false_negative_words": 0,
+      "mismatch_words": 0,
+      "accepted_pairs": 178,
+      "cpu_checked_pairs": 260,
+      "cpu_borderline_skipped": 14,
+      "samples_ms": [
+        0.0104
+      ],
+      "median_ms": 0.0104
+    }
+  ],
+  "validation_only": true
+}

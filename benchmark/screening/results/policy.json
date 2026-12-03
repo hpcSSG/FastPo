@@ -1,0 +1,15 @@
+{
+  "gpu_identity": "GPU-3a6d868b-775e-3236-988f-2772678876f2, NVIDIA H100 80GB HBM3, 570.211.01",
+  "binary_sha256": "1033d110746e6312c53923d1cddc17474998f532b21073cb1b6844b826f5f9e9",
+  "calls": 100,
+  "warmup": 30,
+  "repeats": 3,
+  "timing": "CUDA event kernel duration; excludes input allocation/upload, host validation/download, no force evaluation",
+  "resource_check": "No external compute process observed before/after each run; not guaranteed isolation; clocks unlocked",
+  "source_sha256": {
+    "screen.cu": "a83214003677231748e5ccf676fd89fae32278951b220078d1556709b4061c99",
+    "tensor.cuh": "76fb21365385467cc45ff25cd991a7bd59a6af630723b3e5d93d227f411bb47a",
+    "prepare.py": "dba05aaa95bbb28309a0f4d7b34095ab46c11e87f4eabb059faa1f60e0d97ea9",
+    "run.py": "57dae22fba0da9c5a1952e442172a0eef7e3d39ceb5759b724fe7db6ff273d51"
+  }
+}

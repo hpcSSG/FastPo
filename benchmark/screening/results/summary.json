@@ -1,0 +1,389 @@
+{
+  "policy": {
+    "gpu_identity": "GPU-3a6d868b-775e-3236-988f-2772678876f2, NVIDIA H100 80GB HBM3, 570.211.01",
+    "binary_sha256": "1033d110746e6312c53923d1cddc17474998f532b21073cb1b6844b826f5f9e9",
+    "calls": 100,
+    "warmup": 30,
+    "repeats": 3,
+    "timing": "CUDA event kernel duration; excludes input allocation/upload, host validation/download, no force evaluation",
+    "resource_check": "No external compute process observed before/after each run; not guaranteed isolation; clocks unlocked",
+    "source_sha256": {
+      "screen.cu": "a83214003677231748e5ccf676fd89fae32278951b220078d1556709b4061c99",
+      "tensor.cuh": "76fb21365385467cc45ff25cd991a7bd59a6af630723b3e5d93d227f411bb47a",
+      "prepare.py": "dba05aaa95bbb28309a0f4d7b34095ab46c11e87f4eabb059faa1f60e0d97ea9",
+      "run.py": "57dae22fba0da9c5a1952e442172a0eef7e3d39ceb5759b724fe7db6ff273d51"
+    }
+  },
+  "scales": [
+    {
+      "scale": 45,
+      "atoms": 1060110,
+      "pieces": 27075,
+      "masks": 114805440,
+      "fixture_sha256": "f21baff10b70553bccf8d87e91e5258750f73591a32d797c697f9332a41ea723",
+      "fixture_metadata": {
+        "schema": "SCRN0001",
+        "input": "/public-data/malixian/npt-benchmark/dhfr-matched/final/dhfr-45.bin",
+        "output": "/public-data/malixian/npt-benchmark/screening/dhfr-45-screen.bin",
+        "input_sha256": "ee7251a8e602f29918d3cb1a86f92cfa3e7b229df549f832118317b3794a538d",
+        "output_sha256": "f21baff10b70553bccf8d87e91e5258750f73591a32d797c697f9332a41ea723",
+        "output_bytes": 253937112,
+        "cutoff": 0.8999999761581421,
+        "box": [
+          18.512399673461914,
+          18.512399673461914,
+          30.854000091552734
+        ],
+        "candidate_semantics": "All original atoms in unique neighboring periodic cells; self pairs included; no exclusions or distance filtering",
+        "provenance": "Shared cell candidate list, not private cuPo or optimized OpenMM neighbor list",
+        "atoms": 1060110,
+        "pieces": 27075,
+        "neighbor_entries": 57402720,
+        "total_masks": 114805440,
+        "logical_candidate_pairs": 2231687050,
+        "padded_candidate_pairs": 3673774080,
+        "target_occupancy": 0.6117901662049862,
+        "neighbor_occupancy": 0.9927011995250399,
+        "grid_shape": [
+          20,
+          20,
+          34
+        ],
+        "cell_widths": [
+          0.9256199836730957,
+          0.9256199836730957,
+          0.9074705909280216
+        ],
+        "occupied_cells": 13600,
+        "cell_population_min": 57,
+        "cell_population_max": 104,
+        "cell_population_mean": 77.94926470588236,
+        "neighbors_per_piece_min": 2023,
+        "neighbors_per_piece_max": 2235
+      },
+      "records": [
+        {
+          "name": "openmm-warp",
+          "contract": "exact-cutoff-mask",
+          "median_of_run_medians_ms": 6.831665,
+          "run_medians_ms": [
+            6.831665,
+            6.81077,
+            6.83176
+          ],
+          "accepted_pairs": 324806528,
+          "grid": 528,
+          "block": 256,
+          "dynamic_shared": 0,
+          "false_negative_words": 0,
+          "mismatch_words": 0,
+          "cpu_checked_pairs_per_run": 1607871
+        },
+        {
+          "name": "piece-fp32",
+          "contract": "exact-cutoff-mask",
+          "median_of_run_medians_ms": 4.958045,
+          "run_medians_ms": [
+            4.95568,
+            4.958975000000001,
+            4.958045
+          ],
+          "accepted_pairs": 324806528,
+          "grid": 27075,
+          "block": 512,
+          "dynamic_shared": 48640,
+          "false_negative_words": 0,
+          "mismatch_words": 0,
+          "cpu_checked_pairs_per_run": 1607871
+        },
+        {
+          "name": "piece-scalar-mask",
+          "contract": "exact-cutoff-mask",
+          "median_of_run_medians_ms": 4.968204999999999,
+          "run_medians_ms": [
+            4.9672149999999995,
+            4.968204999999999,
+            4.968465
+          ],
+          "accepted_pairs": 324806528,
+          "grid": 27075,
+          "block": 512,
+          "dynamic_shared": 48640,
+          "false_negative_words": 0,
+          "mismatch_words": 0,
+          "cpu_checked_pairs_per_run": 1607871
+        },
+        {
+          "name": "piece-hmma-shuffle",
+          "contract": "exact-cutoff-mask",
+          "median_of_run_medians_ms": 6.60947,
+          "run_medians_ms": [
+            6.60902,
+            6.60947,
+            6.610015000000001
+          ],
+          "accepted_pairs": 324806528,
+          "grid": 27075,
+          "block": 512,
+          "dynamic_shared": 48640,
+          "false_negative_words": 0,
+          "mismatch_words": 0,
+          "cpu_checked_pairs_per_run": 1607871
+        },
+        {
+          "name": "piece-hmma-packed",
+          "contract": "exact-cutoff-mask",
+          "median_of_run_medians_ms": 7.308225,
+          "run_medians_ms": [
+            7.30781,
+            7.308225,
+            7.308479999999999
+          ],
+          "accepted_pairs": 324806528,
+          "grid": 27075,
+          "block": 512,
+          "dynamic_shared": 48640,
+          "false_negative_words": 0,
+          "mismatch_words": 0,
+          "cpu_checked_pairs_per_run": 1607871
+        },
+        {
+          "name": "scalar-prescreen-only",
+          "contract": "conservative-prescreen-mask",
+          "median_of_run_medians_ms": 3.00806,
+          "run_medians_ms": [
+            3.00762,
+            3.0082899999999997,
+            3.00806
+          ],
+          "accepted_pairs": 453474268,
+          "grid": 27075,
+          "block": 512,
+          "dynamic_shared": 48640,
+          "false_negative_words": 0,
+          "mismatch_words": 38851306,
+          "cpu_checked_pairs_per_run": 1607871
+        },
+        {
+          "name": "hmma-prescreen-only",
+          "contract": "conservative-prescreen-mask",
+          "median_of_run_medians_ms": 5.442625,
+          "run_medians_ms": [
+            5.442625,
+            5.442605,
+            5.443795
+          ],
+          "accepted_pairs": 453480968,
+          "grid": 27075,
+          "block": 512,
+          "dynamic_shared": 48640,
+          "false_negative_words": 0,
+          "mismatch_words": 38852289,
+          "cpu_checked_pairs_per_run": 1607871
+        },
+        {
+          "name": "piece-hmma-pair-workers",
+          "contract": "exact-cutoff-mask",
+          "median_of_run_medians_ms": 10.02235,
+          "run_medians_ms": [
+            10.02135,
+            10.02235,
+            10.0225
+          ],
+          "accepted_pairs": 324806528,
+          "grid": 27075,
+          "block": 512,
+          "dynamic_shared": 48640,
+          "false_negative_words": 0,
+          "mismatch_words": 0,
+          "cpu_checked_pairs_per_run": 1607871
+        }
+      ]
+    },
+    {
+      "scale": 90,
+      "atoms": 2120220,
+      "pieces": 55201,
+      "masks": 228405376,
+      "fixture_sha256": "afac0a9a3aa09980c5e9b6ad0c7a76b7b1a6e49e2a19bd63a403777368679d66",
+      "fixture_metadata": {
+        "schema": "SCRN0001",
+        "input": "/public-data/malixian/npt-benchmark/dhfr-matched/final/dhfr-90.bin",
+        "output": "/public-data/malixian/npt-benchmark/screening/dhfr-90-screen.bin",
+        "input_sha256": "0ce1be260b86f73bd677f7a943cc8389950d7e43d188fed833ac8b36c44df843",
+        "output_sha256": "afac0a9a3aa09980c5e9b6ad0c7a76b7b1a6e49e2a19bd63a403777368679d66",
+        "output_bytes": 505749016,
+        "cutoff": 0.8999999761581421,
+        "box": [
+          18.512399673461914,
+          30.854000091552734,
+          37.02479934692383
+        ],
+        "candidate_semantics": "All original atoms in unique neighboring periodic cells; self pairs included; no exclusions or distance filtering",
+        "provenance": "Shared cell candidate list, not private cuPo or optimized OpenMM neighbor list",
+        "atoms": 2120220,
+        "pieces": 55201,
+        "neighbor_entries": 114202688,
+        "total_masks": 228405376,
+        "logical_candidate_pairs": 4354780410,
+        "padded_candidate_pairs": 7308972032,
+        "target_occupancy": 0.6001419811235303,
+        "neighbor_occupancy": 0.99253646288956,
+        "grid_shape": [
+          20,
+          34,
+          41
+        ],
+        "cell_widths": [
+          0.9256199836730957,
+          0.9074705909280216,
+          0.9030438865103373
+        ],
+        "occupied_cells": 27880,
+        "cell_population_min": 50,
+        "cell_population_max": 100,
+        "cell_population_mean": 76.0480631276901,
+        "neighbors_per_piece_min": 1973,
+        "neighbors_per_piece_max": 2203
+      },
+      "records": [
+        {
+          "name": "openmm-warp",
+          "contract": "exact-cutoff-mask",
+          "median_of_run_medians_ms": 15.1222,
+          "run_medians_ms": [
+            15.1222,
+            15.16625,
+            15.097999999999999
+          ],
+          "accepted_pairs": 649613100,
+          "grid": 528,
+          "block": 256,
+          "dynamic_shared": 0,
+          "false_negative_words": 0,
+          "mismatch_words": 0,
+          "cpu_checked_pairs_per_run": 1695303
+        },
+        {
+          "name": "piece-fp32",
+          "contract": "exact-cutoff-mask",
+          "median_of_run_medians_ms": 9.805565000000001,
+          "run_medians_ms": [
+            9.803955,
+            9.805565000000001,
+            9.806000000000001
+          ],
+          "accepted_pairs": 649613100,
+          "grid": 55201,
+          "block": 512,
+          "dynamic_shared": 48640,
+          "false_negative_words": 0,
+          "mismatch_words": 0,
+          "cpu_checked_pairs_per_run": 1695303
+        },
+        {
+          "name": "piece-scalar-mask",
+          "contract": "exact-cutoff-mask",
+          "median_of_run_medians_ms": 9.823135,
+          "run_medians_ms": [
+            9.82104,
+            9.823135,
+            9.823135
+          ],
+          "accepted_pairs": 649613100,
+          "grid": 55201,
+          "block": 512,
+          "dynamic_shared": 48640,
+          "false_negative_words": 0,
+          "mismatch_words": 0,
+          "cpu_checked_pairs_per_run": 1695303
+        },
+        {
+          "name": "piece-hmma-shuffle",
+          "contract": "exact-cutoff-mask",
+          "median_of_run_medians_ms": 13.0737,
+          "run_medians_ms": [
+            13.069,
+            13.0737,
+            13.0741
+          ],
+          "accepted_pairs": 649613100,
+          "grid": 55201,
+          "block": 512,
+          "dynamic_shared": 48640,
+          "false_negative_words": 0,
+          "mismatch_words": 0,
+          "cpu_checked_pairs_per_run": 1695303
+        },
+        {
+          "name": "piece-hmma-packed",
+          "contract": "exact-cutoff-mask",
+          "median_of_run_medians_ms": 14.4629,
+          "run_medians_ms": [
+            14.45905,
+            14.46385,
+            14.4629
+          ],
+          "accepted_pairs": 649613100,
+          "grid": 55201,
+          "block": 512,
+          "dynamic_shared": 48640,
+          "false_negative_words": 0,
+          "mismatch_words": 0,
+          "cpu_checked_pairs_per_run": 1695303
+        },
+        {
+          "name": "scalar-prescreen-only",
+          "contract": "conservative-prescreen-mask",
+          "median_of_run_medians_ms": 5.97014,
+          "run_medians_ms": [
+            5.96986,
+            5.97016,
+            5.97014
+          ],
+          "accepted_pairs": 906659967,
+          "grid": 55201,
+          "block": 512,
+          "dynamic_shared": 48640,
+          "false_negative_words": 0,
+          "mismatch_words": 77228606,
+          "cpu_checked_pairs_per_run": 1695303
+        },
+        {
+          "name": "hmma-prescreen-only",
+          "contract": "conservative-prescreen-mask",
+          "median_of_run_medians_ms": 10.80705,
+          "run_medians_ms": [
+            10.8066,
+            10.80705,
+            10.8072
+          ],
+          "accepted_pairs": 906675767,
+          "grid": 55201,
+          "block": 512,
+          "dynamic_shared": 48640,
+          "false_negative_words": 0,
+          "mismatch_words": 77230612,
+          "cpu_checked_pairs_per_run": 1695303
+        },
+        {
+          "name": "piece-hmma-pair-workers",
+          "contract": "exact-cutoff-mask",
+          "median_of_run_medians_ms": 19.87415,
+          "run_medians_ms": [
+            19.87415,
+            19.874,
+            19.87435
+          ],
+          "accepted_pairs": 649613100,
+          "grid": 55201,
+          "block": 512,
+          "dynamic_shared": 48640,
+          "false_negative_words": 0,
+          "mismatch_words": 0,
+          "cpu_checked_pairs_per_run": 1695303
+        }
+      ]
+    }
+  ]
+}

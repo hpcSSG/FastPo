@@ -1,0 +1,48 @@
+{
+  "validation_only": true,
+  "binary_sha256": "1033d110746e6312c53923d1cddc17474998f532b21073cb1b6844b826f5f9e9",
+  "cases": [
+    {
+      "case": "boundary",
+      "fixture_sha256": "b67bbd652f0d0b36e686d5c53745537d4e3a61efffc2414f7bf6d1f028073366",
+      "exact_mask_mismatches": 0,
+      "false_negative_words": 0
+    },
+    {
+      "case": "small-pbc",
+      "fixture_sha256": "ff02cb01387c3ae7d358e7071e461890397e910f525dadbef93b77e48f6dbbf8",
+      "exact_mask_mismatches": 0,
+      "false_negative_words": 0
+    },
+    {
+      "case": "large-translation",
+      "fixture_sha256": "4840ddd3c8bab4b3232248dc8c8a1af52ff0a883a1084755e6911dc764cc2e7a",
+      "exact_mask_mismatches": 0,
+      "false_negative_words": 0
+    },
+    {
+      "case": "small-scale",
+      "fixture_sha256": "4a4a2526df36dbe34cce29089a3500b0c82458a2c531fa5ca18ebb84d45e42fa",
+      "exact_mask_mismatches": 0,
+      "false_negative_words": 0
+    },
+    {
+      "case": "large-scale",
+      "fixture_sha256": "b917311425dfd4cc717a3d29bdf96b4e6ef36f23391eb72266ff1978ef1d8d34",
+      "exact_mask_mismatches": 0,
+      "false_negative_words": 0
+    },
+    {
+      "case": "empty-queue",
+      "fixture_sha256": "8a2c208836da17385857b667a9921260684b0f03ea4f25ec25c5a828a3b0e75d",
+      "exact_mask_mismatches": 0,
+      "false_negative_words": 0
+    },
+    {
+      "case": "full-queue",
+      "fixture_sha256": "30c7dd99abd744914d3ace11571efd95df635322910f7ba0852c47daa0488d5f",
+      "exact_mask_mismatches": 0,
+      "false_negative_words": 0
+    }
+  ]
+}

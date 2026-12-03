@@ -1,0 +1,41 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z12piece_filterILi6EEvPK6float4PKiPKmS4_S6_6float3fPj' for 'sm_90'
+ptxas info    : Function properties for _Z12piece_filterILi6EEvPK6float4PKiPKmS4_S6_6float3fPj
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, used 1 barriers, 16 bytes smem
+ptxas info    : Compile time = 97.063 ms
+ptxas info    : Compiling entry function '_Z12piece_filterILi5EEvPK6float4PKiPKmS4_S6_6float3fPj' for 'sm_90'
+ptxas info    : Function properties for _Z12piece_filterILi5EEvPK6float4PKiPKmS4_S6_6float3fPj
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 16 bytes smem
+ptxas info    : Compile time = 74.824 ms
+ptxas info    : Compiling entry function '_Z12piece_filterILi4EEvPK6float4PKiPKmS4_S6_6float3fPj' for 'sm_90'
+ptxas info    : Function properties for _Z12piece_filterILi4EEvPK6float4PKiPKmS4_S6_6float3fPj
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 16 bytes smem
+ptxas info    : Compile time = 96.506 ms
+ptxas info    : Compiling entry function '_Z12piece_filterILi3EEvPK6float4PKiPKmS4_S6_6float3fPj' for 'sm_90'
+ptxas info    : Function properties for _Z12piece_filterILi3EEvPK6float4PKiPKmS4_S6_6float3fPj
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 16 bytes smem
+ptxas info    : Compile time = 80.305 ms
+ptxas info    : Compiling entry function '_Z12piece_filterILi2EEvPK6float4PKiPKmS4_S6_6float3fPj' for 'sm_90'
+ptxas info    : Function properties for _Z12piece_filterILi2EEvPK6float4PKiPKmS4_S6_6float3fPj
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 63 registers, used 1 barriers, 16 bytes smem
+ptxas info    : Compile time = 92.149 ms
+ptxas info    : Compiling entry function '_Z12piece_filterILi1EEvPK6float4PKiPKmS4_S6_6float3fPj' for 'sm_90'
+ptxas info    : Function properties for _Z12piece_filterILi1EEvPK6float4PKiPKmS4_S6_6float3fPj
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 16 bytes smem
+ptxas info    : Compile time = 99.863 ms
+ptxas info    : Compiling entry function '_Z12piece_filterILi0EEvPK6float4PKiPKmS4_S6_6float3fPj' for 'sm_90'
+ptxas info    : Function properties for _Z12piece_filterILi0EEvPK6float4PKiPKmS4_S6_6float3fPj
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 32 registers, used 1 barriers
+ptxas info    : Compile time = 46.250 ms
+ptxas info    : Compiling entry function '_Z13openmm_filterPK6float4PKiPKmS3_S5_PK5uint2m6float3fPj' for 'sm_90'
+ptxas info    : Function properties for _Z13openmm_filterPK6float4PKiPKmS3_S5_PK5uint2m6float3fPj
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 32 registers, used 0 barriers
+ptxas info    : Compile time = 17.678 ms
