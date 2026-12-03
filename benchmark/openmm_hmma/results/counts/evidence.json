@@ -1,0 +1,9 @@
+{
+  "archive": "openmm-hmma-count-evidence.tar.gz",
+  "sha256": "6503c95b96b27ce02131fa5ee8d15ddd918dfef1c3c2085e35f3fa0333bd8e98",
+  "remote_path": "/public-data/malixian/npt-benchmark/openmm-hmma-count-evidence.tar.gz",
+  "local_relative_to_repo": "../artifacts/openmm-hmma-count-evidence.tar.gz",
+  "contains": ["large and smoke raw JSONL counts", "per-call full-force exact comparison summaries", "70-test regression log", "build log and metadata", "diagnostic plugin binary", "modified upstream sources", "benchmark source snapshot"],
+  "gpu_uuid": "GPU-3a6d868b-775e-3236-988f-2772678876f2",
+  "timing": "No instrumented timings reported"
+}

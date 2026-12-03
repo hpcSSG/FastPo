@@ -1,0 +1,137 @@
+{
+  "diagnostic_only": true,
+  "plain_jit_control": true,
+  "atoms": 1060110,
+  "exceptions": 1561905,
+  "fixture_sha256": "ee7251a8e602f29918d3cb1a86f92cfa3e7b229df549f832118317b3794a538d",
+  "backend_metadata": {
+    "backend": "cuPotential standalone standard Ewald direct C API, independent direct-only tuning",
+    "library_path": "/public-data/malixian/npt-benchmark/env/lib/python3.1/site-packages/nv_openmm_plugin/lib/libcupo.so.0.3",
+    "library_sha256": "471726f73edf597face70d314ad4d702a4d2de004110abe7ba9c89dfd282dd3e",
+    "pair_abi": 6,
+    "direct_abi": 9,
+    "box_safety_factor": 1.0,
+    "cutoff_nm": 0.8999999761581421,
+    "alpha_policy": 2.920289949448449,
+    "fixture_alpha_float32": 2.920289993286133,
+    "physical_exception_count": 295020,
+    "physical_exceptions_periodic": false,
+    "reciprocal_exclusion_correction": true,
+    "output": "host float64 Nx3 in original atom order; device intermediate fixed64 SoA"
+  },
+  "ptx_sha256": "0ede5cf48abf35c856420e1f7e1424de0659c002794cee6ffe43a8c680a12025",
+  "hook_sha256": "2e1d3dd1e34727c4b42df660f8c4e18f97a3d98d8cf476141456a076317155b1",
+  "source_reference_error": {
+    "nrmse": 5.782665571756564e-06,
+    "max_abs": 0.33381714206188917,
+    "max_scaled": 0.03817160171456635
+  },
+  "post_unarmed_error": {
+    "nrmse": 0.0,
+    "max_abs": 0.0,
+    "max_scaled": 0.0
+  },
+  "records": [
+    {
+      "iteration": 0,
+      "matched_launches": 1,
+      "intercepted_launches": 6,
+      "force_error_vs_original_cupo": {
+        "nrmse": 0.0,
+        "max_abs": 0.0,
+        "max_scaled": 0.0
+      },
+      "different_force_components": 0,
+      "counters": {
+        "fast_commits": 0,
+        "general_batch_commits": 0,
+        "fast_raw_geometry": 0,
+        "general_raw_geometry": 0,
+        "fast_geometry_owned": 0,
+        "general_geometry_owned": 0,
+        "fast_retained": 0,
+        "general_retained": 0,
+        "fast_zero_class": 0,
+        "general_zero_class": 0,
+        "fast_lj_class": 0,
+        "general_lj_class": 0,
+        "fast_nonempty_records": 0,
+        "general_nonempty_records": 0,
+        "fast_distance_passes": 0,
+        "general_distance_passes": 0,
+        "fast_fallbacks": 0,
+        "entry_ctas": 0,
+        "general_ctas": 0
+      }
+    },
+    {
+      "iteration": 1,
+      "matched_launches": 1,
+      "intercepted_launches": 6,
+      "force_error_vs_original_cupo": {
+        "nrmse": 0.0,
+        "max_abs": 0.0,
+        "max_scaled": 0.0
+      },
+      "different_force_components": 0,
+      "counters": {
+        "fast_commits": 0,
+        "general_batch_commits": 0,
+        "fast_raw_geometry": 0,
+        "general_raw_geometry": 0,
+        "fast_geometry_owned": 0,
+        "general_geometry_owned": 0,
+        "fast_retained": 0,
+        "general_retained": 0,
+        "fast_zero_class": 0,
+        "general_zero_class": 0,
+        "fast_lj_class": 0,
+        "general_lj_class": 0,
+        "fast_nonempty_records": 0,
+        "general_nonempty_records": 0,
+        "fast_distance_passes": 0,
+        "general_distance_passes": 0,
+        "fast_fallbacks": 0,
+        "entry_ctas": 0,
+        "general_ctas": 0
+      }
+    },
+    {
+      "iteration": 2,
+      "matched_launches": 1,
+      "intercepted_launches": 6,
+      "force_error_vs_original_cupo": {
+        "nrmse": 0.0,
+        "max_abs": 0.0,
+        "max_scaled": 0.0
+      },
+      "different_force_components": 0,
+      "counters": {
+        "fast_commits": 0,
+        "general_batch_commits": 0,
+        "fast_raw_geometry": 0,
+        "general_raw_geometry": 0,
+        "fast_geometry_owned": 0,
+        "general_geometry_owned": 0,
+        "fast_retained": 0,
+        "general_retained": 0,
+        "fast_zero_class": 0,
+        "general_zero_class": 0,
+        "fast_lj_class": 0,
+        "general_lj_class": 0,
+        "fast_nonempty_records": 0,
+        "general_nonempty_records": 0,
+        "fast_distance_passes": 0,
+        "general_distance_passes": 0,
+        "fast_fallbacks": 0,
+        "entry_ctas": 0,
+        "general_ctas": 0
+      }
+    }
+  ],
+  "force_shape": [
+    1060110,
+    3
+  ],
+  "force_dtype": "float64"
+}

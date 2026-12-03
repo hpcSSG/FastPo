@@ -1,0 +1,41 @@
+{
+  "atoms": 2120220,
+  "blocks": 27880,
+  "fixture_sha256": "0ce1be260b86f73bd677f7a943cc8389950d7e43d188fed833ac8b36c44df843",
+  "library": {
+    "backend": "cuPotential standalone standard Ewald direct C API, independent direct-only tuning",
+    "library_path": "/public-data/malixian/npt-benchmark/env/lib/python3.1/site-packages/nv_openmm_plugin/lib/libcupo.so.0.3",
+    "library_sha256": "471726f73edf597face70d314ad4d702a4d2de004110abe7ba9c89dfd282dd3e",
+    "pair_abi": 6,
+    "direct_abi": 9,
+    "box_safety_factor": 1.0,
+    "cutoff_nm": 0.8999999761581421,
+    "alpha_policy": 2.920289949448449,
+    "fixture_alpha_float32": 2.920289993286133,
+    "physical_exception_count": 590040,
+    "physical_exceptions_periodic": false,
+    "reciprocal_exclusion_correction": true,
+    "output": "host float64 Nx3 in original atom order; device intermediate fixed64 SoA"
+  },
+  "hook_sha256": "e21239cc1f69aab6c7f61a27720d8e62ff8e34975d3da1268f4fd52bc4fcfc45",
+  "status": [
+    27880,
+    0,
+    0,
+    27880
+  ],
+  "force_error": {
+    "nrmse": 0.0,
+    "max_abs": 0.0,
+    "max_scaled": 0.0
+  },
+  "different_force_components": 0,
+  "snapshot": {
+    "path": "/public-data/malixian/npt-benchmark/cupo-repro/dhfr-90.snapshot.bin",
+    "sha256": "0e99260ef30acd6f322fe7b59deea027a45f103c58c3c24a83dfefe777a5a275"
+  },
+  "masks": {
+    "path": "/public-data/malixian/npt-benchmark/cupo-repro/dhfr-90.masks.bin",
+    "sha256": "509dd2f99d089f6da0db05518e29aaf3a5629bfeac1f25d97b2c75afb1cc1b79"
+  }
+}

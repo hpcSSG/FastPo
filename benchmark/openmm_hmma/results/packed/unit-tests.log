@@ -1,0 +1,7 @@
+{"status": "ok", "entry": "root", "peak_gpu_memory_mib_sampled": 0, "elapsed_seconds": 0.36005067825317383}
+REJECTED external GPU work: case
+COMPLETED case
+----------------------------------------------------------------------
+Ran 77 tests in 3.410s
+
+OK

@@ -1,0 +1,33 @@
+{
+  "boundary": "captured cached source features and target coordinates -> masks/count/hash summaries; includes staging and target encoding; excludes source encoding, cell construction, queue compaction and forces",
+  "aggregation": "median of seven CUDA-event batch means, fifty calls per batch; alternating implementation order",
+  "source_encoding": "validated bitwise against original captured features; timed separately without vendor counterpart",
+  "cases": [
+    {
+      "atoms": 1060110,
+      "blocks": 13600,
+      "geometric_pairs": 208222247,
+      "retained_pairs": 162553592,
+      "own_ms": 0.40497151,
+      "vendor_extracted_replay_ms": 0.458640635,
+      "replay_speedup": 1.1325256806336823,
+      "replay_time_reduction_percent": 11.701781504815866,
+      "own_source_prepare_separate_ms": 0.040834561,
+      "masks_bitwise_equal": true,
+      "integrated_force_speedup_measured": false
+    },
+    {
+      "atoms": 2120220,
+      "blocks": 27880,
+      "geometric_pairs": 414338529,
+      "retained_pairs": 325103944,
+      "own_ms": 0.805697918,
+      "vendor_extracted_replay_ms": 0.916616261,
+      "replay_speedup": 1.1376674067562875,
+      "replay_time_reduction_percent": 12.100848274172172,
+      "own_source_prepare_separate_ms": 0.0787193552,
+      "masks_bitwise_equal": true,
+      "integrated_force_speedup_measured": false
+    }
+  ]
+}

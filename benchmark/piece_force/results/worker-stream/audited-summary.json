@@ -1,0 +1,445 @@
+{
+  "baseline": {
+    "boundary": "complete native piece_list_force: native cell gather, source encoding, HMMA, compaction, strict cutoff, Ewald/LJ, shared/global force accumulation; excludes separate cell-list construction, prepare/finish and exception kernels",
+    "timing": "median of three run medians, each thirty Nsight actual GPU kernel durations",
+    "cases": [
+      {
+        "atoms": 1060110,
+        "fixture_sha256": "ee7251a8e602f29918d3cb1a86f92cfa3e7b229df549f832118317b3794a538d",
+        "ptx_sha256": "4f1dfd62079b16745d10926efe5940d6eba7f79c718f84177d210020d855502b",
+        "gpu_uuid": "GPU-e707ab0b-2342-526f-0993-e9e3af19dc14",
+        "original_ms": 1.039896,
+        "own_ms": 2.697933,
+        "own_over_original": 2.5944257887327193,
+        "run_medians_ms": {
+          "original": [
+            1.039896,
+            1.0401215000000001,
+            1.039882
+          ],
+          "own": [
+            2.697933,
+            2.6795204999999997,
+            2.699522
+          ]
+        },
+        "full_force_nrmse": 0.0,
+        "different_force_components": 0,
+        "counters": {
+          "entry_ctas": 13600,
+          "unsupported_ctas": 0,
+          "queue_overflow_ctas": 0,
+          "raw_geometry_pairs": 208222247,
+          "retained_pairs": 162553592,
+          "strict_cutoff_passes": 161873179,
+          "nonempty_records": 16547720,
+          "zero_class_pairs": 96339843,
+          "lj_class_pairs": 66213749,
+          "maximum_records": 1641,
+          "inactive_ctas": 0,
+          "unsupported_status_bits": 0,
+          "skipped_zero_class_reservations": 0,
+          "skipped_lj_class_reservations": 0,
+          "worker_initial_searches": 0,
+          "worker_record_loads": 0,
+          "worker_target_reloads": 0,
+          "worker_consumed_candidates": 0,
+          "worker_double_iterations": 0,
+          "worker_odd_tails": 0,
+          "pure_zero_warps": 0,
+          "pure_lj_warps": 0,
+          "cross_class_warps": 0
+        },
+        "original_resources": {
+          "registers_per_thread": [
+            64
+          ],
+          "static_shared_bytes": [
+            240
+          ],
+          "dynamic_shared_bytes": [
+            48640
+          ]
+        },
+        "own_resources": {
+          "registers_per_thread": [
+            64
+          ],
+          "static_shared_bytes": [
+            288
+          ],
+          "dynamic_shared_bytes": [
+            48640
+          ]
+        }
+      },
+      {
+        "atoms": 2120220,
+        "fixture_sha256": "0ce1be260b86f73bd677f7a943cc8389950d7e43d188fed833ac8b36c44df843",
+        "ptx_sha256": "4f1dfd62079b16745d10926efe5940d6eba7f79c718f84177d210020d855502b",
+        "gpu_uuid": "GPU-e707ab0b-2342-526f-0993-e9e3af19dc14",
+        "original_ms": 2.0911910000000002,
+        "own_ms": 5.315453,
+        "own_over_original": 2.54183046885722,
+        "run_medians_ms": {
+          "original": [
+            2.0911910000000002,
+            2.0748085,
+            2.0919615
+          ],
+          "own": [
+            5.315098,
+            5.315453,
+            5.357137
+          ]
+        },
+        "full_force_nrmse": 0.0,
+        "different_force_components": 0,
+        "counters": {
+          "entry_ctas": 27880,
+          "unsupported_ctas": 0,
+          "queue_overflow_ctas": 0,
+          "raw_geometry_pairs": 414338529,
+          "retained_pairs": 325103944,
+          "strict_cutoff_passes": 323746511,
+          "nonempty_records": 33014645,
+          "zero_class_pairs": 192751455,
+          "lj_class_pairs": 132352489,
+          "maximum_records": 1580,
+          "inactive_ctas": 0,
+          "unsupported_status_bits": 0,
+          "skipped_zero_class_reservations": 0,
+          "skipped_lj_class_reservations": 0,
+          "worker_initial_searches": 0,
+          "worker_record_loads": 0,
+          "worker_target_reloads": 0,
+          "worker_consumed_candidates": 0,
+          "worker_double_iterations": 0,
+          "worker_odd_tails": 0,
+          "pure_zero_warps": 0,
+          "pure_lj_warps": 0,
+          "cross_class_warps": 0
+        },
+        "original_resources": {
+          "registers_per_thread": [
+            64
+          ],
+          "static_shared_bytes": [
+            240
+          ],
+          "dynamic_shared_bytes": [
+            48640
+          ]
+        },
+        "own_resources": {
+          "registers_per_thread": [
+            64
+          ],
+          "static_shared_bytes": [
+            288
+          ],
+          "dynamic_shared_bytes": [
+            48640
+          ]
+        }
+      }
+    ]
+  },
+  "stream1": {
+    "boundary": "complete native piece_list_force: native cell gather, source encoding, HMMA, compaction, strict cutoff, Ewald/LJ, shared/global force accumulation; excludes separate cell-list construction, prepare/finish and exception kernels",
+    "timing": "median of three run medians, each thirty Nsight actual GPU kernel durations",
+    "cases": [
+      {
+        "atoms": 1060110,
+        "fixture_sha256": "ee7251a8e602f29918d3cb1a86f92cfa3e7b229df549f832118317b3794a538d",
+        "ptx_sha256": "1bc094116f46058db37fd3bc39bea87770631bf00f28666552e121d921a36226",
+        "gpu_uuid": "GPU-e707ab0b-2342-526f-0993-e9e3af19dc14",
+        "original_ms": 1.039789,
+        "own_ms": 1.328412,
+        "own_over_original": 1.2775784317779855,
+        "run_medians_ms": {
+          "original": [
+            1.0399325,
+            1.0321095,
+            1.039789
+          ],
+          "own": [
+            1.328412,
+            1.3281420000000002,
+            1.338012
+          ]
+        },
+        "full_force_nrmse": 0.0,
+        "different_force_components": 0,
+        "counters": {
+          "entry_ctas": 13600,
+          "unsupported_ctas": 0,
+          "queue_overflow_ctas": 0,
+          "raw_geometry_pairs": 208222247,
+          "retained_pairs": 162553592,
+          "strict_cutoff_passes": 161873179,
+          "nonempty_records": 16547720,
+          "zero_class_pairs": 96339843,
+          "lj_class_pairs": 66213749,
+          "maximum_records": 1641,
+          "inactive_ctas": 0,
+          "unsupported_status_bits": 0,
+          "skipped_zero_class_reservations": 0,
+          "skipped_lj_class_reservations": 0,
+          "worker_initial_searches": 6976258,
+          "worker_record_loads": 22789629,
+          "worker_target_reloads": 10988301,
+          "worker_consumed_candidates": 162553592,
+          "worker_double_iterations": 0,
+          "worker_odd_tails": 0,
+          "pure_zero_warps": 0,
+          "pure_lj_warps": 0,
+          "cross_class_warps": 0
+        },
+        "original_resources": {
+          "registers_per_thread": [
+            64
+          ],
+          "static_shared_bytes": [
+            240
+          ],
+          "dynamic_shared_bytes": [
+            48640
+          ]
+        },
+        "own_resources": {
+          "registers_per_thread": [
+            64
+          ],
+          "static_shared_bytes": [
+            288
+          ],
+          "dynamic_shared_bytes": [
+            48640
+          ]
+        }
+      },
+      {
+        "atoms": 2120220,
+        "fixture_sha256": "0ce1be260b86f73bd677f7a943cc8389950d7e43d188fed833ac8b36c44df843",
+        "ptx_sha256": "1bc094116f46058db37fd3bc39bea87770631bf00f28666552e121d921a36226",
+        "gpu_uuid": "GPU-e707ab0b-2342-526f-0993-e9e3af19dc14",
+        "original_ms": 2.091357,
+        "own_ms": 2.668093,
+        "own_over_original": 1.2757711858855278,
+        "run_medians_ms": {
+          "original": [
+            2.07566,
+            2.0916765,
+            2.091357
+          ],
+          "own": [
+            2.689867,
+            2.6673080000000002,
+            2.668093
+          ]
+        },
+        "full_force_nrmse": 0.0,
+        "different_force_components": 0,
+        "counters": {
+          "entry_ctas": 27880,
+          "unsupported_ctas": 0,
+          "queue_overflow_ctas": 0,
+          "raw_geometry_pairs": 414338529,
+          "retained_pairs": 325103944,
+          "strict_cutoff_passes": 323746511,
+          "nonempty_records": 33014645,
+          "zero_class_pairs": 192751455,
+          "lj_class_pairs": 132352489,
+          "maximum_records": 1580,
+          "inactive_ctas": 0,
+          "unsupported_status_bits": 0,
+          "skipped_zero_class_reservations": 0,
+          "skipped_lj_class_reservations": 0,
+          "worker_initial_searches": 14301198,
+          "worker_record_loads": 45813288,
+          "worker_target_reloads": 22397829,
+          "worker_consumed_candidates": 325103944,
+          "worker_double_iterations": 0,
+          "worker_odd_tails": 0,
+          "pure_zero_warps": 0,
+          "pure_lj_warps": 0,
+          "cross_class_warps": 0
+        },
+        "original_resources": {
+          "registers_per_thread": [
+            64
+          ],
+          "static_shared_bytes": [
+            240
+          ],
+          "dynamic_shared_bytes": [
+            48640
+          ]
+        },
+        "own_resources": {
+          "registers_per_thread": [
+            64
+          ],
+          "static_shared_bytes": [
+            288
+          ],
+          "dynamic_shared_bytes": [
+            48640
+          ]
+        }
+      }
+    ]
+  },
+  "stream1-pipeline": {
+    "boundary": "complete native piece_list_force: native cell gather, source encoding, HMMA, compaction, strict cutoff, Ewald/LJ, shared/global force accumulation; excludes separate cell-list construction, prepare/finish and exception kernels",
+    "timing": "median of three run medians, each thirty Nsight actual GPU kernel durations",
+    "cases": [
+      {
+        "atoms": 1060110,
+        "fixture_sha256": "ee7251a8e602f29918d3cb1a86f92cfa3e7b229df549f832118317b3794a538d",
+        "ptx_sha256": "15d47d169b242b8e3f5bf6202249942a80ae8ebb7693a2ee1f2c7612fc6801ac",
+        "gpu_uuid": "GPU-e707ab0b-2342-526f-0993-e9e3af19dc14",
+        "original_ms": 1.040079,
+        "own_ms": 1.3543505,
+        "own_over_original": 1.3021611819871375,
+        "run_medians_ms": {
+          "original": [
+            1.040079,
+            1.047951,
+            1.039999
+          ],
+          "own": [
+            1.3543505,
+            1.343598,
+            1.3543669999999999
+          ]
+        },
+        "full_force_nrmse": 0.0,
+        "different_force_components": 0,
+        "counters": {
+          "entry_ctas": 13600,
+          "unsupported_ctas": 0,
+          "queue_overflow_ctas": 0,
+          "raw_geometry_pairs": 208222247,
+          "retained_pairs": 162553592,
+          "strict_cutoff_passes": 161873179,
+          "nonempty_records": 16547720,
+          "zero_class_pairs": 96339843,
+          "lj_class_pairs": 66213749,
+          "maximum_records": 1641,
+          "inactive_ctas": 0,
+          "unsupported_status_bits": 0,
+          "skipped_zero_class_reservations": 2987,
+          "skipped_lj_class_reservations": 686,
+          "worker_initial_searches": 6976258,
+          "worker_record_loads": 22789782,
+          "worker_target_reloads": 10987970,
+          "worker_consumed_candidates": 162553592,
+          "worker_double_iterations": 0,
+          "worker_odd_tails": 0,
+          "pure_zero_warps": 0,
+          "pure_lj_warps": 0,
+          "cross_class_warps": 0
+        },
+        "original_resources": {
+          "registers_per_thread": [
+            64
+          ],
+          "static_shared_bytes": [
+            240
+          ],
+          "dynamic_shared_bytes": [
+            48640
+          ]
+        },
+        "own_resources": {
+          "registers_per_thread": [
+            64
+          ],
+          "static_shared_bytes": [
+            288
+          ],
+          "dynamic_shared_bytes": [
+            48640
+          ]
+        }
+      },
+      {
+        "atoms": 2120220,
+        "fixture_sha256": "0ce1be260b86f73bd677f7a943cc8389950d7e43d188fed833ac8b36c44df843",
+        "ptx_sha256": "15d47d169b242b8e3f5bf6202249942a80ae8ebb7693a2ee1f2c7612fc6801ac",
+        "gpu_uuid": "GPU-e707ab0b-2342-526f-0993-e9e3af19dc14",
+        "original_ms": 2.075822,
+        "own_ms": 2.722189,
+        "own_over_original": 1.3113788176442875,
+        "run_medians_ms": {
+          "original": [
+            2.075822,
+            2.108093,
+            2.074734
+          ],
+          "own": [
+            2.722093,
+            2.743116,
+            2.722189
+          ]
+        },
+        "full_force_nrmse": 0.0,
+        "different_force_components": 0,
+        "counters": {
+          "entry_ctas": 27880,
+          "unsupported_ctas": 0,
+          "queue_overflow_ctas": 0,
+          "raw_geometry_pairs": 414338529,
+          "retained_pairs": 325103944,
+          "strict_cutoff_passes": 323746511,
+          "nonempty_records": 33014645,
+          "zero_class_pairs": 192751455,
+          "lj_class_pairs": 132352489,
+          "maximum_records": 1580,
+          "inactive_ctas": 0,
+          "unsupported_status_bits": 0,
+          "skipped_zero_class_reservations": 5999,
+          "skipped_lj_class_reservations": 1230,
+          "worker_initial_searches": 14301198,
+          "worker_record_loads": 45813355,
+          "worker_target_reloads": 22397398,
+          "worker_consumed_candidates": 325103944,
+          "worker_double_iterations": 0,
+          "worker_odd_tails": 0,
+          "pure_zero_warps": 0,
+          "pure_lj_warps": 0,
+          "cross_class_warps": 0
+        },
+        "original_resources": {
+          "registers_per_thread": [
+            64
+          ],
+          "static_shared_bytes": [
+            240
+          ],
+          "dynamic_shared_bytes": [
+            48640
+          ]
+        },
+        "own_resources": {
+          "registers_per_thread": [
+            64
+          ],
+          "static_shared_bytes": [
+            288
+          ],
+          "dynamic_shared_bytes": [
+            48640
+          ]
+        }
+      }
+    ]
+  },
+  "audit": {
+    "raw_profile_records": 64,
+    "default_ptx_sha256": "1bc094116f46058db37fd3bc39bea87770631bf00f28666552e121d921a36226",
+    "library_sha256": "471726f73edf597face70d314ad4d702a4d2de004110abe7ba9c89dfd282dd3e"
+  }
+}

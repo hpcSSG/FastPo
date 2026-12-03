@@ -1,0 +1,74 @@
+{
+  "valid": true,
+  "atoms": 1060110,
+  "fixture_sha256": "ee7251a8e602f29918d3cb1a86f92cfa3e7b229df549f832118317b3794a538d",
+  "hook_sha256": "d186032e6a96ab1115a02700ea861eff4ea2e5c07ff734e9b1e9d4c7809e8597",
+  "ptx_sha256": "4f1dfd62079b16745d10926efe5940d6eba7f79c718f84177d210020d855502b",
+  "backend": {
+    "backend": "cuPotential standalone standard Ewald direct C API, independent direct-only tuning",
+    "library_path": "/public-data/malixian/npt-benchmark/env/lib/python3.1/site-packages/nv_openmm_plugin/lib/libcupo.so.0.3",
+    "library_sha256": "471726f73edf597face70d314ad4d702a4d2de004110abe7ba9c89dfd282dd3e",
+    "pair_abi": 6,
+    "direct_abi": 9,
+    "box_safety_factor": 1.0,
+    "cutoff_nm": 0.8999999761581421,
+    "alpha_policy": 2.920289949448449,
+    "fixture_alpha_float32": 2.920289993286133,
+    "physical_exception_count": 295020,
+    "physical_exceptions_periodic": false,
+    "reciprocal_exclusion_correction": true,
+    "output": "host float64 Nx3 in original atom order; device intermediate fixed64 SoA"
+  },
+  "matched_launches": 1,
+  "counters": {
+    "entry_ctas": 13600,
+    "unsupported_ctas": 0,
+    "queue_overflow_ctas": 0,
+    "raw_geometry_pairs": 208222247,
+    "retained_pairs": 162553592,
+    "strict_cutoff_passes": 161873179,
+    "nonempty_records": 16547720,
+    "zero_class_pairs": 96339843,
+    "lj_class_pairs": 66213749,
+    "maximum_records": 1641,
+    "inactive_ctas": 0,
+    "unsupported_status_bits": 0,
+    "skipped_zero_class_reservations": 0,
+    "skipped_lj_class_reservations": 0,
+    "worker_initial_searches": 0,
+    "worker_record_loads": 0,
+    "worker_target_reloads": 0,
+    "worker_consumed_candidates": 0,
+    "worker_double_iterations": 0,
+    "worker_odd_tails": 0,
+    "pure_zero_warps": 0,
+    "pure_lj_warps": 0,
+    "cross_class_warps": 0
+  },
+  "force_error_vs_original_cupo": {
+    "nrmse": 0.0,
+    "max_abs": 0.0,
+    "max_scaled": 0.0
+  },
+  "force_error_vs_openmm": {
+    "nrmse": 5.782665571756564e-06,
+    "max_abs": 0.33381714206188917,
+    "max_scaled": 0.03817160171456635
+  },
+  "original_cupo_error_vs_openmm": {
+    "nrmse": 5.782665571756564e-06,
+    "max_abs": 0.33381714206188917,
+    "max_scaled": 0.03817160171456635
+  },
+  "different_force_components": 0,
+  "restored_error": {
+    "nrmse": 0.0,
+    "max_abs": 0.0,
+    "max_scaled": 0.0
+  },
+  "force_shape": [
+    1060110,
+    3
+  ],
+  "tolerance": 0.0
+}

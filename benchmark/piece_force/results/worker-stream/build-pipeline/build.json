@@ -1,0 +1,95 @@
+{
+  "variants": [
+    {
+      "variant": "baseline",
+      "defines": {
+        "FASTPO_QUEUE_CURSOR": 2
+      },
+      "command": [
+        "/usr/local/cuda-12.8/bin/nvcc",
+        "-O3",
+        "-std=c++17",
+        "--ptx",
+        "-arch=compute_90",
+        "--ftz=true",
+        "--fmad=false",
+        "--maxrregcount=64",
+        "-DFASTPO_QUEUE_CURSOR=2",
+        "/public-data/malixian/npt-benchmark/cupo-worker-stream/source/benchmark/piece_force/kernel.cu",
+        "-o",
+        "/public-data/malixian/npt-benchmark/cupo-worker-stream/build-pipeline/baseline-raw.ptx"
+      ],
+      "ptx": "/public-data/malixian/npt-benchmark/cupo-worker-stream/build-pipeline/baseline.ptx",
+      "ptx_sha256": "4f1dfd62079b16745d10926efe5940d6eba7f79c718f84177d210020d855502b"
+    },
+    {
+      "variant": "pipeline",
+      "defines": {
+        "FASTPO_QUEUE_CURSOR": 2,
+        "FASTPO_SKIP_EMPTY_RESERVATIONS": 1,
+        "FASTPO_PIPELINED_RESERVATIONS": 1
+      },
+      "command": [
+        "/usr/local/cuda-12.8/bin/nvcc",
+        "-O3",
+        "-std=c++17",
+        "--ptx",
+        "-arch=compute_90",
+        "--ftz=true",
+        "--fmad=false",
+        "--maxrregcount=64",
+        "-DFASTPO_QUEUE_CURSOR=2",
+        "-DFASTPO_SKIP_EMPTY_RESERVATIONS=1",
+        "-DFASTPO_PIPELINED_RESERVATIONS=1",
+        "/public-data/malixian/npt-benchmark/cupo-worker-stream/source/benchmark/piece_force/kernel.cu",
+        "-o",
+        "/public-data/malixian/npt-benchmark/cupo-worker-stream/build-pipeline/pipeline-raw.ptx"
+      ],
+      "ptx": "/public-data/malixian/npt-benchmark/cupo-worker-stream/build-pipeline/pipeline.ptx",
+      "ptx_sha256": "18e3706f0e41699dd6055a97074e12bf26b4c4afb7fd551160b6c9675a4532e7"
+    },
+    {
+      "variant": "stream2-pipeline",
+      "defines": {
+        "FASTPO_QUEUE_CURSOR": 4,
+        "FASTPO_SKIP_EMPTY_RESERVATIONS": 1,
+        "FASTPO_WARP_CLASS_DISPATCH": 1,
+        "FASTPO_PIPELINED_RESERVATIONS": 1
+      },
+      "command": [
+        "/usr/local/cuda-12.8/bin/nvcc",
+        "-O3",
+        "-std=c++17",
+        "--ptx",
+        "-arch=compute_90",
+        "--ftz=true",
+        "--fmad=false",
+        "--maxrregcount=64",
+        "-DFASTPO_QUEUE_CURSOR=4",
+        "-DFASTPO_SKIP_EMPTY_RESERVATIONS=1",
+        "-DFASTPO_WARP_CLASS_DISPATCH=1",
+        "-DFASTPO_PIPELINED_RESERVATIONS=1",
+        "/public-data/malixian/npt-benchmark/cupo-worker-stream/source/benchmark/piece_force/kernel.cu",
+        "-o",
+        "/public-data/malixian/npt-benchmark/cupo-worker-stream/build-pipeline/stream2-pipeline-raw.ptx"
+      ],
+      "ptx": "/public-data/malixian/npt-benchmark/cupo-worker-stream/build-pipeline/stream2-pipeline.ptx",
+      "ptx_sha256": "0904e1889be83c3c4c62db5c3e9ea49f5c491c2e7ac6891e52c7006d27285d49"
+    }
+  ],
+  "hook": "/public-data/malixian/npt-benchmark/cupo-worker-stream/build-pipeline/piece.so",
+  "hook_sha256": "d186032e6a96ab1115a02700ea861eff4ea2e5c07ff734e9b1e9d4c7809e8597",
+  "sources": {
+    "piece_force/kernel.cu": "b29166a5ed52e5718b9c8c5f25aec58165b1390d6860e7f2c2b70614cc5b8da9",
+    "piece_force/worker_stream.cuh": "4f0527bd8c52ae978ff00e9a18cf991fde382662ebd93be88035bbeb959ab026",
+    "piece_force/staging.cuh": "40cc8c57c777d2d3ad305249be8bc34d73cf7473af0a3fa2305d28a77086b4c7",
+    "piece_force/pair_math.cuh": "4c234c1ba088235f822179d6dabb1b992b7335a8e51805a5d5de276629da72c8",
+    "piece_force/intercept.cpp": "a753f8f60de5c5c0f76bb7f1194a02c35ddc1ac14c2d2e2d7a5cbecd7b8059fd",
+    "piece_force/prepare.py": "ba82aa368df8feecf0f04f7fc5f9548ba7548900f77fb95284c6fc764294f9c4",
+    "piece_force/worker_build.py": "ca9090837b0f388272559fb8d18b540fdf2c330dfdfa766ba536d7717261e879",
+    "cupo_repro/screen.cuh": "acf0e49045b0fb0ce03cbb9e7ec181607757a3c97448e0366d123e00a7108900",
+    "cupo_counts/intercept.cpp": "071f59a0e95802dcf50700c48420d848a69be9d36aaf440fcb7c27d739becc1d"
+  },
+  "nvcc": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Fri_Feb_21_20:23:50_PST_2025\nCuda compilation tools, release 12.8, V12.8.93\nBuild cuda_12.8.r12.8/compiler.35583870_0\n",
+  "vendor_device_instructions_included": false
+}

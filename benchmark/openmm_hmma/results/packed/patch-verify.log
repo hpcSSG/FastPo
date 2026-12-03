@@ -1,0 +1,21 @@
+Cloning into '/public-data/malixian/npt-benchmark/openmm-packed/patch-verify-v1'...
+Note: switching to '47684368dbbe4185d068be77d32a962059cfc37c'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 4768436 Fixed SymmetrySite on HIP platform (#5118)
+
+Preserved patch reconstructs the measured v1 CUDA/C++ sources byte-for-byte

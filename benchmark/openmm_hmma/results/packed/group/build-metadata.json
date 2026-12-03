@@ -1,0 +1,30 @@
+{
+  "revision": "47684368dbbe4185d068be77d32a962059cfc37c",
+  "flags": {
+    "CMAKE_BUILD_TYPE": "Release",
+    "CUDAToolkit_ROOT": "/usr/local/cuda-12.8",
+    "OPENMM_BUILD_CUDA_LIB": "ON",
+    "OPENMM_BUILD_OPENCL_LIB": "OFF",
+    "OPENMM_BUILD_HIP_LIB": "OFF",
+    "OPENMM_BUILD_CPU_LIB": "OFF",
+    "OPENMM_BUILD_AMOEBA_PLUGIN": "OFF",
+    "OPENMM_BUILD_RPMD_PLUGIN": "OFF",
+    "OPENMM_BUILD_DRUDE_PLUGIN": "OFF",
+    "OPENMM_BUILD_PME_PLUGIN": "OFF",
+    "OPENMM_BUILD_PYTHON_WRAPPERS": "OFF",
+    "OPENMM_BUILD_C_AND_FORTRAN_WRAPPERS": "OFF",
+    "OPENMM_BUILD_CUDA_TESTS": "OFF",
+    "BUILD_TESTING": "OFF"
+  },
+  "plugin": "/public-data/malixian/npt-benchmark/openmm-packed/plugin-group/build/libOpenMMCUDA.so",
+  "plugin_sha256": "d949a91c2f2828b0c3d5db9115b9a6e77a787c36fc77eb91ab43889383a69af4",
+  "sources": {
+    "make_patch.py": "4280f22930528aa939682290217406ed16a0b224bebd0b66ab54056b253ebb9e",
+    "screen.cuh": "746d8f8ce4685bd9ded38f103d88559041388b6ff9b0bbbdf7c38efdb756fd2c",
+    "instrument.py": "9d4c963713a41a76d1fde3379b7516eba7e8e05b138ce46562f77dc5d6bc4c10",
+    "counts.cuh": "ff28bcee0e837907a5859a705499a56ee435a716579e3c61a4c890c841e29e80",
+    "compact.py": "2d2eb77206be5dad9afc4cecc98ff0e4de40361ebb8d6505aea1b68860cbb53f",
+    "compact.cuh": "7fa1837a9730d701c48f2805978ca6b3b1e08c9611e5e610024b0c7ff759c3f1",
+    "openmm.patch": "f8738ee25f11d98504434c2d38a1556b64570cf74736ab5e8f586dcec8a33531"
+  }
+}

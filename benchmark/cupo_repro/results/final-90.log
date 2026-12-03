@@ -1,0 +1,11 @@
+[replay] input loaded blocks=27880
+[replay] input uploaded
+[replay] reference JIT loaded
+validation: 0 0 0 0 0 0 414338529 325103944 414338529 325103944 414338529 325103944 0 0 0 0
+[replay] accepted round 0 own=0.805677 vendor=0.915131 ms
+[replay] accepted round 1 own=0.808892 vendor=0.923170 ms
+[replay] accepted round 2 own=0.809765 vendor=0.914596 ms
+[replay] accepted round 3 own=0.809302 vendor=0.923012 ms
+[replay] accepted round 4 own=0.805698 vendor=0.916616 ms
+[replay] accepted round 5 own=0.801397 vendor=0.915071 ms
+[replay] accepted round 6 own=0.805644 vendor=0.917581 ms

@@ -1,0 +1,1280 @@
+[
+  {
+    "mode": "off",
+    "atoms": 1060110,
+    "gpu_identity": "GPU-f070b1c1-83b3-cc1e-3962-136b69446838, NVIDIA H100 80GB HBM3, 570.211.01",
+    "calls": 30,
+    "pre": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "post": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "plugin_sha256": "2178340426902def8b95ca111f919d38d6ba45b468b71265e6aaab51a3e216c5",
+    "fixture_sha256": "ee7251a8e602f29918d3cb1a86f92cfa3e7b229df549f832118317b3794a538d",
+    "boundary_resource_checks": true,
+    "scale": 45,
+    "repeat": 0,
+    "trace": {
+      "calls": 30,
+      "median_ms": 2.251882,
+      "samples_ms": [
+        2.247306,
+        2.247818,
+        2.244907,
+        2.257514,
+        2.26657,
+        2.258922,
+        2.232555,
+        2.258218,
+        2.263978,
+        2.209898,
+        2.234218,
+        2.225482,
+        2.275594,
+        2.270602,
+        2.251562,
+        2.239211,
+        2.239466,
+        2.22561,
+        2.261034,
+        2.25361,
+        2.270154,
+        2.244107,
+        2.231051,
+        2.257162,
+        2.253578,
+        2.250699,
+        2.252202,
+        2.274666,
+        2.223818,
+        2.254442
+      ],
+      "grid": [
+        528
+      ],
+      "block": [
+        256
+      ],
+      "registers": [
+        56
+      ],
+      "static_shared_bytes": [
+        1024
+      ]
+    },
+    "resource_polls": 19,
+    "resource_policy": "No external compute process observed before/during/after capture; sampled checks cannot exclude shorter activity"
+  },
+  {
+    "mode": "hmma",
+    "atoms": 1060110,
+    "gpu_identity": "GPU-f070b1c1-83b3-cc1e-3962-136b69446838, NVIDIA H100 80GB HBM3, 570.211.01",
+    "calls": 30,
+    "pre": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "post": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "plugin_sha256": "2178340426902def8b95ca111f919d38d6ba45b468b71265e6aaab51a3e216c5",
+    "fixture_sha256": "ee7251a8e602f29918d3cb1a86f92cfa3e7b229df549f832118317b3794a538d",
+    "boundary_resource_checks": true,
+    "scale": 45,
+    "repeat": 0,
+    "trace": {
+      "calls": 30,
+      "median_ms": 2.248043,
+      "samples_ms": [
+        2.248267,
+        2.284939,
+        2.231275,
+        2.29361,
+        2.199435,
+        2.218635,
+        2.247883,
+        2.227659,
+        2.261803,
+        2.247595,
+        2.272715,
+        2.252427,
+        2.290762,
+        2.263915,
+        2.227563,
+        2.288906,
+        2.242283,
+        2.253802,
+        2.265482,
+        2.276587,
+        2.28289,
+        2.236682,
+        2.244075,
+        2.225515,
+        2.218443,
+        2.227755,
+        2.296618,
+        2.236459,
+        2.248203,
+        2.208267
+      ],
+      "grid": [
+        528
+      ],
+      "block": [
+        256
+      ],
+      "registers": [
+        60
+      ],
+      "static_shared_bytes": [
+        3072
+      ]
+    },
+    "resource_polls": 17,
+    "resource_policy": "No external compute process observed before/during/after capture; sampled checks cannot exclude shorter activity"
+  },
+  {
+    "mode": "compact",
+    "atoms": 1060110,
+    "gpu_identity": "GPU-f070b1c1-83b3-cc1e-3962-136b69446838, NVIDIA H100 80GB HBM3, 570.211.01",
+    "calls": 30,
+    "pre": {
+      "nrmse": 9.657749559501027e-08,
+      "max_abs": 0.001454174518585205,
+      "max_scaled": 0.00031377715960549077
+    },
+    "post": {
+      "nrmse": 9.657749559501027e-08,
+      "max_abs": 0.001454174518585205,
+      "max_scaled": 0.00031377715960549077
+    },
+    "plugin_sha256": "2178340426902def8b95ca111f919d38d6ba45b468b71265e6aaab51a3e216c5",
+    "fixture_sha256": "ee7251a8e602f29918d3cb1a86f92cfa3e7b229df549f832118317b3794a538d",
+    "boundary_resource_checks": true,
+    "scale": 45,
+    "repeat": 0,
+    "trace": {
+      "calls": 30,
+      "median_ms": 5.681178,
+      "samples_ms": [
+        5.736617,
+        5.746729,
+        5.731178,
+        5.74209,
+        5.694922,
+        5.692746,
+        5.67745,
+        5.688203,
+        5.72081,
+        5.67681,
+        5.671306,
+        5.675723,
+        5.693866,
+        5.675115,
+        5.66481,
+        5.689866,
+        5.673163,
+        5.670026,
+        5.695754,
+        5.686858,
+        5.670858,
+        5.676619,
+        5.674698,
+        5.667179,
+        5.685195,
+        5.688939,
+        5.673547,
+        5.673099,
+        5.679818,
+        5.682538
+      ],
+      "grid": [
+        528
+      ],
+      "block": [
+        256
+      ],
+      "registers": [
+        56
+      ],
+      "static_shared_bytes": [
+        25600
+      ]
+    },
+    "resource_polls": 18,
+    "resource_policy": "No external compute process observed before/during/after capture; sampled checks cannot exclude shorter activity"
+  },
+  {
+    "mode": "compact",
+    "atoms": 1060110,
+    "gpu_identity": "GPU-f070b1c1-83b3-cc1e-3962-136b69446838, NVIDIA H100 80GB HBM3, 570.211.01",
+    "calls": 30,
+    "pre": {
+      "nrmse": 9.657749559501027e-08,
+      "max_abs": 0.001454174518585205,
+      "max_scaled": 0.00031377715960549077
+    },
+    "post": {
+      "nrmse": 9.657749559501027e-08,
+      "max_abs": 0.001454174518585205,
+      "max_scaled": 0.00031377715960549077
+    },
+    "plugin_sha256": "2178340426902def8b95ca111f919d38d6ba45b468b71265e6aaab51a3e216c5",
+    "fixture_sha256": "ee7251a8e602f29918d3cb1a86f92cfa3e7b229df549f832118317b3794a538d",
+    "boundary_resource_checks": true,
+    "scale": 45,
+    "repeat": 1,
+    "trace": {
+      "calls": 30,
+      "median_ms": 5.621884,
+      "samples_ms": [
+        5.681258,
+        5.682507,
+        5.658539,
+        5.68641,
+        5.673739,
+        5.661195,
+        5.624779,
+        5.620779,
+        5.621964,
+        5.61678,
+        5.633515,
+        5.616396,
+        5.620779,
+        5.629675,
+        5.621804,
+        5.63022,
+        5.622667,
+        5.613771,
+        5.618315,
+        5.624843,
+        5.618923,
+        5.616363,
+        5.629963,
+        5.630315,
+        5.604171,
+        5.621739,
+        5.617324,
+        5.610731,
+        5.610124,
+        5.614251
+      ],
+      "grid": [
+        528
+      ],
+      "block": [
+        256
+      ],
+      "registers": [
+        56
+      ],
+      "static_shared_bytes": [
+        25600
+      ]
+    },
+    "resource_polls": 19,
+    "resource_policy": "No external compute process observed before/during/after capture; sampled checks cannot exclude shorter activity"
+  },
+  {
+    "mode": "hmma",
+    "atoms": 1060110,
+    "gpu_identity": "GPU-f070b1c1-83b3-cc1e-3962-136b69446838, NVIDIA H100 80GB HBM3, 570.211.01",
+    "calls": 30,
+    "pre": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "post": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "plugin_sha256": "2178340426902def8b95ca111f919d38d6ba45b468b71265e6aaab51a3e216c5",
+    "fixture_sha256": "ee7251a8e602f29918d3cb1a86f92cfa3e7b229df549f832118317b3794a538d",
+    "boundary_resource_checks": true,
+    "scale": 45,
+    "repeat": 1,
+    "trace": {
+      "calls": 30,
+      "median_ms": 2.271115,
+      "samples_ms": [
+        2.271754,
+        2.297866,
+        2.277035,
+        2.312906,
+        2.272651,
+        2.271595,
+        2.33201,
+        2.270635,
+        2.257035,
+        2.234347,
+        2.329642,
+        2.270315,
+        2.263755,
+        2.255723,
+        2.293611,
+        2.219435,
+        2.238283,
+        2.306603,
+        2.314474,
+        2.219979,
+        2.236523,
+        2.233931,
+        2.230475,
+        2.330122,
+        2.329194,
+        2.331723,
+        2.266411,
+        2.31345,
+        2.251691,
+        2.260907
+      ],
+      "grid": [
+        528
+      ],
+      "block": [
+        256
+      ],
+      "registers": [
+        60
+      ],
+      "static_shared_bytes": [
+        3072
+      ]
+    },
+    "resource_polls": 18,
+    "resource_policy": "No external compute process observed before/during/after capture; sampled checks cannot exclude shorter activity"
+  },
+  {
+    "mode": "off",
+    "atoms": 1060110,
+    "gpu_identity": "GPU-f070b1c1-83b3-cc1e-3962-136b69446838, NVIDIA H100 80GB HBM3, 570.211.01",
+    "calls": 30,
+    "pre": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "post": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "plugin_sha256": "2178340426902def8b95ca111f919d38d6ba45b468b71265e6aaab51a3e216c5",
+    "fixture_sha256": "ee7251a8e602f29918d3cb1a86f92cfa3e7b229df549f832118317b3794a538d",
+    "boundary_resource_checks": true,
+    "scale": 45,
+    "repeat": 1,
+    "trace": {
+      "calls": 30,
+      "median_ms": 2.249963,
+      "samples_ms": [
+        2.283178,
+        2.261227,
+        2.24305,
+        2.264363,
+        2.215275,
+        2.277099,
+        2.25665,
+        2.248075,
+        2.241707,
+        2.255915,
+        2.256139,
+        2.267595,
+        2.226604,
+        2.223083,
+        2.241131,
+        2.240459,
+        2.250763,
+        2.251755,
+        2.245611,
+        2.216492,
+        2.275467,
+        2.254123,
+        2.245003,
+        2.276298,
+        2.233515,
+        2.275435,
+        2.232907,
+        2.249163,
+        2.236779,
+        2.256715
+      ],
+      "grid": [
+        528
+      ],
+      "block": [
+        256
+      ],
+      "registers": [
+        56
+      ],
+      "static_shared_bytes": [
+        1024
+      ]
+    },
+    "resource_polls": 20,
+    "resource_policy": "No external compute process observed before/during/after capture; sampled checks cannot exclude shorter activity"
+  },
+  {
+    "mode": "off",
+    "atoms": 1060110,
+    "gpu_identity": "GPU-f070b1c1-83b3-cc1e-3962-136b69446838, NVIDIA H100 80GB HBM3, 570.211.01",
+    "calls": 30,
+    "pre": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "post": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "plugin_sha256": "2178340426902def8b95ca111f919d38d6ba45b468b71265e6aaab51a3e216c5",
+    "fixture_sha256": "ee7251a8e602f29918d3cb1a86f92cfa3e7b229df549f832118317b3794a538d",
+    "boundary_resource_checks": true,
+    "scale": 45,
+    "repeat": 2,
+    "trace": {
+      "calls": 30,
+      "median_ms": 2.2467625,
+      "samples_ms": [
+        2.245579,
+        2.264459,
+        2.236747,
+        2.235115,
+        2.230411,
+        2.277771,
+        2.245546,
+        2.249227,
+        2.259563,
+        2.220715,
+        2.216299,
+        2.246378,
+        2.242635,
+        2.210027,
+        2.251819,
+        2.260234,
+        2.237483,
+        2.258698,
+        2.257898,
+        2.277163,
+        2.239467,
+        2.225579,
+        2.252587,
+        2.242635,
+        2.222219,
+        2.263083,
+        2.28129,
+        2.249867,
+        2.252427,
+        2.247147
+      ],
+      "grid": [
+        528
+      ],
+      "block": [
+        256
+      ],
+      "registers": [
+        56
+      ],
+      "static_shared_bytes": [
+        1024
+      ]
+    },
+    "resource_polls": 20,
+    "resource_policy": "No external compute process observed before/during/after capture; sampled checks cannot exclude shorter activity"
+  },
+  {
+    "mode": "hmma",
+    "atoms": 1060110,
+    "gpu_identity": "GPU-f070b1c1-83b3-cc1e-3962-136b69446838, NVIDIA H100 80GB HBM3, 570.211.01",
+    "calls": 30,
+    "pre": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "post": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "plugin_sha256": "2178340426902def8b95ca111f919d38d6ba45b468b71265e6aaab51a3e216c5",
+    "fixture_sha256": "ee7251a8e602f29918d3cb1a86f92cfa3e7b229df549f832118317b3794a538d",
+    "boundary_resource_checks": true,
+    "scale": 45,
+    "repeat": 2,
+    "trace": {
+      "calls": 30,
+      "median_ms": 2.2864585,
+      "samples_ms": [
+        2.300778,
+        2.287243,
+        2.302122,
+        2.245387,
+        2.301643,
+        2.324106,
+        2.285674,
+        2.28961,
+        2.230955,
+        2.273803,
+        2.304554,
+        2.246219,
+        2.284683,
+        2.28961,
+        2.330474,
+        2.218699,
+        2.27009,
+        2.229163,
+        2.224715,
+        2.330314,
+        2.342154,
+        2.244939,
+        2.284234,
+        2.248555,
+        2.282026,
+        2.233067,
+        2.316682,
+        2.316042,
+        2.32113,
+        2.290283
+      ],
+      "grid": [
+        528
+      ],
+      "block": [
+        256
+      ],
+      "registers": [
+        60
+      ],
+      "static_shared_bytes": [
+        3072
+      ]
+    },
+    "resource_polls": 19,
+    "resource_policy": "No external compute process observed before/during/after capture; sampled checks cannot exclude shorter activity"
+  },
+  {
+    "mode": "compact",
+    "atoms": 1060110,
+    "gpu_identity": "GPU-f070b1c1-83b3-cc1e-3962-136b69446838, NVIDIA H100 80GB HBM3, 570.211.01",
+    "calls": 30,
+    "pre": {
+      "nrmse": 9.657749559501027e-08,
+      "max_abs": 0.001454174518585205,
+      "max_scaled": 0.00031377715960549077
+    },
+    "post": {
+      "nrmse": 9.657749559501027e-08,
+      "max_abs": 0.001454174518585205,
+      "max_scaled": 0.00031377715960549077
+    },
+    "plugin_sha256": "2178340426902def8b95ca111f919d38d6ba45b468b71265e6aaab51a3e216c5",
+    "fixture_sha256": "ee7251a8e602f29918d3cb1a86f92cfa3e7b229df549f832118317b3794a538d",
+    "boundary_resource_checks": true,
+    "scale": 45,
+    "repeat": 2,
+    "trace": {
+      "calls": 30,
+      "median_ms": 5.621226500000001,
+      "samples_ms": [
+        5.686634,
+        5.705194,
+        5.67217,
+        5.640267,
+        5.616875,
+        5.657546,
+        5.630154,
+        5.65137,
+        5.627082,
+        5.650059,
+        5.611947,
+        5.619115,
+        5.617227,
+        5.615211,
+        5.62129,
+        5.623755,
+        5.621163,
+        5.610123,
+        5.619914,
+        5.644587,
+        5.613995,
+        5.616427,
+        5.611435,
+        5.612843,
+        5.656043,
+        5.616458,
+        5.617995,
+        5.630091,
+        5.622315,
+        5.620362
+      ],
+      "grid": [
+        528
+      ],
+      "block": [
+        256
+      ],
+      "registers": [
+        56
+      ],
+      "static_shared_bytes": [
+        25600
+      ]
+    },
+    "resource_polls": 17,
+    "resource_policy": "No external compute process observed before/during/after capture; sampled checks cannot exclude shorter activity"
+  },
+  {
+    "mode": "off",
+    "atoms": 2120220,
+    "gpu_identity": "GPU-f070b1c1-83b3-cc1e-3962-136b69446838, NVIDIA H100 80GB HBM3, 570.211.01",
+    "calls": 30,
+    "pre": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "post": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "plugin_sha256": "2178340426902def8b95ca111f919d38d6ba45b468b71265e6aaab51a3e216c5",
+    "fixture_sha256": "0ce1be260b86f73bd677f7a943cc8389950d7e43d188fed833ac8b36c44df843",
+    "boundary_resource_checks": true,
+    "scale": 90,
+    "repeat": 0,
+    "trace": {
+      "calls": 30,
+      "median_ms": 5.6123145,
+      "samples_ms": [
+        5.540459,
+        5.543147,
+        5.614091,
+        5.59569,
+        5.61377,
+        5.618506,
+        5.586699,
+        5.652298,
+        5.614827,
+        5.631339,
+        5.579819,
+        5.623882,
+        5.532076,
+        5.623082,
+        5.607307,
+        5.618955,
+        5.609387,
+        5.598123,
+        5.592682,
+        5.635306,
+        5.598859,
+        5.594826,
+        5.614154,
+        5.625995,
+        5.623018,
+        5.550987,
+        5.49406,
+        5.610859,
+        5.634538,
+        5.618091
+      ],
+      "grid": [
+        528
+      ],
+      "block": [
+        256
+      ],
+      "registers": [
+        56
+      ],
+      "static_shared_bytes": [
+        1024
+      ]
+    },
+    "resource_polls": 21,
+    "resource_policy": "No external compute process observed before/during/after capture; sampled checks cannot exclude shorter activity"
+  },
+  {
+    "mode": "hmma",
+    "atoms": 2120220,
+    "gpu_identity": "GPU-f070b1c1-83b3-cc1e-3962-136b69446838, NVIDIA H100 80GB HBM3, 570.211.01",
+    "calls": 30,
+    "pre": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "post": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "plugin_sha256": "2178340426902def8b95ca111f919d38d6ba45b468b71265e6aaab51a3e216c5",
+    "fixture_sha256": "0ce1be260b86f73bd677f7a943cc8389950d7e43d188fed833ac8b36c44df843",
+    "boundary_resource_checks": true,
+    "scale": 90,
+    "repeat": 0,
+    "trace": {
+      "calls": 30,
+      "median_ms": 5.7323129999999995,
+      "samples_ms": [
+        5.734377,
+        5.720105,
+        5.726505,
+        5.717033,
+        5.708969,
+        5.754825,
+        5.761769,
+        5.717993,
+        5.742057,
+        5.741737,
+        5.665642,
+        5.765384,
+        5.714825,
+        5.757001,
+        5.600203,
+        5.68305,
+        5.781001,
+        5.720041,
+        5.747049,
+        5.736169,
+        5.770216,
+        5.754312,
+        5.664234,
+        5.730249,
+        5.702154,
+        5.772905,
+        5.763624,
+        5.575819,
+        5.707562,
+        5.79556
+      ],
+      "grid": [
+        528
+      ],
+      "block": [
+        256
+      ],
+      "registers": [
+        60
+      ],
+      "static_shared_bytes": [
+        3072
+      ]
+    },
+    "resource_polls": 20,
+    "resource_policy": "No external compute process observed before/during/after capture; sampled checks cannot exclude shorter activity"
+  },
+  {
+    "mode": "compact",
+    "atoms": 2120220,
+    "gpu_identity": "GPU-f070b1c1-83b3-cc1e-3962-136b69446838, NVIDIA H100 80GB HBM3, 570.211.01",
+    "calls": 30,
+    "pre": {
+      "nrmse": 9.700369873760004e-08,
+      "max_abs": 0.0010743588209152222,
+      "max_scaled": 0.00041198847979711123
+    },
+    "post": {
+      "nrmse": 9.700369873760004e-08,
+      "max_abs": 0.0010743588209152222,
+      "max_scaled": 0.00041198847979711123
+    },
+    "plugin_sha256": "2178340426902def8b95ca111f919d38d6ba45b468b71265e6aaab51a3e216c5",
+    "fixture_sha256": "0ce1be260b86f73bd677f7a943cc8389950d7e43d188fed833ac8b36c44df843",
+    "boundary_resource_checks": true,
+    "scale": 90,
+    "repeat": 0,
+    "trace": {
+      "calls": 30,
+      "median_ms": 10.876471500000001,
+      "samples_ms": [
+        11.051798,
+        10.973814,
+        10.954615,
+        10.990966,
+        10.875671,
+        10.879352,
+        10.878456,
+        10.858423,
+        10.874296,
+        10.879127,
+        10.865176,
+        10.882136,
+        10.877368,
+        10.875383,
+        10.864024,
+        10.885399,
+        10.872632,
+        10.876023,
+        10.863735,
+        10.876312,
+        10.88972,
+        10.864439,
+        10.870712,
+        10.892408,
+        10.869047,
+        10.874551,
+        10.876631,
+        10.868728,
+        10.879704,
+        10.882647
+      ],
+      "grid": [
+        528
+      ],
+      "block": [
+        256
+      ],
+      "registers": [
+        56
+      ],
+      "static_shared_bytes": [
+        25600
+      ]
+    },
+    "resource_polls": 21,
+    "resource_policy": "No external compute process observed before/during/after capture; sampled checks cannot exclude shorter activity"
+  },
+  {
+    "mode": "compact",
+    "atoms": 2120220,
+    "gpu_identity": "GPU-f070b1c1-83b3-cc1e-3962-136b69446838, NVIDIA H100 80GB HBM3, 570.211.01",
+    "calls": 30,
+    "pre": {
+      "nrmse": 9.700369873760004e-08,
+      "max_abs": 0.0010743588209152222,
+      "max_scaled": 0.00041198847979711123
+    },
+    "post": {
+      "nrmse": 9.700369873760004e-08,
+      "max_abs": 0.0010743588209152222,
+      "max_scaled": 0.00041198847979711123
+    },
+    "plugin_sha256": "2178340426902def8b95ca111f919d38d6ba45b468b71265e6aaab51a3e216c5",
+    "fixture_sha256": "0ce1be260b86f73bd677f7a943cc8389950d7e43d188fed833ac8b36c44df843",
+    "boundary_resource_checks": true,
+    "scale": 90,
+    "repeat": 1,
+    "trace": {
+      "calls": 30,
+      "median_ms": 10.9394305,
+      "samples_ms": [
+        11.053493,
+        11.044406,
+        10.931095,
+        10.953174,
+        10.948982,
+        10.945462,
+        10.936791,
+        10.970646,
+        10.933046,
+        10.945015,
+        10.931927,
+        10.942935,
+        10.917207,
+        10.940695,
+        10.928598,
+        10.964278,
+        10.934615,
+        10.94655,
+        10.96895,
+        10.914199,
+        10.934103,
+        10.939767,
+        10.922775,
+        10.945079,
+        10.93711,
+        10.950038,
+        10.930839,
+        10.939094,
+        10.920887,
+        10.927126
+      ],
+      "grid": [
+        528
+      ],
+      "block": [
+        256
+      ],
+      "registers": [
+        56
+      ],
+      "static_shared_bytes": [
+        25600
+      ]
+    },
+    "resource_polls": 21,
+    "resource_policy": "No external compute process observed before/during/after capture; sampled checks cannot exclude shorter activity"
+  },
+  {
+    "mode": "hmma",
+    "atoms": 2120220,
+    "gpu_identity": "GPU-f070b1c1-83b3-cc1e-3962-136b69446838, NVIDIA H100 80GB HBM3, 570.211.01",
+    "calls": 30,
+    "pre": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "post": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "plugin_sha256": "2178340426902def8b95ca111f919d38d6ba45b468b71265e6aaab51a3e216c5",
+    "fixture_sha256": "0ce1be260b86f73bd677f7a943cc8389950d7e43d188fed833ac8b36c44df843",
+    "boundary_resource_checks": true,
+    "scale": 90,
+    "repeat": 1,
+    "trace": {
+      "calls": 30,
+      "median_ms": 5.73596,
+      "samples_ms": [
+        5.661385,
+        5.713097,
+        5.649609,
+        5.660264,
+        5.759976,
+        5.731624,
+        5.797991,
+        5.686472,
+        5.705256,
+        5.67204,
+        5.783528,
+        5.750696,
+        5.792519,
+        5.7538,
+        5.73124,
+        5.793192,
+        5.765288,
+        5.719145,
+        5.772264,
+        5.685641,
+        5.696777,
+        5.766472,
+        5.741864,
+        5.618185,
+        5.771112,
+        5.795688,
+        5.750888,
+        5.641801,
+        5.740296,
+        5.689321
+      ],
+      "grid": [
+        528
+      ],
+      "block": [
+        256
+      ],
+      "registers": [
+        60
+      ],
+      "static_shared_bytes": [
+        3072
+      ]
+    },
+    "resource_polls": 22,
+    "resource_policy": "No external compute process observed before/during/after capture; sampled checks cannot exclude shorter activity"
+  },
+  {
+    "mode": "off",
+    "atoms": 2120220,
+    "gpu_identity": "GPU-f070b1c1-83b3-cc1e-3962-136b69446838, NVIDIA H100 80GB HBM3, 570.211.01",
+    "calls": 30,
+    "pre": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "post": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "plugin_sha256": "2178340426902def8b95ca111f919d38d6ba45b468b71265e6aaab51a3e216c5",
+    "fixture_sha256": "0ce1be260b86f73bd677f7a943cc8389950d7e43d188fed833ac8b36c44df843",
+    "boundary_resource_checks": true,
+    "scale": 90,
+    "repeat": 1,
+    "trace": {
+      "calls": 30,
+      "median_ms": 5.6267925000000005,
+      "samples_ms": [
+        5.602313,
+        5.594121,
+        5.638249,
+        5.615913,
+        5.617865,
+        5.637129,
+        5.612873,
+        5.633641,
+        5.638984,
+        5.627112,
+        5.502858,
+        5.626473,
+        5.631849,
+        5.50545,
+        5.632681,
+        5.64724,
+        5.639849,
+        5.60145,
+        5.53729,
+        5.594089,
+        5.521802,
+        5.632552,
+        5.590313,
+        5.629672,
+        5.637321,
+        5.636041,
+        5.612488,
+        5.530218,
+        5.628872,
+        5.636649
+      ],
+      "grid": [
+        528
+      ],
+      "block": [
+        256
+      ],
+      "registers": [
+        56
+      ],
+      "static_shared_bytes": [
+        1024
+      ]
+    },
+    "resource_polls": 20,
+    "resource_policy": "No external compute process observed before/during/after capture; sampled checks cannot exclude shorter activity"
+  },
+  {
+    "mode": "off",
+    "atoms": 2120220,
+    "gpu_identity": "GPU-f070b1c1-83b3-cc1e-3962-136b69446838, NVIDIA H100 80GB HBM3, 570.211.01",
+    "calls": 30,
+    "pre": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "post": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "plugin_sha256": "2178340426902def8b95ca111f919d38d6ba45b468b71265e6aaab51a3e216c5",
+    "fixture_sha256": "0ce1be260b86f73bd677f7a943cc8389950d7e43d188fed833ac8b36c44df843",
+    "boundary_resource_checks": true,
+    "scale": 90,
+    "repeat": 2,
+    "trace": {
+      "calls": 30,
+      "median_ms": 5.619849,
+      "samples_ms": [
+        5.562985,
+        5.510186,
+        5.616521,
+        5.606184,
+        5.626632,
+        5.625641,
+        5.643625,
+        5.632712,
+        5.601737,
+        5.628265,
+        5.637353,
+        5.584713,
+        5.637897,
+        5.646697,
+        5.628713,
+        5.585545,
+        5.637065,
+        5.560681,
+        5.572425,
+        5.63028,
+        5.500714,
+        5.553513,
+        5.570698,
+        5.586889,
+        5.623177,
+        5.640905,
+        5.594377,
+        5.584233,
+        5.624713,
+        5.64756
+      ],
+      "grid": [
+        528
+      ],
+      "block": [
+        256
+      ],
+      "registers": [
+        56
+      ],
+      "static_shared_bytes": [
+        1024
+      ]
+    },
+    "resource_polls": 20,
+    "resource_policy": "No external compute process observed before/during/after capture; sampled checks cannot exclude shorter activity"
+  },
+  {
+    "mode": "hmma",
+    "atoms": 2120220,
+    "gpu_identity": "GPU-f070b1c1-83b3-cc1e-3962-136b69446838, NVIDIA H100 80GB HBM3, 570.211.01",
+    "calls": 30,
+    "pre": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "post": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "plugin_sha256": "2178340426902def8b95ca111f919d38d6ba45b468b71265e6aaab51a3e216c5",
+    "fixture_sha256": "0ce1be260b86f73bd677f7a943cc8389950d7e43d188fed833ac8b36c44df843",
+    "boundary_resource_checks": true,
+    "scale": 90,
+    "repeat": 2,
+    "trace": {
+      "calls": 30,
+      "median_ms": 5.732632,
+      "samples_ms": [
+        5.705992,
+        5.585609,
+        5.724999,
+        5.785767,
+        5.612233,
+        5.658985,
+        5.755719,
+        5.729448,
+        5.790599,
+        5.714183,
+        5.766791,
+        5.619305,
+        5.760679,
+        5.753639,
+        5.802406,
+        5.775367,
+        5.729319,
+        5.676936,
+        5.757927,
+        5.708424,
+        5.777447,
+        5.725192,
+        5.765767,
+        5.654536,
+        5.712071,
+        5.793287,
+        5.659113,
+        5.766247,
+        5.795207,
+        5.735816
+      ],
+      "grid": [
+        528
+      ],
+      "block": [
+        256
+      ],
+      "registers": [
+        60
+      ],
+      "static_shared_bytes": [
+        3072
+      ]
+    },
+    "resource_polls": 21,
+    "resource_policy": "No external compute process observed before/during/after capture; sampled checks cannot exclude shorter activity"
+  },
+  {
+    "mode": "compact",
+    "atoms": 2120220,
+    "gpu_identity": "GPU-f070b1c1-83b3-cc1e-3962-136b69446838, NVIDIA H100 80GB HBM3, 570.211.01",
+    "calls": 30,
+    "pre": {
+      "nrmse": 9.700369873760004e-08,
+      "max_abs": 0.0010743588209152222,
+      "max_scaled": 0.00041198847979711123
+    },
+    "post": {
+      "nrmse": 9.700369873760004e-08,
+      "max_abs": 0.0010743588209152222,
+      "max_scaled": 0.00041198847979711123
+    },
+    "plugin_sha256": "2178340426902def8b95ca111f919d38d6ba45b468b71265e6aaab51a3e216c5",
+    "fixture_sha256": "0ce1be260b86f73bd677f7a943cc8389950d7e43d188fed833ac8b36c44df843",
+    "boundary_resource_checks": true,
+    "scale": 90,
+    "repeat": 2,
+    "trace": {
+      "calls": 30,
+      "median_ms": 10.994099,
+      "samples_ms": [
+        11.09637,
+        11.087762,
+        11.09141,
+        11.100146,
+        10.999827,
+        10.993907,
+        10.995091,
+        11.006355,
+        10.979091,
+        10.989235,
+        10.991283,
+        10.975987,
+        10.994291,
+        10.991059,
+        10.978867,
+        11.001204,
+        10.993843,
+        10.978611,
+        11.000403,
+        10.993299,
+        10.984147,
+        10.997523,
+        10.985683,
+        10.973267,
+        11.001811,
+        11.003891,
+        10.980756,
+        11.018451,
+        11.029779,
+        10.988339
+      ],
+      "grid": [
+        528
+      ],
+      "block": [
+        256
+      ],
+      "registers": [
+        56
+      ],
+      "static_shared_bytes": [
+        25600
+      ]
+    },
+    "resource_polls": 21,
+    "resource_policy": "No external compute process observed before/during/after capture; sampled checks cannot exclude shorter activity"
+  }
+]

@@ -1,0 +1,72 @@
+{
+  "45": {
+    "off": {
+      "median_ms": 2.249963,
+      "round_medians_ms": [
+        2.251882,
+        2.249963,
+        2.2467625
+      ],
+      "rounds": 3,
+      "calls_per_round": 30,
+      "relative_to_off": 1.0
+    },
+    "hmma": {
+      "median_ms": 2.271115,
+      "round_medians_ms": [
+        2.248043,
+        2.271115,
+        2.2864585
+      ],
+      "rounds": 3,
+      "calls_per_round": 30,
+      "relative_to_off": 1.009401043483826
+    },
+    "compact": {
+      "median_ms": 5.621884,
+      "round_medians_ms": [
+        5.681178,
+        5.621884,
+        5.621226500000001
+      ],
+      "rounds": 3,
+      "calls_per_round": 30,
+      "relative_to_off": 2.4986562001241794
+    }
+  },
+  "90": {
+    "off": {
+      "median_ms": 5.619849,
+      "round_medians_ms": [
+        5.6123145,
+        5.6267925000000005,
+        5.619849
+      ],
+      "rounds": 3,
+      "calls_per_round": 30,
+      "relative_to_off": 1.0
+    },
+    "hmma": {
+      "median_ms": 5.732632,
+      "round_medians_ms": [
+        5.7323129999999995,
+        5.73596,
+        5.732632
+      ],
+      "rounds": 3,
+      "calls_per_round": 30,
+      "relative_to_off": 1.02006868867829
+    },
+    "compact": {
+      "median_ms": 10.9394305,
+      "round_medians_ms": [
+        10.876471500000001,
+        10.9394305,
+        10.994099
+      ],
+      "rounds": 3,
+      "calls_per_round": 30,
+      "relative_to_off": 1.946570183647283
+    }
+  }
+}

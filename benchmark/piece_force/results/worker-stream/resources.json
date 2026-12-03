@@ -1,0 +1,42 @@
+{
+  "diagnostic_only": true,
+  "gpu_identity": "GPU-e707ab0b-2342-526f-0993-e9e3af19dc14, NVIDIA H100 80GB HBM3, 570.211.01",
+  "records": [
+    {
+      "variant": "baseline",
+      "ptx_sha256": "4f1dfd62079b16745d10926efe5940d6eba7f79c718f84177d210020d855502b",
+      "resident_ctas_per_sm": 2,
+      "registers": 64,
+      "static_shared_bytes": 288,
+      "local_bytes_per_thread": 48,
+      "maximum_threads": 512
+    },
+    {
+      "variant": "stream1",
+      "ptx_sha256": "1bc094116f46058db37fd3bc39bea87770631bf00f28666552e121d921a36226",
+      "resident_ctas_per_sm": 2,
+      "registers": 64,
+      "static_shared_bytes": 288,
+      "local_bytes_per_thread": 48,
+      "maximum_threads": 512
+    },
+    {
+      "variant": "stream2",
+      "ptx_sha256": "97abbdf330f78a1ee4e13adbc4f9a93702a9b3c4806565b9be14b46086ce4ba8",
+      "resident_ctas_per_sm": 2,
+      "registers": 64,
+      "static_shared_bytes": 288,
+      "local_bytes_per_thread": 48,
+      "maximum_threads": 512
+    },
+    {
+      "variant": "stream2-dispatch",
+      "ptx_sha256": "b7b58b96a5847e6992e1bdf1f8d51e341a3fe971d621f78fb26f4e48265e0174",
+      "resident_ctas_per_sm": 2,
+      "registers": 64,
+      "static_shared_bytes": 288,
+      "local_bytes_per_thread": 56,
+      "maximum_threads": 512
+    }
+  ]
+}

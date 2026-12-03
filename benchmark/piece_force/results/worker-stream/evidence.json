@@ -1,0 +1,7 @@
+{
+  "sha256": "4dc5c7ce39d788686f44e61a0b04abce1960d2a62e5c413d48411c7fd1bf2772",
+  "scope": "Own source/modules, Nsight captures, correctness and audit records; no saved full force arrays on success",
+  "archive": "cupo-worker-stream-evidence.tar.gz",
+  "local_path": "../artifacts/cupo-worker-stream-evidence.tar.gz",
+  "remote_path": "/public-data/malixian/npt-benchmark/cupo-worker-stream-evidence.tar.gz"
+}
