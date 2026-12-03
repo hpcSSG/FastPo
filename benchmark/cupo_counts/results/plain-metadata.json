@@ -1,0 +1,27 @@
+{
+  "instrumented": false,
+  "counter_names": [
+    "fast_commits",
+    "general_batch_commits",
+    "fast_raw_geometry",
+    "general_raw_geometry",
+    "fast_geometry_owned",
+    "general_geometry_owned",
+    "fast_retained",
+    "general_retained",
+    "fast_zero_class",
+    "general_zero_class",
+    "fast_lj_class",
+    "general_lj_class",
+    "fast_nonempty_records",
+    "general_nonempty_records",
+    "fast_distance_passes",
+    "general_distance_passes",
+    "fast_fallbacks",
+    "entry_ctas",
+    "general_ctas"
+  ],
+  "output_sha256": "0ede5cf48abf35c856420e1f7e1424de0659c002794cee6ffe43a8c680a12025",
+  "normalized_generated_sha256": "70496fbbe69cf4bc3f3fb0f15d8ac39e0e42e0b73da8e89c1cb740974aef64c7",
+  "normalization": "Measured PTX files use CRLF from Windows text-mode generation; instructions identical after CRLF to LF normalization"
+}
