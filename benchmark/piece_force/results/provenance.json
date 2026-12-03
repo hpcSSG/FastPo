@@ -1,0 +1,33 @@
+{
+  "gpu_uuid": "GPU-f070b1c1-83b3-cc1e-3962-136b69446838",
+  "compiler": "nvcc 12.8.93; CUDA13.4 compat driver JIT, private glibc2.39/Python environment",
+  "build_flags": "-O3 -std=c++17 --ptx -arch=compute_90 --ftz=true --fmad=false --maxrregcount=64",
+  "default_macros": {
+    "FASTPO_QUEUE_CURSOR": 2,
+    "FASTPO_QUEUE_LIMIT": 2048
+  },
+  "fallback_test_macros": {
+    "FASTPO_QUEUE_CURSOR": 2,
+    "FASTPO_QUEUE_LIMIT": 1
+  },
+  "native_library_sha256": "471726f73edf597face70d314ad4d702a4d2de004110abe7ba9c89dfd282dd3e",
+  "module_sha256": {
+    "safe-raw.ptx": "d29645eb8b59a083a71c1a0464d85d8b3ec2b4216a22b6d78982b866787fe644",
+    "safe.ptx": "4f1dfd62079b16745d10926efe5940d6eba7f79c718f84177d210020d855502b",
+    "fallback-raw.ptx": "6712bf0466df95f93e983676420abab1796c553dbb7d9333cfbaaff08c0a662c",
+    "fallback.ptx": "4197d4457d78a87c5a6d4c727015e63e812e9a23789447c64bebcac22224f12b",
+    "intercept.so": "d186032e6a96ab1115a02700ea861eff4ea2e5c07ff734e9b1e9d4c7809e8597"
+  },
+  "device_source_sha256": {
+    "intercept.cpp": "a753f8f60de5c5c0f76bb7f1194a02c35ddc1ac14c2d2e2d7a5cbecd7b8059fd",
+    "staging.cuh": "40cc8c57c777d2d3ad305249be8bc34d73cf7473af0a3fa2305d28a77086b4c7",
+    "pair_math.cuh": "4c234c1ba088235f822179d6dabb1b992b7335a8e51805a5d5de276629da72c8",
+    "kernel.cu": "ecf0525bb68be4ec111e8cf8552ff4120fb88db3c727cd8650031b1ea1df075b"
+  },
+  "reused_device_source_sha256": {
+    "cupo_repro/screen.cuh": "acf0e49045b0fb0ce03cbb9e7ec181607757a3c97448e0366d123e00a7108900",
+    "cupo_counts/intercept.cpp": "071f59a0e95802dcf50700c48420d848a69be9d36aaf440fcb7c27d739becc1d"
+  },
+  "hash_note": "Hashes describe uploaded raw source/module bytes; Git may normalize CRLF in sources",
+  "validated_profile_root": "/public-data/malixian/npt-benchmark/piece-force/validated-profiles"
+}

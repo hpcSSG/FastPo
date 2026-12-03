@@ -1,0 +1,10 @@
+__pycache__/
+*.ptx
+*.cubin
+*.bin
+*.so
+*.npy
+*.sqlite
+*.nsys-rep
+*.pid
+*.phase

@@ -1,0 +1,124 @@
+{
+  "boundary": "complete native piece_list_force: native cell gather, source encoding, HMMA, compaction, strict cutoff, Ewald/LJ, shared/global force accumulation; excludes separate cell-list construction, prepare/finish and exception kernels",
+  "timing": "median of three run medians, each thirty Nsight actual GPU kernel durations",
+  "cases": [
+    {
+      "atoms": 1060110,
+      "fixture_sha256": "ee7251a8e602f29918d3cb1a86f92cfa3e7b229df549f832118317b3794a538d",
+      "ptx_sha256": "4f1dfd62079b16745d10926efe5940d6eba7f79c718f84177d210020d855502b",
+      "gpu_uuid": "GPU-f070b1c1-83b3-cc1e-3962-136b69446838",
+      "original_ms": 1.047701,
+      "own_ms": 2.67938,
+      "own_over_original": 2.5573899423595092,
+      "run_medians_ms": {
+        "original": [
+          1.047925,
+          1.047701,
+          1.039989
+        ],
+        "own": [
+          2.678037,
+          2.7009,
+          2.67938
+        ]
+      },
+      "full_force_nrmse": 0.0,
+      "different_force_components": 0,
+      "counters": {
+        "entry_ctas": 13600,
+        "unsupported_ctas": 0,
+        "queue_overflow_ctas": 0,
+        "raw_geometry_pairs": 208222247,
+        "retained_pairs": 162553592,
+        "strict_cutoff_passes": 161873179,
+        "nonempty_records": 16547720,
+        "zero_class_pairs": 96339843,
+        "lj_class_pairs": 66213749,
+        "maximum_records": 1641,
+        "inactive_ctas": 0,
+        "unsupported_status_bits": 0
+      },
+      "original_resources": {
+        "registers_per_thread": [
+          64
+        ],
+        "static_shared_bytes": [
+          240
+        ],
+        "dynamic_shared_bytes": [
+          48640
+        ]
+      },
+      "own_resources": {
+        "registers_per_thread": [
+          64
+        ],
+        "static_shared_bytes": [
+          288
+        ],
+        "dynamic_shared_bytes": [
+          48640
+        ]
+      }
+    },
+    {
+      "atoms": 2120220,
+      "fixture_sha256": "0ce1be260b86f73bd677f7a943cc8389950d7e43d188fed833ac8b36c44df843",
+      "ptx_sha256": "4f1dfd62079b16745d10926efe5940d6eba7f79c718f84177d210020d855502b",
+      "gpu_uuid": "GPU-f070b1c1-83b3-cc1e-3962-136b69446838",
+      "original_ms": 2.091562,
+      "own_ms": 5.3128899999999994,
+      "own_over_original": 2.5401542005448556,
+      "run_medians_ms": {
+        "original": [
+          2.092057,
+          2.091562,
+          2.0910015
+        ],
+        "own": [
+          5.3157689999999995,
+          5.3128899999999994,
+          5.312151
+        ]
+      },
+      "full_force_nrmse": 0.0,
+      "different_force_components": 0,
+      "counters": {
+        "entry_ctas": 27880,
+        "unsupported_ctas": 0,
+        "queue_overflow_ctas": 0,
+        "raw_geometry_pairs": 414338529,
+        "retained_pairs": 325103944,
+        "strict_cutoff_passes": 323746511,
+        "nonempty_records": 33014645,
+        "zero_class_pairs": 192751455,
+        "lj_class_pairs": 132352489,
+        "maximum_records": 1580,
+        "inactive_ctas": 0,
+        "unsupported_status_bits": 0
+      },
+      "original_resources": {
+        "registers_per_thread": [
+          64
+        ],
+        "static_shared_bytes": [
+          240
+        ],
+        "dynamic_shared_bytes": [
+          48640
+        ]
+      },
+      "own_resources": {
+        "registers_per_thread": [
+          64
+        ],
+        "static_shared_bytes": [
+          288
+        ],
+        "dynamic_shared_bytes": [
+          48640
+        ]
+      }
+    }
+  ]
+}
