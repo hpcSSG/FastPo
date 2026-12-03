@@ -1,0 +1,47 @@
+{
+  "45": {
+    "blocks": 13600,
+    "logical_targets": 4699970,
+    "second_iteration_blocks": 0,
+    "min_targets": 305,
+    "max_targets": 397,
+    "source_count_range": [
+      198,
+      269
+    ]
+  },
+  "90": {
+    "blocks": 27880,
+    "logical_targets": 9494460,
+    "second_iteration_blocks": 0,
+    "min_targets": 299,
+    "max_targets": 392,
+    "source_count_range": [
+      194,
+      272
+    ]
+  },
+  "file_sha256": {
+    "replay": "7baf2561743edac9631b7ff01a7753ebd269ca6489d16752df147853a2457ac5",
+    "own.ptx": "581db144a84cd7ec827cc819c1f72be248ef0c9034899c3ec580cbf954b1e083",
+    "intercept.so": "e21239cc1f69aab6c7f61a27720d8e62ff8e34975d3da1268f4fd52bc4fcfc45",
+    "cupo-repro-capture.ptx": "8de7bf12e4d19dd9e9ad2e200b59e0d52e57ebe80a378e8fc972f1b2308f0ed7",
+    "cupo-repro-reference.ptx": "fbb80f8772da8631e6abe1fcf4a06fdc359795ae40fb2639645a867f10a6ef2d",
+    "cupo-repro-summary.ptx": "68199a610908bbed340360ca9b86d46bed4b39a4a8da86645c50a597308a1d5d"
+  },
+  "source_sha256": {
+    "capture_case.py": "95ae305bc838fad7fd762677a0cd39dfcf7016e4c0996004ced42af737d8f5aa",
+    "__init__.py": "38dd7b6faf1b4fe727c9b3504a95804424fc08c7447c327bceb95a4f1b0cc061",
+    "screen.cuh": "acf0e49045b0fb0ce03cbb9e7ec181607757a3c97448e0366d123e00a7108900",
+    "kernels.cu": "4cf1771724aa0adeeda9c7f553442c04e2cda4929e60806197ea6457be7eedcb",
+    "intercept.cpp": "8ce8176298ff8f3310e0fc93d687dbd13dc550c4f6dd0c5ad120444fa35eb803",
+    "replay.cu": "76c0a9459698f4de70adc704c10231c4f946d4bf1bb1a1382c94378ec390895a"
+  },
+  "compiler": {
+    "frontend": "nvcc 12.8.93, own PTX 8.7",
+    "backend": "CUDA 13.4 compatibility driver PTX JIT, same cuModuleLoadDataEx options",
+    "vendor_ptx": "9.4, extracted from installed cuPo 0.3.5",
+    "math_flags": "-O3 -std=c++17 --ftz=true --fmad=false; --maxrregcount=64 applied to host runtime kernels; screen PTX uses launch_bounds512 and observed52regs",
+    "loader": "private glibc2.39 loader/library path from python-cupo"
+  }
+}

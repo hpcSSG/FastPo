@@ -1,0 +1,16 @@
+{
+  "own": {
+    "max_threads": 512,
+    "static_shared_bytes": 256,
+    "local_bytes_per_thread": 0,
+    "registers": 52,
+    "theoretical_active_ctas_per_sm": 2
+  },
+  "vendor": {
+    "max_threads": 1024,
+    "static_shared_bytes": 256,
+    "local_bytes_per_thread": 0,
+    "registers": 60,
+    "theoretical_active_ctas_per_sm": 2
+  }
+}
