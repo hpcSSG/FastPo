@@ -1,0 +1,9 @@
+{
+  "archive": "openmm-hmma-evidence.tar.gz",
+  "sha256": "fb0eee3298b3caacb6b4b322c9f03b7f29d8ef67fdf9ea0bddb8ffb225522a05",
+  "remote_path": "/public-data/malixian/npt-benchmark/openmm-hmma-evidence.tar.gz",
+  "local_relative_to_repo": "../artifacts/openmm-hmma-evidence.tar.gz",
+  "contains": ["raw Nx3 force arrays", "validation JSON", "Nsight reports and SQLite", "plugin binary", "modified OpenMM sources", "build log and hashes", "67-test regression log", "probe and force audit logs", "GPU inventory", "experiment Python and CUDA sources"],
+  "main_campaign_gpu": "GPU-f070b1c1-83b3-cc1e-3962-136b69446838",
+  "confirmation_gpu": "GPU-af44a7bc-24c0-45be-df6e-03f4c445c78d"
+}

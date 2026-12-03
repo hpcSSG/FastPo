@@ -1,0 +1,170 @@
+--- a/platforms/cuda/src/CudaNonbondedUtilities.cpp
++++ b/platforms/cuda/src/CudaNonbondedUtilities.cpp
+@@ -1,3 +1,5 @@
++#include <cmath>
++#include <limits>
+ /* -------------------------------------------------------------------------- *
+  *                                   OpenMM                                   *
+  * -------------------------------------------------------------------------- *
+@@ -695,6 +697,14 @@
+         }
+     }
+     replacements["SHUFFLE_WARP_DATA"] = shuffleWarpData.str();
++    string fastpoShuffle=shuffleWarpData.str();
++    size_t fastpoAt=0;
++    while ((fastpoAt=fastpoShuffle.find("tgx+1",fastpoAt)) != string::npos) {
++        fastpoShuffle.replace(fastpoAt,5,"tgx+fastpoStep");
++        fastpoAt+=14;
++    }
++    replacements["FASTPO_SHUFFLE_WARP_DATA"]=fastpoShuffle;
++
+ 
+     map<string, string> defines;
+     if (useCutoff)
+@@ -736,6 +746,25 @@
+     defines["LAST_EXCLUSION_TILE"] = context.intToString(endExclusionIndex);
+     if ((localDataSize/4)%2 == 0 && !context.getUseDoublePrecision())
+         defines["PARAMETER_SIZE_IS_EVEN"] = "1";
++    const char* fastpoScreen=std::getenv("FASTPO_FORCE_PREFILTER");
++    if(fastpoScreen != NULL && string(fastpoScreen)!="off") {
++        string value(fastpoScreen);
++        if(value!="scalar" && value!="hmma")
++            throw OpenMMException("FASTPO_FORCE_PREFILTER must be off, scalar, or hmma");
++        if(context.getUseDoublePrecision() || context.getComputeCapability()<8.0 ||
++                !useCutoff || !usePeriodic || !useNeighborList)
++            throw OpenMMException("Prefilter requires single/mixed precision, SM80+, periodic cutoff neighbor list");
++        if(!(maxCutoff>=1.e-6 && maxCutoff<=1.e6))
++            throw OpenMMException("Prefilter cutoff outside [1e-6,1e6]");
++        double scale=std::ldexp(1.0,7-std::ilogb(maxCutoff));
++        double inf=std::numeric_limits<double>::infinity();
++        double radius=std::nextafter(maxCutoff*(1.0+std::ldexp(1.0,-15)),inf);
++        double bound=std::nextafter(std::nextafter(scale*radius,inf)+1.7359570264816284,inf);
++        int K=(int)std::ceil(std::nextafter(bound*bound,inf))+4;
++        defines["FASTPO_SCREEN_MODE"]=(value=="hmma"?"2":"1");
++        defines["FASTPO_SCREEN_SCALE"]=context.doubleToString(scale);
++        defines["FASTPO_SCREEN_K"]=context.intToString(K);
++    }
+     CUmodule program = context.createModule(CudaKernelSources::vectorOps+context.replaceStrings(kernelSource, replacements), defines);
+     CUfunction kernel = context.getKernel(program, "computeNonbonded");
+     const char* cacheSetting = std::getenv("FASTPO_FORCE_CACHE_CONFIG");
+--- a/platforms/cuda/src/kernels/nonbonded.cu
++++ b/platforms/cuda/src/kernels/nonbonded.cu
+@@ -1,3 +1,61 @@
++#ifdef FASTPO_SCREEN_MODE
++// Independent integer-feature tensor screen. All 32 lanes must participate.
++#ifndef FASTPO_OPENMM_SCREEN_CUH
++#define FASTPO_OPENMM_SCREEN_CUH
++__device__ __forceinline__ unsigned fpPack(float x,float y) {
++ unsigned r; asm("{.reg .b16 a,b; cvt.rn.f16.f32 a,%1; cvt.rn.f16.f32 b,%2; mov.b32 %0,{a,b};}":"=r"(r):"f"(x),"f"(y)); return r;
++}
++__device__ __forceinline__ float fpHalfUp(float x) {
++ float r; asm("{.reg .b16 h; cvt.rp.f16.f32 h,%1; cvt.f32.f16 %0,h;}":"=f"(r):"f"(x)); return r;
++}
++__device__ __forceinline__ unsigned fpSwizzle(unsigned i) { return (i&16)+8*(i&1)+((i>>1)&7); }
++__device__ __forceinline__ unsigned fastpoScreenMask(float4 a,float4 b,float4 origin,bool validA,bool validB,float scale,int K,unsigned* warpShared,int mode) {
++ const unsigned full=0xffffffffu; unsigned lane=threadIdx.x&31;
++ if(!validA) a=origin; if(!validB) b=origin;
++ float ax=__fmul_rn(__fsub_rn(a.x,origin.x),scale), ay=__fmul_rn(__fsub_rn(a.y,origin.y),scale), az=__fmul_rn(__fsub_rn(a.z,origin.z),scale);
++ float bx=__fmul_rn(__fsub_rn(b.x,origin.x),scale), by=__fmul_rn(__fsub_rn(b.y,origin.y),scale), bz=__fmul_rn(__fsub_rn(b.z,origin.z),scale);
++ bool safe=scale>0.f && scale<3.402823466e38f && K>=4 && K<=4194304 && ax>=-1024.f&&ax<=1023.f&&ay>=-1024.f&&ay<=1023.f&&az>=-1024.f&&az<=1023.f&&bx>=-1024.f&&bx<=1023.f&&by>=-1024.f&&by<=1023.f&&bz>=-1024.f&&bz<=1023.f;
++ if(!__all_sync(full,safe)) return full;
++ int x=__float2int_rn(ax), y=__float2int_rn(ay), z=__float2int_rn(az);
++ int sx=__float2int_rn(bx),sy=__float2int_rn(by),sz=__float2int_rn(bz);
++ float bias=float(-((x*x+y*y+z*z)>>1)-1);
++ int H=-((sx*sx+sy*sy+sz*sz-K)>>1);
++ float w=fpHalfUp(float(H)*(1.f/2048.f));
++ if(mode==1) {
++  unsigned mask=0;
++  for(int j=0;j<32;j++) {
++   int xx=__shfl_sync(full,sx,j),yy=__shfl_sync(full,sy,j),zz=__shfl_sync(full,sz,j);
++   float ww=__shfl_sync(full,w,j);
++   float score=float(x*xx+y*yy+z*zz)+2048.f*ww+bias;
++   mask|=(unsigned(!(__float_as_uint(score)>>31))<<j);
++  }
++  return mask;
++ }
++ unsigned tx=fpPack(float(x),float(y)),tz=fpPack(float(z),2048.f);
++ unsigned idx=fpSwizzle(lane); warpShared[idx]=fpPack(float(sx),float(sy)); warpShared[idx+32]=fpPack(float(sz),w); __syncwarp();
++ unsigned g=lane>>2,part=lane&3,row=g+16*(part>>1);
++ unsigned x0=__shfl_sync(full,tx,row),z0=__shfl_sync(full,tz,row),x1=__shfl_sync(full,tx,row+8),z1=__shfl_sync(full,tz,row+8);
++ unsigned aa=(part&1)?z0:x0,bb=(part&1)?z1:x1;
++ float c0=__shfl_sync(full,bias,row),c1=__shfl_sync(full,bias,row+8);
++ unsigned lo=0,hi=0;
++ #pragma unroll
++ for(unsigned j=0;j<8;j++) {
++  unsigned si=fpSwizzle(16*((g&3)>>1)+2*(7-j)+(g&1));
++  unsigned feature=warpShared[si+((part&1)?32:0)]; if((part>>1)!=(g>>2)) feature=0;
++  float d0,d1,d2,d3;
++  asm volatile("mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32 {%0,%1,%2,%3},{%4,%5},{%6},{%7,%7,%8,%8};":"=f"(d0),"=f"(d1),"=f"(d2),"=f"(d3):"r"(aa),"r"(bb),"r"(feature),"f"(c0),"f"(c1));
++  lo=(lo<<1)|(__float_as_uint(d1)>>31); lo=(lo<<1)|(__float_as_uint(d0)>>31);
++  hi=(hi<<1)|(__float_as_uint(d3)>>31); hi=(hi<<1)|(__float_as_uint(d2)>>31);
++ }
++ unsigned combined=lo|(hi<<16),from=4*(lane&7)+2*(lane>>4);
++ unsigned u=__shfl_sync(full,combined,from),v=__shfl_sync(full,combined,from+1);
++ unsigned result=~((lane&8)?(u>>16)|(v&0xffff0000u):(u&0xffffu)|(v<<16));
++ __syncwarp(); // All reads finish before the next call reuses warpShared.
++ return result;
++}
++#endif
++
++#endif
+ #define WARPS_PER_GROUP (THREAD_BLOCK_SIZE/TILE_SIZE)
+ 
+ //support for 64 bit shuffles
+@@ -284,6 +342,9 @@
+     // atomIndices can probably be shuffled as well
+     // but it probably wouldn't make things any faster
+     __shared__ int atomIndices[THREAD_BLOCK_SIZE];
++#if FASTPO_SCREEN_MODE == 2
++    __shared__ unsigned fastpoSources[WARPS_PER_GROUP*64];
++#endif
+     
+     while (pos < end) {
+         const bool hasExclusions = false;
+@@ -356,8 +417,27 @@
+                 real4 blockCenterX = blockCenter[x];
+                 APPLY_PERIODIC_TO_POS_WITH_CENTER(posq1, blockCenterX)
+                 APPLY_PERIODIC_TO_POS_WITH_CENTER(shflPosq, blockCenterX)
++#ifdef FASTPO_SCREEN_MODE
++                unsigned* fastpoShared=0;
++#if FASTPO_SCREEN_MODE == 2
++                fastpoShared=fastpoSources+(threadIdx.x/32)*64;
++#endif
++                unsigned fastpoMask=fastpoScreenMask(posq1,shflPosq,blockCenterX,
++                    atom1<NUM_ATOMS,atomIndices[threadIdx.x]<NUM_ATOMS,
++                    FASTPO_SCREEN_SCALE,FASTPO_SCREEN_K,fastpoShared,FASTPO_SCREEN_MODE);
++                // Rotate row masks into loop-offset coordinates; skip only uniform empty steps.
++                unsigned fastpoOffsets=(fastpoMask>>tgx)|(fastpoMask<<((32-tgx)&31));
++                for(int k=1;k<32;k*=2) fastpoOffsets|=__shfl_xor_sync(0xffffffffu,fastpoOffsets,k);
++                unsigned fastpoFirst=fastpoOffsets ? __ffs(fastpoOffsets)-1 : 32;
++                unsigned fastpoStep=fastpoFirst&31;
++                if(fastpoStep) { FASTPO_SHUFFLE_WARP_DATA }
++                unsigned int tj=(tgx+fastpoFirst)&31;
++                for(j=fastpoFirst;j<TILE_SIZE;) {
++                    if(fastpoMask&(1u<<tj)) {
++#else
+                 unsigned int tj = tgx;
+                 for (j = 0; j < TILE_SIZE; j++) {
++#endif
+                     int atom2 = tbx+tj;
+                     real4 posq2 = shflPosq; 
+                     real3 delta = make_real3(posq2.x-posq1.x, posq2.y-posq1.y, posq2.z-posq1.z);
+@@ -397,8 +477,18 @@
+                     shflForce.z += dEdR2.z;
+ #endif // end USE_SYMMETRIC
+ #endif
++#ifdef FASTPO_SCREEN_MODE
++                    }
++                    fastpoOffsets &= ~(1u<<j);
++                    unsigned fastpoNext=fastpoOffsets ? __ffs(fastpoOffsets)-1 : 32;
++                    fastpoStep=fastpoNext-j;
++                    FASTPO_SHUFFLE_WARP_DATA
++                    tj=(tj+fastpoStep)&31;
++                    j=fastpoNext;
++#else
+                     SHUFFLE_WARP_DATA
+                     tj = (tj + 1) & (TILE_SIZE - 1);
++#endif
+                 }
+             }
+             else

@@ -1,0 +1,49 @@
+# OpenMM 内置 HMMA 预过滤
+
+将独立复现的整数特征 HMMA 筛选接入 OpenMM 8.4 CUDA `computeNonbonded`，作为可选的保守预过滤。默认关闭。实现位于单周期镜像的普通邻居 tile 分支，直接消费 OpenMM 已加载的 32×32 候选坐标，不需要额外全局张量或跨 kernel 转换。
+
+这一步替换的是该分支进入精确成对计算前的候选筛选流程。OpenMM 的邻居表生成、排除项／对角 tile、一般周期路径、singlePairs、精确 cutoff、库仑＋LJ 公式、能量和 fixed-point 力累加继续使用原实现。尚未覆盖的路径直接走原逻辑，不能称为替换整个邻居表算法。
+
+## 接口与构建
+
+```bash
+export PYTHONPATH=$PWD/benchmark
+python -m openmm_hmma.build --work /path/to/new-empty-build --cuda /usr/local/cuda-12.8
+export OPENMM_PLUGIN_DIR=/path/to/new-empty-build/plugins
+export FASTPO_FORCE_PREFILTER=hmma  # off | scalar | hmma
+```
+
+`scalar` 与 `hmma` 使用相同的整数编码谓词，适合区分编码／掩码开销与矩阵运算开销。显式开启要求 SM80+、single/mixed、周期 cutoff 邻居表和 cutoff∈[1e-6,1e6] nm；不支持的配置报错。安装环境的库不被修改。
+
+构建固定上游 revision `47684368dbbe4185d068be77d32a962059cfc37c`，先应用已有 `openmm_optimization/openmm.patch`，再执行 `make_patch.transform`。`prefilter.patch` 是同一转换的可审查补丁。`--clone-from` 可使用本机已有 OpenMM Git 仓库，取其指定提交，不复制工作区改动。构建清单保存插件和输入源码哈希。
+
+## 数据流与保守性
+
+每 warp 处理 OpenMM 的一个 32×32 tile。相对 OpenMM 原生 block center 的坐标按 `a=2^(7−ilogb(R))` 缩放并取整；每轴必须位于 [-1024,1023]，否则整个 warp 保留全部候选。无效 padded 原子使用中心占位，仍由原生排除逻辑处理。四特征 `(qx,qy,qz,norm_bias)` 使用与 cuPo 复现相同的八次 `m16n8k8` MMA 和符号位打包模式，HMMA 版每 warp 使用 256 B shared memory。
+
+这里按 OpenMM 数据范围调整了阈值和编码范围，并非直接复用 cuPo 的候选保留数：
+
+```
+Rguard = R*(1+2^-15)
+B = a*Rguard + 1.7359570264816284
+K = ceil(B²)+4
+```
+
+host 中正乘加均再向上取相邻 double。编码范围使所有 half 乘积均为整数，任意顺序的部分累加绝对和小于 6,815,745 < 2^24，FP32 累加可精确表示。两端量化误差的三维界为 sqrt(3)，中心化舍入误差约不超过 sqrt(3)*2^-13；`B` 的额外余量覆盖这些误差，半径膨胀覆盖原生 float 距离／cutoff² 舍入。`+4` 留出正分数余量，避免真实近邻依赖零的符号。此论证限定于已平移的 float 坐标、二次幂尺度及原生 FP32 距离表达式；GPU 实验不能替代这些前提。
+
+每行掩码按 `tgx` 旋转为原生循环 offset，warp 合并后跳过所有 lane 都为空的步骤。位置、参数和 B 端力的 shuffle 始终 warp 一致，累计旋转总量仍为 32，最终回到原始 lane。有效候选仍执行原生精确距离和 cutoff 判断。
+
+## 验证与测量
+
+```bash
+nvcc -O3 -arch=sm_90 benchmark/openmm_hmma/probe.cu -o /tmp/probe
+/tmp/probe 1.2
+python -m openmm_hmma.validate --data-root /path/to/fixtures \
+  --plugin /path/to/build/plugins/libOpenMMCUDA.so --output /path/to/validation
+python -m openmm_hmma.profile --data-root /path/to/fixtures \
+  --plugin /path/to/build/plugins/libOpenMMCUDA.so --gpu 7 --output /path/to/profiles
+```
+
+`validate` 检查力、能量、联合请求以及初始／平移／扰动／恢复坐标。`profile` 比较同一插件的 off、hmma、scalar，提取 Nsight Systems 中 `computeNonbonded` 实际 GPU body，不将 host Nx3 拷贝或完整 PME 算入 kernel 时间。开始、采样期间和结束检查外部 GPU 进程；检测到竞争即拒收。采样检查无法排除短于轮询周期的活动。
+
+本次 H100、CUDA/NVRTC12.8 的结果和限制见 `results/`。未实现 cuPo 的候选队列和后续 work redistribution；预过滤成功接入并不自动意味着完整 kernel 更快。

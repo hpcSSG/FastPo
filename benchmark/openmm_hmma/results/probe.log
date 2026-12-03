@@ -1,0 +1,7 @@
+cutoff=9.99999997e-07 tiles=8192 bits=8388608 K=18489 scalar_hmma_mismatches=0 false_negatives=0
+cutoff=0.699999988 tiles=8192 bits=8388608 K=32744 scalar_hmma_mismatches=0 false_negatives=0
+cutoff=1 tiles=8192 bits=8388608 K=16837 scalar_hmma_mismatches=0 false_negatives=0
+cutoff=1.20000005 tiles=8192 bits=8388608 K=24135 scalar_hmma_mismatches=0 false_negatives=0
+cutoff=1.99989998 tiles=8192 bits=8388608 K=66430 scalar_hmma_mismatches=0 false_negatives=0
+cutoff=8 tiles=8192 bits=8388608 K=16837 scalar_hmma_mismatches=0 false_negatives=0
+cutoff=1000000 tiles=8192 bits=8388608 K=60463 scalar_hmma_mismatches=0 false_negatives=0

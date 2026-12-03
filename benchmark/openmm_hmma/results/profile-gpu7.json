@@ -1,0 +1,425 @@
+[
+  {
+    "mode": "off",
+    "atoms": 1060110,
+    "calls": 30,
+    "pre": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "post": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "plugin_sha256": "6709700dbeae443a93f3ada49428d7603215fb29847eb868618ced4afd9a4926",
+    "fixture_sha256": "ee7251a8e602f29918d3cb1a86f92cfa3e7b229df549f832118317b3794a538d",
+    "boundary_resource_checks": true,
+    "scale": 45,
+    "repeat": 0,
+    "trace": {
+      "calls": 30,
+      "median_ms": 2.23302,
+      "samples_ms": [
+        2.240204,
+        2.199564,
+        2.2339,
+        2.259147,
+        2.218476,
+        2.231499,
+        2.245804,
+        2.219787,
+        2.252459,
+        2.211019,
+        2.246923,
+        2.263723,
+        2.205708,
+        2.236652,
+        2.255275,
+        2.248203,
+        2.227083,
+        2.265419,
+        2.204044,
+        2.214827,
+        2.20382,
+        2.220588,
+        2.23214,
+        2.251691,
+        2.23006,
+        2.245387,
+        2.247115,
+        2.223916,
+        2.245036,
+        2.231052
+      ],
+      "grid": [
+        528
+      ],
+      "block": [
+        256
+      ],
+      "registers": [
+        56
+      ],
+      "static_shared_bytes": [
+        1024
+      ]
+    },
+    "resource_polls": 17,
+    "resource_policy": "No external compute process observed before/during/after capture; sampled checks cannot exclude shorter activity"
+  },
+  {
+    "mode": "hmma",
+    "atoms": 1060110,
+    "calls": 30,
+    "pre": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "post": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "plugin_sha256": "6709700dbeae443a93f3ada49428d7603215fb29847eb868618ced4afd9a4926",
+    "fixture_sha256": "ee7251a8e602f29918d3cb1a86f92cfa3e7b229df549f832118317b3794a538d",
+    "boundary_resource_checks": true,
+    "scale": 45,
+    "repeat": 0,
+    "trace": {
+      "calls": 30,
+      "median_ms": 2.2878179999999997,
+      "samples_ms": [
+        2.315577,
+        2.285466,
+        2.272859,
+        2.266715,
+        2.284698,
+        2.298522,
+        2.256027,
+        2.303162,
+        2.248124,
+        2.27513,
+        2.320761,
+        2.252188,
+        2.303001,
+        2.318265,
+        2.271675,
+        2.316825,
+        2.301945,
+        2.298106,
+        2.33452,
+        2.271835,
+        2.296889,
+        2.259003,
+        2.312505,
+        2.313241,
+        2.267451,
+        2.309017,
+        2.239324,
+        2.272187,
+        2.29017,
+        2.283323
+      ],
+      "grid": [
+        528
+      ],
+      "block": [
+        256
+      ],
+      "registers": [
+        60
+      ],
+      "static_shared_bytes": [
+        3072
+      ]
+    },
+    "resource_polls": 17,
+    "resource_policy": "No external compute process observed before/during/after capture; sampled checks cannot exclude shorter activity"
+  },
+  {
+    "mode": "scalar",
+    "atoms": 1060110,
+    "calls": 30,
+    "pre": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "post": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "plugin_sha256": "6709700dbeae443a93f3ada49428d7603215fb29847eb868618ced4afd9a4926",
+    "fixture_sha256": "ee7251a8e602f29918d3cb1a86f92cfa3e7b229df549f832118317b3794a538d",
+    "boundary_resource_checks": true,
+    "scale": 45,
+    "repeat": 0,
+    "trace": {
+      "calls": 30,
+      "median_ms": 2.231932,
+      "samples_ms": [
+        2.229356,
+        2.226093,
+        2.245036,
+        2.235564,
+        2.241676,
+        2.237388,
+        2.237645,
+        2.213357,
+        2.245004,
+        2.226956,
+        2.250316,
+        2.231404,
+        2.239724,
+        2.206637,
+        2.216269,
+        2.233292,
+        2.23246,
+        2.222317,
+        2.247628,
+        2.230989,
+        2.238348,
+        2.231244,
+        2.232876,
+        2.228588,
+        2.218061,
+        2.259659,
+        2.221037,
+        2.192942,
+        2.248428,
+        2.227213
+      ],
+      "grid": [
+        528
+      ],
+      "block": [
+        256
+      ],
+      "registers": [
+        71
+      ],
+      "static_shared_bytes": [
+        1024
+      ]
+    },
+    "resource_polls": 15,
+    "resource_policy": "No external compute process observed before/during/after capture; sampled checks cannot exclude shorter activity"
+  },
+  {
+    "mode": "off",
+    "atoms": 2120220,
+    "gpu_identity": "GPU-f070b1c1-83b3-cc1e-3962-136b69446838, NVIDIA H100 80GB HBM3, 570.211.01",
+    "calls": 30,
+    "pre": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "post": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "plugin_sha256": "6709700dbeae443a93f3ada49428d7603215fb29847eb868618ced4afd9a4926",
+    "fixture_sha256": "0ce1be260b86f73bd677f7a943cc8389950d7e43d188fed833ac8b36c44df843",
+    "boundary_resource_checks": true,
+    "scale": 90,
+    "repeat": 0,
+    "trace": {
+      "calls": 30,
+      "median_ms": 5.623668,
+      "samples_ms": [
+        5.547287,
+        5.636468,
+        5.637203,
+        5.516247,
+        5.639955,
+        5.599701,
+        5.628212,
+        5.64274,
+        5.607892,
+        5.639828,
+        5.646579,
+        5.635924,
+        5.649427,
+        5.559926,
+        5.594005,
+        5.640755,
+        5.611093,
+        5.553718,
+        5.62274,
+        5.590549,
+        5.631092,
+        5.662195,
+        5.624596,
+        5.632276,
+        5.524024,
+        5.617236,
+        5.646643,
+        5.550423,
+        5.58607,
+        5.56367
+      ],
+      "grid": [
+        528
+      ],
+      "block": [
+        256
+      ],
+      "registers": [
+        56
+      ],
+      "static_shared_bytes": [
+        1024
+      ]
+    },
+    "resource_polls": 12,
+    "resource_policy": "No external compute process observed before/during/after capture; sampled checks cannot exclude shorter activity"
+  },
+  {
+    "mode": "hmma",
+    "atoms": 2120220,
+    "gpu_identity": "GPU-f070b1c1-83b3-cc1e-3962-136b69446838, NVIDIA H100 80GB HBM3, 570.211.01",
+    "calls": 30,
+    "pre": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "post": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "plugin_sha256": "6709700dbeae443a93f3ada49428d7603215fb29847eb868618ced4afd9a4926",
+    "fixture_sha256": "0ce1be260b86f73bd677f7a943cc8389950d7e43d188fed833ac8b36c44df843",
+    "boundary_resource_checks": true,
+    "scale": 90,
+    "repeat": 0,
+    "trace": {
+      "calls": 30,
+      "median_ms": 5.76271,
+      "samples_ms": [
+        5.583804,
+        5.722839,
+        5.624731,
+        5.717719,
+        5.689433,
+        5.804405,
+        5.780981,
+        5.76367,
+        5.776022,
+        5.777526,
+        5.69788,
+        5.779157,
+        5.684408,
+        5.740055,
+        5.779285,
+        5.813685,
+        5.78463,
+        5.731511,
+        5.699,
+        5.76175,
+        5.782869,
+        5.737175,
+        5.69212,
+        5.77599,
+        5.81218,
+        5.773654,
+        5.785973,
+        5.812212,
+        5.737943,
+        5.745495
+      ],
+      "grid": [
+        528
+      ],
+      "block": [
+        256
+      ],
+      "registers": [
+        60
+      ],
+      "static_shared_bytes": [
+        3072
+      ]
+    },
+    "resource_polls": 13,
+    "resource_policy": "No external compute process observed before/during/after capture; sampled checks cannot exclude shorter activity"
+  },
+  {
+    "mode": "scalar",
+    "atoms": 2120220,
+    "gpu_identity": "GPU-f070b1c1-83b3-cc1e-3962-136b69446838, NVIDIA H100 80GB HBM3, 570.211.01",
+    "calls": 30,
+    "pre": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "post": {
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "max_scaled": 0.0
+    },
+    "plugin_sha256": "6709700dbeae443a93f3ada49428d7603215fb29847eb868618ced4afd9a4926",
+    "fixture_sha256": "0ce1be260b86f73bd677f7a943cc8389950d7e43d188fed833ac8b36c44df843",
+    "boundary_resource_checks": true,
+    "scale": 90,
+    "repeat": 0,
+    "trace": {
+      "calls": 30,
+      "median_ms": 5.7150075000000005,
+      "samples_ms": [
+        5.638914,
+        5.907673,
+        5.621154,
+        5.806652,
+        5.924184,
+        5.621442,
+        5.785565,
+        5.757246,
+        5.644417,
+        5.674881,
+        5.660641,
+        5.672865,
+        5.786973,
+        5.62077,
+        5.763294,
+        5.623554,
+        5.677632,
+        5.731103,
+        5.682944,
+        5.708575,
+        5.828891,
+        5.712576,
+        5.746398,
+        5.775165,
+        5.664513,
+        5.717439,
+        5.737726,
+        5.720127,
+        5.65837,
+        5.747742
+      ],
+      "grid": [
+        528
+      ],
+      "block": [
+        256
+      ],
+      "registers": [
+        71
+      ],
+      "static_shared_bytes": [
+        1024
+      ]
+    },
+    "resource_polls": 13,
+    "resource_policy": "No external compute process observed before/during/after capture; sampled checks cannot exclude shorter activity"
+  }
+]
