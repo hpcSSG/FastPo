@@ -1,0 +1,34 @@
+{
+  "library_sha256": "471726f73edf597face70d314ad4d702a4d2de004110abe7ba9c89dfd282dd3e",
+  "symbol": "_ZN18ca_piece_352_force16piece_list_forceI7CaEwald6DsGeomIN4cupo12OrthoLatticeEELi0ELi64EEEviPKfPK6float4PKN13CaPieceTraitsIT_E6SourceENSC_5SplitEPKjPNSD_5ForceEbi",
+  "architecture": "sm_90",
+  "host": "gxn70",
+  "physical_gpu_index": 2,
+  "gpu_identity": "GPU-3a6d868b-775e-3236-988f-2772678876f2, NVIDIA H100 80GB HBM3, 570.211.01",
+  "files": {
+    "piece-selected.ptx": {
+      "bytes": 306527,
+      "sha256": "301ee4e61617d06ef6b78759288352be9521ee5a587d00d6236e64de846fc0af"
+    },
+    "verify_score.cu": {
+      "bytes": 5631,
+      "sha256": "4fe3dded2ae216a235a55a0004ebde28a47f76210285a9ff0ce8429b53187518"
+    },
+    "verify_score": {
+      "bytes": 1015808,
+      "sha256": "5c77d0d4a06f094b3f29e2e1e079de6ecb86810dfb13667eeca1973454daa06c"
+    },
+    "probe.json": {
+      "bytes": 126,
+      "sha256": "7f1306beefdfa840ff3f7c19b2f8406eeb5e9f4dba5dc24d7a75ba75fa99043e"
+    }
+  },
+  "method": "Static SASS/PTX def-use mapping plus independent CUDA fragment/sign model; no vendor runtime register capture or performance claim",
+  "probe_sass_hmma_static_locations": 8,
+  "probe_nvcc": "Build cuda_12.8.r12.8/compiler.35583870_0",
+  "ptx_mma_regions": {
+    "total": 176,
+    "first": 88,
+    "second": 88
+  }
+}

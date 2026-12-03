@@ -1,0 +1,4 @@
+__pycache__/
+verify_score
+*.ptx
+*.sass
