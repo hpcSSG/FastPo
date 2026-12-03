@@ -30,8 +30,13 @@ __device__ __forceinline__ void fpCountTile(float4 a,float4 b,bool va,bool vb,un
         atomicAdd(&fastpoCounters[6],(unsigned long long)beforeExact);
         atomicAdd(&fastpoCounters[7],(unsigned long long)afterExact);
         atomicAdd(&fastpoCounters[8],32ull);
+#ifdef FASTPO_SCREEN_COMPACT
+        atomicAdd(&fastpoCounters[9],(unsigned long long)((kept+31)/32));
+        atomicAdd(&fastpoCounters[11],kept==0?1ull:0ull);
+#else
         atomicAdd(&fastpoCounters[9],(unsigned long long)__popc(offsets));
         atomicAdd(&fastpoCounters[11],offsets==0?1ull:0ull);
+#endif
         atomicAdd(&fastpoCounters[13],(unsigned long long)missed);
     }
 }

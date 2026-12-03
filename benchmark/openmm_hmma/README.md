@@ -10,7 +10,7 @@
 export PYTHONPATH=$PWD/benchmark
 python -m openmm_hmma.build --work /path/to/new-empty-build --cuda /usr/local/cuda-12.8
 export OPENMM_PLUGIN_DIR=/path/to/new-empty-build/plugins
-export FASTPO_FORCE_PREFILTER=hmma  # off | scalar | hmma
+export FASTPO_FORCE_PREFILTER=hmma  # off | scalar | hmma | compact
 ```
 
 `scalar` 与 `hmma` 使用相同的整数编码谓词，适合区分编码／掩码开销与矩阵运算开销。显式开启要求 SM80+、single/mixed、周期 cutoff 邻居表和 cutoff∈[1e-6,1e6] nm；不支持的配置报错。安装环境的库不被修改。
@@ -53,3 +53,17 @@ python -m openmm_hmma.profile --data-root /path/to/fixtures \
 `python -m openmm_hmma.counts --data-root ... --plugin .../plugins/libOpenMMCUDA.so --output ... --gpu 2` 可运行独立诊断：有效候选、padding 槽位、精确 cutoff 内候选、fallback、预测与实际 warp 步骤分别计数。每个输入每模式重复3次，并校验完整力与关闭预过滤逐位一致。底层开关 `FASTPO_FORCE_PREFILTER_STATS=/path/to/output.jsonl` 会引入额外 oracle、原子操作和同步，不能用于计时。
 
 DHFR45/90 实测候选 pair 分别减少63.93%／63.33%，实际 warp 步骤只减少0.372%／0.400%；完整计数与范围说明见 [计数报告](results/counts/REPORT.md)。
+
+## 候选压缩与任务重分配实验
+
+`FASTPO_FORCE_PREFILTER=compact` 在 singlePeriodicCopy 普通 tile 内将有效候选编码到每 warp 的 ushort 队列，再以32对一批分配给全部 lane。原有坐标和参数通过 warp shuffle 复用，A/B 力先在 warp 私有 shared 数组归约，之后沿用原生全局 fixed64 写回。256线程 force kernel 的额外队列为16 KB、力数组为6 KB，每 block；这是 tile 内的重分配，尚未实现跨 warp 的全局工作队列。
+
+压缩会改变 float 力累加顺序，因此采用完整 Nx3 相对 L2误差≤1e-6、max_scaled≤2e-3 的约定，不承诺逐位相同；energy-only、force-only、联合请求以及坐标平移／扰动／恢复均要校验。`packed_validate` 支持保存原始数组并审计。
+
+```bash
+python -m openmm_hmma.packed_validate --data-root ... --plugin .../plugins/libOpenMMCUDA.so --output ...
+python -m openmm_hmma.counts --data-root ... --plugin .../plugins/libOpenMMCUDA.so --output ... --modes hmma compact
+python -m openmm_hmma.profile --data-root ... --plugin .../plugins/libOpenMMCUDA.so --output ... --modes off hmma compact
+```
+
+本轮已完成大规模 GPU 精度／计数验证；随后 SSH 网络中断，性能采样和完整原始证据尚未取回，不能宣称加速。已观察结果及待恢复步骤见 [实验状态](results/packed/README.md)。`compact` 保持可选、默认关闭。

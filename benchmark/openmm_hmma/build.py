@@ -40,7 +40,7 @@ def main():
     plugins.mkdir()
     library = build/'libOpenMMCUDA.so'
     (plugins/library.name).symlink_to(library)
-    inputs = [here/x for x in ('make_patch.py','screen.cuh','instrument.py','counts.cuh')]+[base]
+    inputs = [here/x for x in ('make_patch.py','screen.cuh','instrument.py','counts.cuh','compact.py','compact.cuh')]+[base]
     metadata = {'revision':REVISION, 'flags':flags, 'plugin':str(library),
                 'plugin_sha256':hashlib.sha256(library.read_bytes()).hexdigest(),
                 'sources':{str(x.name):hashlib.sha256(x.read_bytes()).hexdigest() for x in inputs}}

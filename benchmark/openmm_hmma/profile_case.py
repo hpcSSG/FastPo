@@ -30,7 +30,11 @@ def main():
         raise RuntimeError('Wrong CUDA plugin')
     for _ in range(30): backend.force()
     pre=force_metrics(backend.force(),reference)
-    if pre['nrmse']>1.e-4: raise RuntimeError('Reference mismatch')
+    tolerance=1.e-6 if os.environ.get('FASTPO_FORCE_PREFILTER')=='compact' else 1.e-4
+    if tolerance==1.e-6:
+        from .compact import validate_metrics
+        validate_metrics(pre)
+    elif pre['nrmse']>tolerance: raise RuntimeError('Reference mismatch')
     runtime=ctypes.CDLL(str(cuda_runtime_path(sys.prefix)))
     deadline=time.monotonic()+180
     while True:
@@ -47,7 +51,8 @@ def main():
     out.with_suffix('.phase').write_text('done')
     ensure_idle(a.gpu,{os.getpid()})
     post=force_metrics(backend.force(),reference)
-    if post['nrmse']>1.e-4: raise RuntimeError('Post reference mismatch')
+    if tolerance==1.e-6: validate_metrics(post)
+    elif post['nrmse']>tolerance: raise RuntimeError('Post reference mismatch')
     item={'mode':os.environ.get('FASTPO_FORCE_PREFILTER','off'),'atoms':len(particles),
           'gpu_identity':subprocess.check_output(['nvidia-smi','--id='+a.gpu,'--query-gpu=uuid,name,driver_version','--format=csv,noheader'],text=True).strip(),
           'calls':a.calls,'pre':pre,'post':post,'plugin_sha256':hashlib.sha256(Path(library).read_bytes()).hexdigest(),

@@ -29,12 +29,13 @@ def main():
     p.add_argument('--plugin',required=True);p.add_argument('--gpu',default='2')
     p.add_argument('--nsys',default='/usr/local/cuda-12.8/bin/nsys')
     p.add_argument('--rounds',type=int,default=3);p.add_argument('--calls',type=int,default=30)
+    p.add_argument('--modes',nargs='+',choices=['off','hmma','scalar','compact'],default=['off','hmma','scalar'])
     p.add_argument('--scales',nargs='+',type=int,default=[45,90]);a=p.parse_args()
     root=Path(a.output);root.mkdir(parents=True,exist_ok=True)
     records=[]
     for scale in a.scales:
         for repeat in range(a.rounds):
-            for mode in (('off','hmma','scalar') if repeat%2==0 else ('scalar','hmma','off')):
+            for mode in (a.modes if repeat%2==0 else list(reversed(a.modes))):
                 deadline=time.monotonic()+180
                 while True:
                     try:

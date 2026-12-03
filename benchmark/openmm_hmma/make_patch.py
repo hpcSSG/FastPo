@@ -99,7 +99,9 @@ def transform(cpp, cu):
     }
 '''+anchor)
     from .instrument import transform as instrument
-    return instrument(cpp, cu, once)
+    cpp,cu=instrument(cpp, cu, once)
+    from .compact import transform as compact
+    return compact(cpp,cu,once)
 
 
 def main():

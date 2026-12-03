@@ -59,6 +59,7 @@ def main():
     p.add_argument('--data-root',required=True);p.add_argument('--plugin',required=True)
     p.add_argument('--output',required=True);p.add_argument('--gpu',default='2')
     p.add_argument('--scales',nargs='+',type=int,default=[45,90]);p.add_argument('--calls',type=int,default=3)
+    p.add_argument('--modes',nargs='+',choices=['hmma','scalar','compact'],default=['hmma','scalar'])
     a=p.parse_args()
     if a.calls<2: raise ValueError('Require at least two repeated count calls')
     root=Path(a.output).resolve();root.mkdir(parents=True,exist_ok=True)
@@ -77,7 +78,7 @@ def main():
         baseline.force();gold=np.asarray(baseline.force()).copy()
         if force_metrics(gold,reference)['nrmse']>1.e-4: raise ValueError('Off baseline reference mismatch')
         del baseline;gc.collect()
-        for mode in ('hmma','scalar'):
+        for mode in a.modes:
             raw=root/f'{mode}-{scale}.jsonl';raw.write_text('')
             os.environ.update(FASTPO_FORCE_PREFILTER=mode,FASTPO_FORCE_PREFILTER_STATS=str(raw))
             backend=NativeDirect(particles,exceptions,constants)
@@ -85,7 +86,18 @@ def main():
             if str(plugin) not in mapped: raise ValueError('Wrong diagnostic CUDA plugin')
             for _ in range(2): backend.force()
             raw.write_text('')
-            comparisons=[compare_forces(np.asarray(backend.force()),gold) for _ in range(a.calls)]
+            comparisons=[]
+            for _ in range(a.calls):
+                value=np.asarray(backend.force())
+                if mode=='compact':
+                    from .compact import validate_metrics
+                    comparison=force_metrics(value,gold)
+                    validate_metrics(comparison)
+                    comparison['exact_components']=int(np.count_nonzero(value==gold))
+                    comparison['components']=value.size
+                else:
+                    comparison=compare_forces(value,gold)
+                comparisons.append(comparison)
             launches=[json.loads(line) for line in raw.read_text().splitlines()]
             if len(launches)!=a.calls or any(not x['include_forces'] or x['include_energy'] or len(x['counts'])!=len(FIELDS) for x in launches):
                 raise ValueError('Unexpected force-only launch coverage')
@@ -98,8 +110,12 @@ def main():
                   'counts':summaries[0],'scope':'ordinary neighbor tiles in singlePeriodicCopy branch; pair evaluations, not globally deduplicated physical pairs',
                   'timing':'diagnostic atomics, extra oracle work, and synchronization; no performance timing'}
             previous=next((r for r in records if r['scale']==scale),None)
-            if previous and (previous['counts']!=item['counts'] or previous['plugin_sha256']!=item['plugin_sha256']):
-                raise ValueError('Scalar and HMMA counts or plugin differ')
+            if previous:
+                keys=FIELDS if 'compact' not in (mode,previous['mode']) else (
+                    'ordinary_tiles','screened_tiles','valid_pairs_before','valid_pairs_after',
+                    'exact_pairs_before','exact_pairs_after','fallback_tiles','false_negatives')
+                if any(previous['counts'][k]!=item['counts'][k] for k in keys) or previous['plugin_sha256']!=item['plugin_sha256']:
+                    raise ValueError('Survivor counts or plugin differ')
             records.append(item)
             (root/'summary.json').write_text(json.dumps(records,indent=2)+'\n')
             print(json.dumps(item),flush=True)
