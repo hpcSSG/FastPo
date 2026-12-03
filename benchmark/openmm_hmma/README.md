@@ -10,7 +10,7 @@
 export PYTHONPATH=$PWD/benchmark
 python -m openmm_hmma.build --work /path/to/new-empty-build --cuda /usr/local/cuda-12.8
 export OPENMM_PLUGIN_DIR=/path/to/new-empty-build/plugins
-export FASTPO_FORCE_PREFILTER=hmma  # off | scalar | hmma | compact
+export FASTPO_FORCE_PREFILTER=hmma  # off | scalar | hmma | compact | compact-reduce | compact-group
 ```
 
 `scalar` 与 `hmma` 使用相同的整数编码谓词，适合区分编码／掩码开销与矩阵运算开销。显式开启要求 SM80+、single/mixed、周期 cutoff 邻居表和 cutoff∈[1e-6,1e6] nm；不支持的配置报错。安装环境的库不被修改。
@@ -66,4 +66,4 @@ python -m openmm_hmma.counts --data-root ... --plugin .../plugins/libOpenMMCUDA.
 python -m openmm_hmma.profile --data-root ... --plugin .../plugins/libOpenMMCUDA.so --output ... --modes off hmma compact
 ```
 
-本轮已完成大规模 GPU 精度／计数验证；随后 SSH 网络中断，性能采样和完整原始证据尚未取回，不能宣称加速。已观察结果及待恢复步骤见 [实验状态](results/packed/README.md)。`compact` 保持可选、默认关闭。
+本轮已完成大规模GPU精度／计数及性能验证：批次有效lane比例提高到约96%，但基础版与归约优化版均未超过原生。最好观察到的A分段shared归约v1，106万／212万原子仍慢约8.8%／3.6%（单轮pilot）。完整对照、NCU分析及历史v1重现方法见 [实验报告](results/packed/README.md)。所有压缩模式保持可选、默认关闭。

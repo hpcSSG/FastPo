@@ -1,0 +1,12 @@
+{
+  "archive": "openmm-packed-evidence.tar.gz",
+  "bytes": 513202936,
+  "sha256": "65d22069788daac5def80ade015608d5985fc0f8369da3a59e73142e69bd79c0",
+  "remote_path": "/public-data/malixian/npt-benchmark/openmm-packed-evidence.tar.gz",
+  "local_relative_to_repo": "../artifacts/openmm-packed-evidence.tar.gz",
+  "contains": ["all paired raw Nsight and SQLite captures", "all variant validation JSON and original count JSONL", "final compact-group raw force snapshots including same-plugin off controls", "all four measured plugin binaries and generated CUDA/C++ sources", "source/build fingerprints", "NCU diagnostic report", "77-test regression log", "full output/trace/count audit logs", "historical best patch byte-identity verification", "benchmark source snapshot"],
+  "raw_force_array_scope": "Full Nx3 arrays for group-validation only; earlier variants have validation JSON and reproducible measured sources",
+  "main_timing_gpu": "GPU-f070b1c1-83b3-cc1e-3962-136b69446838",
+  "block128_timing_gpu": "GPU-e707ab0b-2342-526f-0993-e9e3af19dc14",
+  "ncu_semantics": "One diagnostic launch, 17 passes, no clock locking; not used to rank timings"
+}

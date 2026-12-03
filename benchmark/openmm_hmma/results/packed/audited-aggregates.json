@@ -1,0 +1,292 @@
+{
+  "profiles": {
+    "45": {
+      "off": {
+        "median_ms": 2.249963,
+        "round_medians_ms": [
+          2.251882,
+          2.249963,
+          2.2467625
+        ],
+        "rounds": 3,
+        "calls_per_round": 30,
+        "relative_to_off": 1.0
+      },
+      "hmma": {
+        "median_ms": 2.271115,
+        "round_medians_ms": [
+          2.248043,
+          2.271115,
+          2.2864585
+        ],
+        "rounds": 3,
+        "calls_per_round": 30,
+        "relative_to_off": 1.009401043483826
+      },
+      "compact": {
+        "median_ms": 5.621884,
+        "round_medians_ms": [
+          5.681178,
+          5.621884,
+          5.621226500000001
+        ],
+        "rounds": 3,
+        "calls_per_round": 30,
+        "relative_to_off": 2.4986562001241794
+      }
+    },
+    "90": {
+      "off": {
+        "median_ms": 5.619849,
+        "round_medians_ms": [
+          5.6123145,
+          5.6267925000000005,
+          5.619849
+        ],
+        "rounds": 3,
+        "calls_per_round": 30,
+        "relative_to_off": 1.0
+      },
+      "hmma": {
+        "median_ms": 5.732632,
+        "round_medians_ms": [
+          5.7323129999999995,
+          5.73596,
+          5.732632
+        ],
+        "rounds": 3,
+        "calls_per_round": 30,
+        "relative_to_off": 1.02006868867829
+      },
+      "compact": {
+        "median_ms": 10.9394305,
+        "round_medians_ms": [
+          10.876471500000001,
+          10.9394305,
+          10.994099
+        ],
+        "rounds": 3,
+        "calls_per_round": 30,
+        "relative_to_off": 1.946570183647283
+      }
+    }
+  },
+  "profiles-shared": {
+    "45": {
+      "off": {
+        "median_ms": 2.2649735,
+        "round_medians_ms": [
+          2.2649735
+        ],
+        "rounds": 1,
+        "calls_per_round": 30,
+        "relative_to_off": 1.0
+      },
+      "compact": {
+        "median_ms": 5.57622,
+        "round_medians_ms": [
+          5.57622
+        ],
+        "rounds": 1,
+        "calls_per_round": 30,
+        "relative_to_off": 2.4619360888769783
+      }
+    },
+    "90": {
+      "off": {
+        "median_ms": 5.6392605,
+        "round_medians_ms": [
+          5.6392605
+        ],
+        "rounds": 1,
+        "calls_per_round": 30,
+        "relative_to_off": 1.0
+      },
+      "compact": {
+        "median_ms": 10.9010095,
+        "round_medians_ms": [
+          10.9010095
+        ],
+        "rounds": 1,
+        "calls_per_round": 30,
+        "relative_to_off": 1.9330565594549145
+      }
+    }
+  },
+  "profiles-reduce": {
+    "45": {
+      "off": {
+        "median_ms": 2.2399500000000003,
+        "round_medians_ms": [
+          2.2399500000000003
+        ],
+        "rounds": 1,
+        "calls_per_round": 30,
+        "relative_to_off": 1.0
+      },
+      "compact-reduce": {
+        "median_ms": 2.436188,
+        "round_medians_ms": [
+          2.436188
+        ],
+        "rounds": 1,
+        "calls_per_round": 30,
+        "relative_to_off": 1.087608205540302
+      }
+    },
+    "90": {
+      "off": {
+        "median_ms": 5.641833,
+        "round_medians_ms": [
+          5.641833
+        ],
+        "rounds": 1,
+        "calls_per_round": 30,
+        "relative_to_off": 1.0
+      },
+      "compact-reduce": {
+        "median_ms": 5.844533,
+        "round_medians_ms": [
+          5.844533
+        ],
+        "rounds": 1,
+        "calls_per_round": 30,
+        "relative_to_off": 1.0359280396991546
+      }
+    }
+  },
+  "profiles-owner": {
+    "45": {
+      "off": {
+        "median_ms": 2.253845,
+        "round_medians_ms": [
+          2.25951,
+          2.253845,
+          2.2436030000000002
+        ],
+        "rounds": 3,
+        "calls_per_round": 30,
+        "relative_to_off": 1.0
+      },
+      "compact-reduce": {
+        "median_ms": 2.96733,
+        "round_medians_ms": [
+          2.96733,
+          2.966913,
+          2.9755985000000003
+        ],
+        "rounds": 3,
+        "calls_per_round": 30,
+        "relative_to_off": 1.3165634726434159
+      }
+    },
+    "90": {
+      "off": {
+        "median_ms": 5.617081,
+        "round_medians_ms": [
+          5.644446,
+          5.617081,
+          5.616568
+        ],
+        "rounds": 3,
+        "calls_per_round": 30,
+        "relative_to_off": 1.0
+      },
+      "compact-reduce": {
+        "median_ms": 6.110313,
+        "round_medians_ms": [
+          6.110313,
+          6.098727,
+          6.133427
+        ],
+        "rounds": 3,
+        "calls_per_round": 30,
+        "relative_to_off": 1.0878093087851146
+      }
+    }
+  },
+  "profiles-owner-b128": {
+    "45": {
+      "off": {
+        "median_ms": 2.3170965,
+        "round_medians_ms": [
+          2.3170965
+        ],
+        "rounds": 1,
+        "calls_per_round": 30,
+        "relative_to_off": 1.0
+      },
+      "compact-reduce": {
+        "median_ms": 2.8772105,
+        "round_medians_ms": [
+          2.8772105
+        ],
+        "rounds": 1,
+        "calls_per_round": 30,
+        "relative_to_off": 1.2417309766770612
+      }
+    },
+    "90": {
+      "off": {
+        "median_ms": 5.78994,
+        "round_medians_ms": [
+          5.78994
+        ],
+        "rounds": 1,
+        "calls_per_round": 30,
+        "relative_to_off": 1.0
+      },
+      "compact-reduce": {
+        "median_ms": 5.958996,
+        "round_medians_ms": [
+          5.958996
+        ],
+        "rounds": 1,
+        "calls_per_round": 30,
+        "relative_to_off": 1.0291982300334719
+      }
+    }
+  },
+  "profiles-group": {
+    "45": {
+      "off": {
+        "median_ms": 2.252093,
+        "round_medians_ms": [
+          2.252093
+        ],
+        "rounds": 1,
+        "calls_per_round": 30,
+        "relative_to_off": 1.0
+      },
+      "compact-group": {
+        "median_ms": 3.9370380000000003,
+        "round_medians_ms": [
+          3.9370380000000003
+        ],
+        "rounds": 1,
+        "calls_per_round": 30,
+        "relative_to_off": 1.7481684814969898
+      }
+    },
+    "90": {
+      "off": {
+        "median_ms": 5.6319355,
+        "round_medians_ms": [
+          5.6319355
+        ],
+        "rounds": 1,
+        "calls_per_round": 30,
+        "relative_to_off": 1.0
+      },
+      "compact-group": {
+        "median_ms": 7.945819,
+        "round_medians_ms": [
+          7.945819
+        ],
+        "rounds": 1,
+        "calls_per_round": 30,
+        "relative_to_off": 1.410850497133712
+      }
+    }
+  }
+}

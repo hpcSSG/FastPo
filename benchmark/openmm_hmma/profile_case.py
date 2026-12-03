@@ -30,7 +30,7 @@ def main():
         raise RuntimeError('Wrong CUDA plugin')
     for _ in range(30): backend.force()
     pre=force_metrics(backend.force(),reference)
-    tolerance=1.e-6 if os.environ.get('FASTPO_FORCE_PREFILTER')=='compact' else 1.e-4
+    tolerance=1.e-6 if os.environ.get('FASTPO_FORCE_PREFILTER','').startswith('compact') else 1.e-4
     if tolerance==1.e-6:
         from .compact import validate_metrics
         validate_metrics(pre)
@@ -54,6 +54,7 @@ def main():
     if tolerance==1.e-6: validate_metrics(post)
     elif post['nrmse']>tolerance: raise RuntimeError('Post reference mismatch')
     item={'mode':os.environ.get('FASTPO_FORCE_PREFILTER','off'),'atoms':len(particles),
+          'settings':{k:v for k,v in os.environ.items() if k.startswith('FASTPO_')},
           'gpu_identity':subprocess.check_output(['nvidia-smi','--id='+a.gpu,'--query-gpu=uuid,name,driver_version','--format=csv,noheader'],text=True).strip(),
           'calls':a.calls,'pre':pre,'post':post,'plugin_sha256':hashlib.sha256(Path(library).read_bytes()).hexdigest(),
           'fixture_sha256':hashlib.sha256(Path(a.input).read_bytes()).hexdigest(),

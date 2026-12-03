@@ -59,7 +59,7 @@ def main():
     p.add_argument('--data-root',required=True);p.add_argument('--plugin',required=True)
     p.add_argument('--output',required=True);p.add_argument('--gpu',default='2')
     p.add_argument('--scales',nargs='+',type=int,default=[45,90]);p.add_argument('--calls',type=int,default=3)
-    p.add_argument('--modes',nargs='+',choices=['hmma','scalar','compact'],default=['hmma','scalar'])
+    p.add_argument('--modes',nargs='+',choices=['hmma','scalar','compact','compact-reduce','compact-group'],default=['hmma','scalar'])
     a=p.parse_args()
     if a.calls<2: raise ValueError('Require at least two repeated count calls')
     root=Path(a.output).resolve();root.mkdir(parents=True,exist_ok=True)
@@ -89,7 +89,7 @@ def main():
             comparisons=[]
             for _ in range(a.calls):
                 value=np.asarray(backend.force())
-                if mode=='compact':
+                if mode.startswith('compact'):
                     from .compact import validate_metrics
                     comparison=force_metrics(value,gold)
                     validate_metrics(comparison)
@@ -111,7 +111,7 @@ def main():
                   'timing':'diagnostic atomics, extra oracle work, and synchronization; no performance timing'}
             previous=next((r for r in records if r['scale']==scale),None)
             if previous:
-                keys=FIELDS if 'compact' not in (mode,previous['mode']) else (
+                keys=FIELDS if not any(m.startswith('compact') for m in (mode,previous['mode'])) else (
                     'ordinary_tiles','screened_tiles','valid_pairs_before','valid_pairs_after',
                     'exact_pairs_before','exact_pairs_after','fallback_tiles','false_negatives')
                 if any(previous['counts'][k]!=item['counts'][k] for k in keys) or previous['plugin_sha256']!=item['plugin_sha256']:

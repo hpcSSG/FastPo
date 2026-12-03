@@ -82,15 +82,15 @@
  
      map<string, string> defines;
      if (useCutoff)
-@@ -736,6 +792,32 @@
+@@ -736,6 +792,34 @@
      defines["LAST_EXCLUSION_TILE"] = context.intToString(endExclusionIndex);
      if ((localDataSize/4)%2 == 0 && !context.getUseDoublePrecision())
          defines["PARAMETER_SIZE_IS_EVEN"] = "1";
 +    const char* fastpoScreen=std::getenv("FASTPO_FORCE_PREFILTER");
 +    if(fastpoScreen != NULL && string(fastpoScreen)!="off") {
 +        string value(fastpoScreen);
-+        if(value!="scalar" && value!="hmma" && value!="compact")
-+            throw OpenMMException("FASTPO_FORCE_PREFILTER must be off, scalar, hmma, or compact");
++        if(value!="scalar" && value!="hmma" && value!="compact" && value!="compact-reduce" && value!="compact-group")
++            throw OpenMMException("FASTPO_FORCE_PREFILTER must be off, scalar, hmma, compact, compact-reduce, or compact-group");
 +        if(context.getUseDoublePrecision() || context.getComputeCapability()<8.0 ||
 +                !useCutoff || !usePeriodic || !useNeighborList)
 +            throw OpenMMException("Prefilter requires single/mixed precision, SM80+, periodic cutoff neighbor list");
@@ -102,7 +102,9 @@
 +        double bound=std::nextafter(std::nextafter(scale*radius,inf)+1.7359570264816284,inf);
 +        int K=(int)std::ceil(std::nextafter(bound*bound,inf))+4;
 +        defines["FASTPO_SCREEN_MODE"]=(value=="scalar"?"1":"2");
-+        if(value=="compact") defines["FASTPO_SCREEN_COMPACT"]="1";
++        if(value=="compact" || value=="compact-reduce" || value=="compact-group") defines["FASTPO_SCREEN_COMPACT"]="1";
++        if(value=="compact-reduce" || value=="compact-group") defines["FASTPO_COMPACT_REDUCE"]="1";
++        if(value=="compact-group") defines["FASTPO_COMPACT_GROUP_B"]="1";
 +        defines["FASTPO_SCREEN_SCALE"]=context.doubleToString(scale);
 +        defines["FASTPO_SCREEN_K"]=context.intToString(K);
 +    }
@@ -228,14 +230,18 @@
  #define WARPS_PER_GROUP (THREAD_BLOCK_SIZE/TILE_SIZE)
  
  //support for 64 bit shuffles
-@@ -284,6 +391,15 @@
+@@ -284,6 +391,19 @@
      // atomIndices can probably be shuffled as well
      // but it probably wouldn't make things any faster
      __shared__ int atomIndices[THREAD_BLOCK_SIZE];
 +#ifdef FASTPO_SCREEN_COMPACT
 +    __shared__ unsigned short fastpoPackedQueue[WARPS_PER_GROUP*1024];
 +#ifdef INCLUDE_FORCES
++#ifdef FASTPO_COMPACT_REDUCE
++    __shared__ real fastpoPackedForces[WARPS_PER_GROUP*96];
++#else
 +    __shared__ real fastpoPackedForces[WARPS_PER_GROUP*192];
++#endif
 +#endif
 +#endif
 +#if FASTPO_SCREEN_MODE == 2
@@ -244,7 +250,7 @@
      
      while (pos < end) {
          const bool hasExclusions = false;
-@@ -349,6 +465,9 @@
+@@ -349,6 +469,9 @@
                  shflPosq = make_real4(0, 0, 0, 0);
                  CLEAR_LOCAL_PARAMETERS
              }
@@ -254,7 +260,7 @@
  #ifdef USE_PERIODIC
              if (singlePeriodicCopy) {
                  // The box is small enough that we can just translate all the atoms into a single periodic
-@@ -356,8 +475,127 @@
+@@ -356,8 +479,194 @@
                  real4 blockCenterX = blockCenter[x];
                  APPLY_PERIODIC_TO_POS_WITH_CENTER(posq1, blockCenterX)
                  APPLY_PERIODIC_TO_POS_WITH_CENTER(shflPosq, blockCenterX)
@@ -280,10 +286,17 @@
 +                FASTPO_SAVE_PAIR_PARAMETERS
 +                unsigned short* fastpoQueue=fastpoPackedQueue+(threadIdx.x/32)*1024;
 +#ifdef INCLUDE_FORCES
-+                real* fastpoAcc=fastpoPackedForces+(threadIdx.x/32)*192;
++#ifdef FASTPO_COMPACT_REDUCE
++                const unsigned fastpoStride=96,fastpoBOffset=0;
++#else
++                const unsigned fastpoStride=192,fastpoBOffset=96;
++#endif
++                real* fastpoAcc=fastpoPackedForces+(threadIdx.x/32)*fastpoStride;
 +                for(int k=0;k<3;k++) {
++#ifndef FASTPO_COMPACT_REDUCE
 +                    fastpoAcc[3*tgx+k]=0;
-+                    fastpoAcc[96+3*tgx+k]=0;
++#endif
++                    fastpoAcc[fastpoBOffset+3*tgx+k]=0;
 +                }
 +#endif
 +                unsigned fastpoDegree=__popc(fastpoMask),fastpoPrefix=fastpoDegree;
@@ -313,6 +326,9 @@
 +                    unsigned atom1=x*TILE_SIZE+fastpoA;
 +                    unsigned atom2=__shfl_sync(0xffffffffu,atomIndices[threadIdx.x],fastpoB);
 +                    FASTPO_GATHER_PAIR_PARAMETERS
++#if defined(INCLUDE_FORCES) && defined(FASTPO_COMPACT_REDUCE)
++                    real3 fastpoContributionA=make_real3(0),fastpoContributionB=make_real3(0);
++#endif
 +                    if(fastpoSlot<fastpoTotal) {
 +                        real3 delta=make_real3(posq2.x-posq1.x,posq2.y-posq1.y,posq2.z-posq1.z);
 +                        real r2=delta.x*delta.x+delta.y*delta.y+delta.z*delta.z;
@@ -333,27 +349,84 @@
 +#ifdef INCLUDE_FORCES
 +#ifdef USE_SYMMETRIC
 +                        delta*=dEdR;
++#ifdef FASTPO_COMPACT_REDUCE
++                        fastpoContributionA=make_real3(-delta.x,-delta.y,-delta.z);
++                        fastpoContributionB=delta;
++#else
 +                        atomicAdd(&fastpoAcc[3*fastpoA],-delta.x);
 +                        atomicAdd(&fastpoAcc[3*fastpoA+1],-delta.y);
 +                        atomicAdd(&fastpoAcc[3*fastpoA+2],-delta.z);
-+                        atomicAdd(&fastpoAcc[96+3*fastpoB],delta.x);
-+                        atomicAdd(&fastpoAcc[96+3*fastpoB+1],delta.y);
-+                        atomicAdd(&fastpoAcc[96+3*fastpoB+2],delta.z);
++                        atomicAdd(&fastpoAcc[fastpoBOffset+3*fastpoB],delta.x);
++                        atomicAdd(&fastpoAcc[fastpoBOffset+3*fastpoB+1],delta.y);
++                        atomicAdd(&fastpoAcc[fastpoBOffset+3*fastpoB+2],delta.z);
++#endif
++#else
++#ifdef FASTPO_COMPACT_REDUCE
++                        fastpoContributionA=make_real3(-dEdR1.x,-dEdR1.y,-dEdR1.z);
++                        fastpoContributionB=dEdR2;
 +#else
 +                        atomicAdd(&fastpoAcc[3*fastpoA],-dEdR1.x);
 +                        atomicAdd(&fastpoAcc[3*fastpoA+1],-dEdR1.y);
 +                        atomicAdd(&fastpoAcc[3*fastpoA+2],-dEdR1.z);
-+                        atomicAdd(&fastpoAcc[96+3*fastpoB],dEdR2.x);
-+                        atomicAdd(&fastpoAcc[96+3*fastpoB+1],dEdR2.y);
-+                        atomicAdd(&fastpoAcc[96+3*fastpoB+2],dEdR2.z);
++                        atomicAdd(&fastpoAcc[fastpoBOffset+3*fastpoB],dEdR2.x);
++                        atomicAdd(&fastpoAcc[fastpoBOffset+3*fastpoB+1],dEdR2.y);
++                        atomicAdd(&fastpoAcc[fastpoBOffset+3*fastpoB+2],dEdR2.z);
++#endif
 +#endif
 +#endif
 +                    }
++#if defined(INCLUDE_FORCES) && defined(FASTPO_COMPACT_REDUCE)
++                    // Queue order groups A IDs. Reduce each contiguous segment before shared atomics.
++                    for(int distance=1;distance<32;distance*=2) {
++                        unsigned previousA=__shfl_up_sync(0xffffffffu,fastpoA,distance);
++                        real px=real_shfl(fastpoContributionA.x,(tgx-distance)&31);
++                        real py=real_shfl(fastpoContributionA.y,(tgx-distance)&31);
++                        real pz=real_shfl(fastpoContributionA.z,(tgx-distance)&31);
++                        if(tgx>=distance && previousA==fastpoA) {
++                            fastpoContributionA.x+=px;fastpoContributionA.y+=py;fastpoContributionA.z+=pz;
++                        }
++                    }
++                    // Original lane owns one A row. Gather its last segment sum and keep A in registers.
++                    unsigned fastpoLast=(fastpoPrefix<fastpoBase+32?fastpoPrefix:fastpoBase+32)-1-fastpoBase;
++                    real fastpoOwnerX=real_shfl(fastpoContributionA.x,fastpoLast&31);
++                    real fastpoOwnerY=real_shfl(fastpoContributionA.y,fastpoLast&31);
++                    real fastpoOwnerZ=real_shfl(fastpoContributionA.z,fastpoLast&31);
++                    if(fastpoDegree>0 && fastpoPrefix>fastpoBase && fastpoPrefix-fastpoDegree<fastpoBase+32) {
++                        force.x+=fastpoOwnerX;force.y+=fastpoOwnerY;force.z+=fastpoOwnerZ;
++                    }
++                    if(fastpoSlot<fastpoTotal) {
++#ifndef FASTPO_COMPACT_GROUP_B
++                        atomicAdd(&fastpoAcc[fastpoBOffset+3*fastpoB],fastpoContributionB.x);
++                        atomicAdd(&fastpoAcc[fastpoBOffset+3*fastpoB+1],fastpoContributionB.y);
++                        atomicAdd(&fastpoAcc[fastpoBOffset+3*fastpoB+2],fastpoContributionB.z);
++#endif
++                    }
++#ifdef FASTPO_COMPACT_GROUP_B
++                    // All members of each disjoint subgroup execute the same masked shuffles.
++                    unsigned fastpoGroup=__match_any_sync(0xffffffffu,fastpoSlot<fastpoTotal?fastpoB:32+tgx);
++                    unsigned fastpoRemaining=fastpoGroup;
++                    real3 fastpoGroupSum=make_real3(0);
++                    while(fastpoRemaining) {
++                        unsigned source=__ffs(fastpoRemaining)-1;
++                        fastpoGroupSum.x+=__shfl_sync(fastpoGroup,fastpoContributionB.x,source);
++                        fastpoGroupSum.y+=__shfl_sync(fastpoGroup,fastpoContributionB.y,source);
++                        fastpoGroupSum.z+=__shfl_sync(fastpoGroup,fastpoContributionB.z,source);
++                        fastpoRemaining &= fastpoRemaining-1;
++                    }
++                    if(fastpoSlot<fastpoTotal && tgx==(unsigned)(__ffs(fastpoGroup)-1)) {
++                        atomicAdd(&fastpoAcc[fastpoBOffset+3*fastpoB],fastpoGroupSum.x);
++                        atomicAdd(&fastpoAcc[fastpoBOffset+3*fastpoB+1],fastpoGroupSum.y);
++                        atomicAdd(&fastpoAcc[fastpoBOffset+3*fastpoB+2],fastpoGroupSum.z);
++                    }
++#endif
++#endif
 +                }
 +                __syncwarp();
 +#ifdef INCLUDE_FORCES
++#ifndef FASTPO_COMPACT_REDUCE
 +                force=make_real3(fastpoAcc[3*tgx],fastpoAcc[3*tgx+1],fastpoAcc[3*tgx+2]);
-+                shflForce=make_real3(fastpoAcc[96+3*tgx],fastpoAcc[96+3*tgx+1],fastpoAcc[96+3*tgx+2]);
++#endif
++                shflForce=make_real3(fastpoAcc[fastpoBOffset+3*tgx],fastpoAcc[fastpoBOffset+3*tgx+1],fastpoAcc[fastpoBOffset+3*tgx+2]);
 +#endif
 +#ifdef FASTPO_SCREEN_STATS
 +                if(tgx==0) atomicAdd(&fastpoCounters[10],(unsigned long long)fastpoActualSteps);
@@ -382,7 +455,7 @@
                      int atom2 = tbx+tj;
                      real4 posq2 = shflPosq; 
                      real3 delta = make_real3(posq2.x-posq1.x, posq2.y-posq1.y, posq2.z-posq1.z);
-@@ -397,9 +635,23 @@
+@@ -397,9 +706,23 @@
                      shflForce.z += dEdR2.z;
  #endif // end USE_SYMMETRIC
  #endif

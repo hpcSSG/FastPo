@@ -18,11 +18,13 @@ def compact_tasks(masks, valid_a=0xffffffff, valid_b=0xffffffff):
 
 def transform(cpp,cu,once):
     anchor='        if(value!="scalar" && value!="hmma")'
-    cpp=once(cpp,anchor,'        if(value!="scalar" && value!="hmma" && value!="compact")')
-    cpp=once(cpp,'FASTPO_FORCE_PREFILTER must be off, scalar, or hmma','FASTPO_FORCE_PREFILTER must be off, scalar, hmma, or compact')
+    cpp=once(cpp,anchor,'        if(value!="scalar" && value!="hmma" && value!="compact" && value!="compact-reduce" && value!="compact-group")')
+    cpp=once(cpp,'FASTPO_FORCE_PREFILTER must be off, scalar, or hmma','FASTPO_FORCE_PREFILTER must be off, scalar, hmma, compact, compact-reduce, or compact-group')
     anchor='        defines["FASTPO_SCREEN_MODE"]=(value=="hmma"?"2":"1");'
     cpp=once(cpp,anchor,'''        defines["FASTPO_SCREEN_MODE"]=(value=="scalar"?"1":"2");
-        if(value=="compact") defines["FASTPO_SCREEN_COMPACT"]="1";''')
+        if(value=="compact" || value=="compact-reduce" || value=="compact-group") defines["FASTPO_SCREEN_COMPACT"]="1";
+        if(value=="compact-reduce" || value=="compact-group") defines["FASTPO_COMPACT_REDUCE"]="1";
+        if(value=="compact-group") defines["FASTPO_COMPACT_GROUP_B"]="1";''')
     anchor='    replacements["LOAD_ATOM1_PARAMETERS"] = load1.str();'
     cpp=once(cpp,anchor,anchor+'''
     stringstream fastpoSave,fastpoGather;
@@ -45,7 +47,11 @@ def transform(cpp,cu,once):
 #ifdef FASTPO_SCREEN_COMPACT
     __shared__ unsigned short fastpoPackedQueue[WARPS_PER_GROUP*1024];
 #ifdef INCLUDE_FORCES
+#ifdef FASTPO_COMPACT_REDUCE
+    __shared__ real fastpoPackedForces[WARPS_PER_GROUP*96];
+#else
     __shared__ real fastpoPackedForces[WARPS_PER_GROUP*192];
+#endif
 #endif
 #endif''')
     begin=cu.index('                // Rotate row masks into loop-offset coordinates;')

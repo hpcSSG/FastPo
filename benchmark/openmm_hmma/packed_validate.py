@@ -16,12 +16,13 @@ def main():
     p.add_argument('--data-root',required=True);p.add_argument('--plugin',required=True)
     p.add_argument('--output',required=True);p.add_argument('--scales',type=int,nargs='+',default=[45,90])
     p.add_argument('--audit-only',action='store_true')
+    p.add_argument('--modes',nargs='+',choices=['off','hmma','compact','compact-reduce','compact-group'],default=['off','hmma','compact'])
     a=p.parse_args();root=Path(a.output);root.mkdir(parents=True,exist_ok=True)
     library=str(Path(a.plugin).resolve());sha=hashlib.sha256(Path(library).read_bytes()).hexdigest()
     records=[]
     for scale in a.scales:
         base=root/f'off-{scale}.json'
-        for mode in ('off','hmma','compact'):
+        for mode in a.modes:
             output=root/f'{mode}-{scale}.json'
             env={k:v for k,v in os.environ.items() if not k.startswith('FASTPO_')}
             env.update(OPENMM_PLUGIN_DIR=str(Path(a.plugin).absolute().parent),FASTPO_FORCE_PREFILTER=mode)

@@ -119,7 +119,7 @@ def main():
         patch += ''.join(difflib.unified_diff(old.splitlines(True), new.splitlines(True), fromfile='a/'+n, tofile='b/'+n))
         if a.apply:
             (root/n).write_text(new)
-    Path(a.output).write_text(patch)
+    Path(a.output).write_bytes(patch.encode('utf-8'))
 
 
 if __name__ == '__main__':

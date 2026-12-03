@@ -1,0 +1,222 @@
+[
+  {
+    "mode": "hmma",
+    "scale": 45,
+    "atoms": 1060110,
+    "gpu_identity": "GPU-af44a7bc-24c0-45be-df6e-03f4c445c78d, NVIDIA H100 80GB HBM3, 570.211.01",
+    "fixture_sha256": "ee7251a8e602f29918d3cb1a86f92cfa3e7b229df549f832118317b3794a538d",
+    "plugin_sha256": "40017ddc5a4297399cb1ee8402e2cadcca861fa12c2b0df7c5829bc553009074",
+    "calls": 3,
+    "identical_counts_on_repeats": true,
+    "force_checks": [
+      {
+        "exact_components": 3180330,
+        "components": 3180330,
+        "max_abs": 0.0
+      },
+      {
+        "exact_components": 3180330,
+        "components": 3180330,
+        "max_abs": 0.0
+      },
+      {
+        "exact_components": 3180330,
+        "components": 3180330,
+        "max_abs": 0.0
+      }
+    ],
+    "counts": {
+      "ordinary_tiles": 369898,
+      "screened_tiles": 369898,
+      "candidate_slots_before": 378775552,
+      "candidate_slots_after": 146744359,
+      "valid_pairs_before": 362761146,
+      "valid_pairs_after": 130834219,
+      "exact_pairs_before": 127679376,
+      "exact_pairs_after": 127679376,
+      "warp_steps_before": 11836736,
+      "predicted_steps_after": 11792711,
+      "actual_steps_after": 11792711,
+      "empty_tiles": 2,
+      "fallback_tiles": 29,
+      "false_negatives": 0,
+      "screened_ordinary_tile_fraction": 1.0,
+      "pair_reduction_fraction": 0.63933783856775,
+      "empty_step_fraction": 0.0037193530378645256,
+      "empty_tile_fraction": 5.406895955101136e-06,
+      "fallback_tile_fraction": 7.839999134896648e-05,
+      "active_lane_fraction_in_executed_steps": 0.3888640380273883,
+      "valid_active_lane_fraction_in_executed_steps": 0.3467030900485902
+    },
+    "scope": "ordinary neighbor tiles in singlePeriodicCopy branch; pair evaluations, not globally deduplicated physical pairs",
+    "timing": "diagnostic atomics, extra oracle work, and synchronization; no performance timing"
+  },
+  {
+    "mode": "compact-reduce",
+    "scale": 45,
+    "atoms": 1060110,
+    "gpu_identity": "GPU-af44a7bc-24c0-45be-df6e-03f4c445c78d, NVIDIA H100 80GB HBM3, 570.211.01",
+    "fixture_sha256": "ee7251a8e602f29918d3cb1a86f92cfa3e7b229df549f832118317b3794a538d",
+    "plugin_sha256": "40017ddc5a4297399cb1ee8402e2cadcca861fa12c2b0df7c5829bc553009074",
+    "calls": 3,
+    "identical_counts_on_repeats": true,
+    "force_checks": [
+      {
+        "nrmse": 1.0078424637200167e-07,
+        "max_abs": 0.0013296008110046387,
+        "max_scaled": 0.0003155903623284552,
+        "exact_components": 313,
+        "components": 3180330
+      },
+      {
+        "nrmse": 1.0078424637200167e-07,
+        "max_abs": 0.0013296008110046387,
+        "max_scaled": 0.0003155903623284552,
+        "exact_components": 313,
+        "components": 3180330
+      },
+      {
+        "nrmse": 1.0078424637200167e-07,
+        "max_abs": 0.0013296008110046387,
+        "max_scaled": 0.0003155903623284552,
+        "exact_components": 313,
+        "components": 3180330
+      }
+    ],
+    "counts": {
+      "ordinary_tiles": 369898,
+      "screened_tiles": 369898,
+      "candidate_slots_before": 378775552,
+      "candidate_slots_after": 130834219,
+      "valid_pairs_before": 362761146,
+      "valid_pairs_after": 130834219,
+      "exact_pairs_before": 127679376,
+      "exact_pairs_after": 127679376,
+      "warp_steps_before": 11836736,
+      "predicted_steps_after": 4267983,
+      "actual_steps_after": 4267983,
+      "empty_tiles": 54,
+      "fallback_tiles": 29,
+      "false_negatives": 0,
+      "screened_ordinary_tile_fraction": 1.0,
+      "pair_reduction_fraction": 0.63933783856775,
+      "empty_step_fraction": 0.6394290622009311,
+      "empty_tile_fraction": 0.00014598619078773066,
+      "fallback_tile_fraction": 7.839999134896648e-05,
+      "active_lane_fraction_in_executed_steps": 0.9579628934206158,
+      "valid_active_lane_fraction_in_executed_steps": 0.9579628934206158
+    },
+    "scope": "ordinary neighbor tiles in singlePeriodicCopy branch; pair evaluations, not globally deduplicated physical pairs",
+    "timing": "diagnostic atomics, extra oracle work, and synchronization; no performance timing"
+  },
+  {
+    "mode": "hmma",
+    "scale": 90,
+    "atoms": 2120220,
+    "gpu_identity": "GPU-af44a7bc-24c0-45be-df6e-03f4c445c78d, NVIDIA H100 80GB HBM3, 570.211.01",
+    "fixture_sha256": "0ce1be260b86f73bd677f7a943cc8389950d7e43d188fed833ac8b36c44df843",
+    "plugin_sha256": "40017ddc5a4297399cb1ee8402e2cadcca861fa12c2b0df7c5829bc553009074",
+    "calls": 3,
+    "identical_counts_on_repeats": true,
+    "force_checks": [
+      {
+        "exact_components": 6360660,
+        "components": 6360660,
+        "max_abs": 0.0
+      },
+      {
+        "exact_components": 6360660,
+        "components": 6360660,
+        "max_abs": 0.0
+      },
+      {
+        "exact_components": 6360660,
+        "components": 6360660,
+        "max_abs": 0.0
+      }
+    ],
+    "counts": {
+      "ordinary_tiles": 733255,
+      "screened_tiles": 733255,
+      "candidate_slots_before": 750853120,
+      "candidate_slots_after": 295438025,
+      "valid_pairs_before": 718956048,
+      "valid_pairs_after": 263660631,
+      "exact_pairs_before": 257350664,
+      "exact_pairs_after": 257350664,
+      "warp_steps_before": 23464160,
+      "predicted_steps_after": 23370415,
+      "actual_steps_after": 23370415,
+      "empty_tiles": 0,
+      "fallback_tiles": 45,
+      "false_negatives": 0,
+      "screened_ordinary_tile_fraction": 1.0,
+      "pair_reduction_fraction": 0.6332729493917548,
+      "empty_step_fraction": 0.003995242105406693,
+      "empty_tile_fraction": 0.0,
+      "fallback_tile_fraction": 6.137019181594398e-05,
+      "active_lane_fraction_in_executed_steps": 0.39504811023894953,
+      "valid_active_lane_fraction_in_executed_steps": 0.3525566284873418
+    },
+    "scope": "ordinary neighbor tiles in singlePeriodicCopy branch; pair evaluations, not globally deduplicated physical pairs",
+    "timing": "diagnostic atomics, extra oracle work, and synchronization; no performance timing"
+  },
+  {
+    "mode": "compact-reduce",
+    "scale": 90,
+    "atoms": 2120220,
+    "gpu_identity": "GPU-af44a7bc-24c0-45be-df6e-03f4c445c78d, NVIDIA H100 80GB HBM3, 570.211.01",
+    "fixture_sha256": "0ce1be260b86f73bd677f7a943cc8389950d7e43d188fed833ac8b36c44df843",
+    "plugin_sha256": "40017ddc5a4297399cb1ee8402e2cadcca861fa12c2b0df7c5829bc553009074",
+    "calls": 3,
+    "identical_counts_on_repeats": true,
+    "force_checks": [
+      {
+        "nrmse": 1.010260938517249e-07,
+        "max_abs": 0.001188710331916809,
+        "max_scaled": 0.0004138850814812489,
+        "exact_components": 591,
+        "components": 6360660
+      },
+      {
+        "nrmse": 1.010260938517249e-07,
+        "max_abs": 0.001188710331916809,
+        "max_scaled": 0.0004138850814812489,
+        "exact_components": 591,
+        "components": 6360660
+      },
+      {
+        "nrmse": 1.010260938517249e-07,
+        "max_abs": 0.001188710331916809,
+        "max_scaled": 0.0004138850814812489,
+        "exact_components": 591,
+        "components": 6360660
+      }
+    ],
+    "counts": {
+      "ordinary_tiles": 733255,
+      "screened_tiles": 733255,
+      "candidate_slots_before": 750853120,
+      "candidate_slots_after": 263660631,
+      "valid_pairs_before": 718956048,
+      "valid_pairs_after": 263660631,
+      "exact_pairs_before": 257350664,
+      "exact_pairs_after": 257350664,
+      "warp_steps_before": 23464160,
+      "predicted_steps_after": 8595719,
+      "actual_steps_after": 8595719,
+      "empty_tiles": 114,
+      "fallback_tiles": 45,
+      "false_negatives": 0,
+      "screened_ordinary_tile_fraction": 1.0,
+      "pair_reduction_fraction": 0.6332729493917548,
+      "empty_step_fraction": 0.6336660251208652,
+      "empty_tile_fraction": 0.0001554711526003914,
+      "fallback_tile_fraction": 6.137019181594398e-05,
+      "active_lane_fraction_in_executed_steps": 0.9585463087788235,
+      "valid_active_lane_fraction_in_executed_steps": 0.9585463087788235
+    },
+    "scope": "ordinary neighbor tiles in singlePeriodicCopy branch; pair evaluations, not globally deduplicated physical pairs",
+    "timing": "diagnostic atomics, extra oracle work, and synchronization; no performance timing"
+  }
+]

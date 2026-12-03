@@ -29,7 +29,9 @@ def main():
     p.add_argument('--plugin',required=True);p.add_argument('--gpu',default='2')
     p.add_argument('--nsys',default='/usr/local/cuda-12.8/bin/nsys')
     p.add_argument('--rounds',type=int,default=3);p.add_argument('--calls',type=int,default=30)
-    p.add_argument('--modes',nargs='+',choices=['off','hmma','scalar','compact'],default=['off','hmma','scalar'])
+    p.add_argument('--modes',nargs='+',choices=['off','hmma','scalar','compact','compact-reduce','compact-group'],default=['off','hmma','scalar'])
+    p.add_argument('--cache-config',choices=['default','l1','equal','shared'],default='default')
+    p.add_argument('--block-size',choices=['128','256','512'])
     p.add_argument('--scales',nargs='+',type=int,default=[45,90]);a=p.parse_args()
     root=Path(a.output);root.mkdir(parents=True,exist_ok=True)
     records=[]
@@ -47,6 +49,8 @@ def main():
                 stem=root/f'{mode}-{scale}-r{repeat}'
                 env={k:v for k,v in os.environ.items() if not k.startswith('FASTPO_')}
                 env.update(CUDA_VISIBLE_DEVICES=a.gpu,OPENMM_PLUGIN_DIR=str(Path(a.plugin).absolute().parent),FASTPO_FORCE_PREFILTER=mode)
+                if a.cache_config!='default': env['FASTPO_FORCE_CACHE_CONFIG']=a.cache_config
+                if a.block_size: env['FASTPO_FORCE_BLOCK_SIZE']=a.block_size
                 command=[a.nsys,'profile','--trace=cuda','--sample=none','--cpuctxsw=none',
                          '--capture-range=cudaProfilerApi','--capture-range-end=stop','--force-overwrite=true','-o',str(stem),
                          sys.executable,'-m','openmm_hmma.profile_case',str(Path(a.data_root)/f'dhfr-{scale}.bin'),
