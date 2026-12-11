@@ -46,8 +46,9 @@ def main():
                     str(here/'intercept.cpp'),'-o',str(hook),'-ldl'],check=True)
     sources=[here/x for x in ('kernel.cu','worker_stream.cuh','staging.cuh','pair_math.cuh','intercept.cpp','prepare.py','worker_build.py')]
     sources+=[here.parent/'cupo_repro/screen.cuh',here.parent/'cupo_counts/intercept.cpp']
+    sources+=sorted((here.parents[1]/'src/piece_force').glob('*.*'))
     metadata={'variants':records,'hook':str(hook),'hook_sha256':sha(hook),
-              'sources':{str(p.relative_to(here.parent)):sha(p) for p in sources},
+              'sources':{str(p.relative_to(here.parents[1])):sha(p) for p in sources},
               'nvcc':subprocess.check_output([str(Path(a.cuda)/'bin/nvcc'),'--version'],text=True),
               'vendor_device_instructions_included':False}
     (root/'build.json').write_text(json.dumps(metadata,indent=2)+'\n')
