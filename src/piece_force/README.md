@@ -1,5 +1,11 @@
 # FastPo piece_force
 
+For the XY-tilted TIP4P/Ice Prolate benchmark, use the
+[water-specific short-range solver](tip4p/README.md). It has its own
+workspace and a CPU-reference GPU regression test.
+
+## General CaEwald entry point
+
 Canonical CUDA implementation of the independent cuPo piece_list_force replacement.
 Default: stream1 (FASTPO_QUEUE_CURSOR=3); optional experimental variants remain off.
 
