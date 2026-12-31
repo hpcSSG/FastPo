@@ -15,6 +15,31 @@ The first two commands use synthetic water systems. The third also requires
 OpenMM and prepared input.pdb.gz files under 1aki, dhfr, bace and apoa1.
 Run the tests without FASTPO_TEST_GPU to skip CUDA tests.
 
+## Experimental Ewald short-range force
+
+`HalfPlan(model, xyz, box, moving=True, ewald="rational")` opts into a
+force-only rational correction. The default `ewald="legacy"` retains the
+v0.8 approximation. Other APIs and the OpenMM plugin retain their defaults.
+Only use the rational option for Ewald models with alpha between 0.1 and 16
+in inverse nm and (alpha times cutoff) squared at most 7. The generator
+rejects unsupported inputs, including the Prolate split.
+
+With u = (alpha r)^2, the scalar multiplying the displacement, before
+charges, is r^-3 minus alpha^3 times a smooth function of u. The function
+equals 4/(3 sqrt(pi)) times 1F1(3/2, 5/2, -u). A degree 4/5 rational
+approximation replaces the exponential screening path. JIT specialization
+folds powers of alpha into coefficients. Two independent FMA chains, a
+reciprocal and an FMA form the correction. Run jit/benchmark/fit_ewald.py
+to reproduce the offline fit. Relative screening error can increase near
+the cutoff because the final subtraction cancels significant digits.
+The FP32 replay changes accumulation only and retains the chosen formula.
+This option has not been validated for energy drift over long trajectories.
+
+Run jit/benchmark/profile_ewald.py with the same arguments as profile_layout.py.
+It holds geometry and layout fixed for each system and writes ewald.json
+and events.csv. Only the water-water GPU kernel changes. The probe in
+test_half.py compares the dimensionless screening factor with FP64.
+
 ## Optional v0.8 shared layouts
 
 For moving three-site Ewald water, try
@@ -248,3 +273,55 @@ python jit/benchmark/bench.py --data benchmark/data-prepared > cached.jsonl
 ```
 
 Omit --data for just the three synthetic periodic water lattices. Without FASTPO_TEST_GPU the five host tests run without CuPy.
+
+### v0.10 model-aware water dispatch
+
+```python
+from jit import AutoPlan, Water
+plan = AutoPlan(Water.preset("TIP4P/Ice"), xyz_nm, box_nm)
+print(plan.report["selected"])
+forces = plan.run()  # reused CuPy array in kJ/mol/nm
+```
+
+Use host coordinates in O,H,H[,M] order with shape (waters, sites, 3).
+The fixed box is [Lx,Ly,Lz] or [Lx,Ly,Lz,xy,0,0] in nm. Pass subsequent
+frames to plan.run(device_coords) as contiguous FP32 CuPy arrays. Rebuild
+after changing box, device, water count or model. Only intermolecular
+water forces before virtual-site redistribution are included.
+
+Construction tunes GPU binning, clearing and force kernels together after
+sampled FP64 validation. Setup, host checks and synchronization are outside
+the timed region. Three-site Ewald searches fused layouts and screening
+functions. Ice Prolate also tries independent M,H,H and oxygen-only LJ
+grids writing disjoint sites of the same output, cleared once. M-H must
+fit 0.09 nm for the split path. The fused Ice bound is 0.098 nm. Each grid
+allows up to 32,000 cells. Geometry and capacity violations raise errors.
+Guarded integer overflow during run triggers a full FP32 replay. AutoPlan
+tunes on construction without a persistent cache. With the repository root
+on PYTHONPATH, run FASTPO_TEST_GPU=1 python jit/benchmark/test_auto.py.
+
+### v0.11 HHM worker
+
+For TIP4P/Ice Prolate, AutoPlan also tries split_hhm. Each thread keeps
+target forces in FP32 registers across contacts until the target changes.
+For the source it reduces three site contributions before committing each
+reaction. Only flushes to shared storage convert to signed Q16.16. The
+worker rejects nonfinite and out-of-range conversions and checks the prior
+atomic value for signed overflow. A flagged frame is recomputed in FP32.
+Rounding each side independently changes the cancellation error compared
+with the pairwise integer worker. This is not a bitwise equivalent mode.
+
+The compact charge tile uses 128 rows per cell, 512 slots, 256 threads
+and packed 40-byte rows. Larger charge tiles and the v0.10 paths remain
+eligible. Inspect plan.report["selected"] and plan.report["replays"].
+Rebuild the plan if a moving frame exceeds cell or tile capacity.
+
+### v0.12 oxygen LJ tile
+
+AutoPlan now tests a TIP4P/Ice oxygen-only worker with 128 threads,
+96 source rows and 320 total slots alongside the previous 256-thread
+worker. Each target emits at most three 32-source masks. The queue
+stores 960 records and the binary search keeps its 1024-entry span.
+The compact guarded kernel uses 17,424 bytes of dynamic shared memory.
+Selection still requires sampled FP64 validation and timing of the full
+charge and LJ pipeline. A larger tile remains available at tuning time.

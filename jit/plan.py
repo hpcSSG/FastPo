@@ -30,7 +30,7 @@ class HalfPlan:
     run() returns a reused CuPy array and checks device status. Time the device
     pipeline separately with measure(). A change in box lengths needs a new plan.
     """
-    def __init__(self, model, xyz, box, *, moving=False, guarded=True, retune=False, cache=None, samples=64, global64=False, warp_ring=False, balanced=None, accumulation=None, shared_layout="standard"):
+    def __init__(self, model, xyz, box, *, moving=False, guarded=True, retune=False, cache=None, samples=64, global64=False, warp_ring=False, balanced=None, accumulation=None, shared_layout="standard", ewald="legacy"):
         import cupy as cp
         if samples<1:
             raise ValueError("samples must be positive")
@@ -58,7 +58,7 @@ class HalfPlan:
         layouts=(("standard","packed","queue_split","combined") if shared_layout=="auto"
                  else (shared_layout,))
         options=dict(fixed=not global64 and (not moving or self.guarded),
-                     guarded=self.guarded and not global64,global64=global64,warp_ring=warp_ring,balanced=balanced,accumulation=accumulation)
+                     guarded=self.guarded and not global64,global64=global64,warp_ring=warp_ring,balanced=balanced,ewald=ewald,accumulation=accumulation)
         n=len(x)
         rows=np.arange(n) if n<=max(512,samples) else np.sort(
             np.random.default_rng(2026).choice(n,samples,replace=False))
@@ -74,7 +74,7 @@ class HalfPlan:
         directory=Path(cache or Path.home()/'.cache'/'fastpo-jit')
         path=directory/('half-'+digest+'.json')
         self.report=dict(model=model.name,gpu=gpu,waters=n,dims=dims,checked=len(rows),
-                         moving=moving,guarded=self.guarded,global64=global64,warp_ring=warp_ring,balanced=balanced,accumulation=accumulation,shared_layout=shared_layout,replays=0,cache_hit=False,candidates=[],rejected=[])
+                         moving=moving,guarded=self.guarded,global64=global64,warp_ring=warp_ring,balanced=balanced,ewald=ewald,accumulation=accumulation,shared_layout=shared_layout,replays=0,cache_hit=False,candidates=[],rejected=[])
         cached=None
         if not retune and path.is_file():
             try:
@@ -106,7 +106,7 @@ class HalfPlan:
 
         def choose(config, layout, schedule, error):
             self._schedule=schedule
-            self._fallback=Schedule(model,self._x,L,config,fixed=False) if self.guarded else None
+            self._fallback=Schedule(model,self._x,L,config,fixed=False,ewald=ewald) if self.guarded else None
             self.report.update(selected=list(config),relative_l2=error,
                                shared_bytes=schedule.shared,shared_layout=layout)
 
@@ -135,7 +135,7 @@ class HalfPlan:
             # The initial coordinates themselves require replay. Tune a
             # floating-point plan, never benchmark an invalid integer pass.
             rejected=self.report['rejected']
-            self.__init__(model,xyz,box,moving=True,guarded=False,
+            self.__init__(model,xyz,box,moving=True,guarded=False,ewald=ewald,
                           retune=retune,cache=cache,samples=samples)
             self.report['initial_fixed_rejections']=rejected
             return

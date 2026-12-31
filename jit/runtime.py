@@ -44,13 +44,15 @@ def prepare(model, xyz, box):
     return x, offsets, neighbors, L, d.astype('f'), bool(2*screen < min(L))
 
 
-def reference(model, xyz, box, rows):
+def reference(model, xyz, box, rows, xy=0.):
     """Independent FP64 all-pairs calculation. No CSR or center screening."""
     x, L = xyz.astype(float), box.astype(float)
     q = np.array(model.charges)
     result = np.zeros((len(rows),model.sites,3))
     for k, i in enumerate(rows):
         delta = x[i,:,None,None,:]-x[None,:,:,:]
+        if xy:
+            delta[...,0] -= xy*np.rint(delta[...,1]/L[1])
         delta -= L*np.rint(delta/L)
         r2 = np.einsum('...i,...i->...',delta,delta)
         r2[:,i,:] = np.inf

@@ -100,6 +100,49 @@ class TestHalf(unittest.TestCase):
             with self.assertRaises(FloatingPointError):
                 plan.run(cp.asarray(np.concatenate([frame[:1],frame[:1],frame[2:]])))
 
+    def test_ewald_domain(self):
+        from dataclasses import replace
+        m,_,L=lattice("TIP3P",23)
+        src=compose(m,L,CONFIGS[0],ewald="rational")[0]
+        self.assertIn("rcp.approx.ftz.f32",src)
+        self.assertNotIn("ewald_screen(",src)
+        for other in (replace(m,alpha=3.),lattice("TIP4P/Ice",23)[0]):
+            with self.assertRaisesRegex(ValueError,"rational Ewald"):
+                compose(other,L,CONFIGS[0],ewald="rational")
+
+    @gpu
+    def test_ewald_accuracy(self):
+        import cupy as cp
+        from scipy.special import erfc
+        m,x,L=lattice("TIP3P",23)
+        src=compose(m,L,CONFIGS[0],ewald="rational")[0]
+        src+="""
+extern "C" __global__ void probe(const float* u,float* out,int n){
+    int i=blockIdx.x*blockDim.x+threadIdx.x;
+    if(i<n)out[i]=screened(u[i],rsqrtf(u[i]));
+}
+"""
+        kernel=cp.RawKernel(src,"probe",options=("--std=c++17",))
+        u=np.linspace(1e-6,7/m.alpha**2,1000000,dtype="f")
+        dst=cp.empty_like(cp.asarray(u))
+        kernel(((len(u)+255)//256,),(256,),(cp.asarray(u),dst,np.int32(len(u))))
+        r=np.sqrt(u.astype(float))
+        t=m.alpha*r
+        expected=erfc(t)+2*t/np.sqrt(np.pi)*np.exp(-t*t)
+        got=dst.get()*r**3
+        self.assertLess(np.max(abs(got-expected)),1e-6)
+        self.assertLess(np.max(abs(got/expected-1)),2.5e-4)
+        with tempfile.TemporaryDirectory() as cache:
+            frame=x[:193].astype("f")
+            plan=HalfPlan(m,frame,L,moving=True,ewald="rational",cache=cache)
+            rows=np.arange(len(frame))
+            validate(plan.run().get(),reference(m,frame,L,rows),rows)
+            close=frame.copy()
+            close[1]=(close[0]+[.16,0,0])%L
+            validate(plan.run(cp.asarray(close)).get(),reference(m,close,L,rows),rows)
+            self.assertEqual(plan.report["replays"],1)
+            self.assertFalse(HalfPlan(m,frame,L,moving=True,cache=cache).report["cache_hit"])
+
     def test_shared_lengths(self):
         m,x,L=lattice("TIP3P",23)
         for layout,size in dict(standard=60176,packed=51976,striped=64208,
