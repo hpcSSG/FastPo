@@ -1,0 +1,159 @@
+import os
+import unittest
+import tempfile
+import numpy as np
+from bench import lattice
+from jit import HalfPlan
+from jit.half import compose,CONFIGS,geometry
+from jit.runtime import reference,validate
+
+gpu = unittest.skipUnless(os.environ.get('FASTPO_TEST_GPU')=='1','requires Ampere or later')
+
+
+class TestHalf(unittest.TestCase):
+    def test_composition(self):
+        for name in ['TIP3P','SPC/E','TIP4P/Ice']:
+            model,x,L=lattice(name,23)
+            src,size,stride,dims=compose(model,L,CONFIGS[0])
+            for op in ['mma.sync.aligned','binRow(','publish(','consume(','contacts<false>']:
+                self.assertIn(op,src)
+            self.assertEqual(src.count('Vector v=increment'),10 if model.sites==4 else 9)
+            self.assertEqual(stride,64 if model.sites==4 else 48)
+            self.assertLess(size,100000)
+            self.assertEqual(dims,geometry(model,L)[2])
+            with self.assertRaises(ValueError):
+                geometry(model,[3.,3.,3.])
+
+    @gpu
+    def test_rigid_and_moving(self):
+        import cupy as cp
+        for name in ['TIP3P','SPC/E','TIP4P/Ice']:
+            m,xyz,L=lattice(name,23)
+            # Include a partial warp, wrapped hydrogens and all three seams.
+            idx=np.r_[0:60,23*22:23*22+35,len(xyz)-36:len(xyz)]
+            x=np.ascontiguousarray(xyz[idx],dtype='f')
+            L=L.astype('f')
+            with tempfile.TemporaryDirectory() as directory:
+                plan=HalfPlan(m,x,L,cache=directory)
+                self.assertEqual(len(plan.report['candidates']),len(CONFIGS))
+                self.assertEqual(plan.report['checked'],len(x))
+                self.assertTrue(HalfPlan(m,x,L,cache=directory).report['cache_hit'])
+                with self.assertRaises(ValueError):
+                    plan.run(cp.asarray(x))
+                moving=HalfPlan(m,x,L,cache=directory,moving=True)
+                for step in range(2):
+                    x[:,0:]+=np.random.default_rng(step).uniform(-.008,.008,(len(x),1,3))
+                    x%=L
+                    force=moving.run(cp.asarray(x)).get()
+                    rows=np.arange(len(x))
+                    validate(force,reference(m,x,L,rows),rows)
+                x[0,1,0]+=.5
+                with self.assertRaisesRegex(ValueError,'guard 1'):
+                    moving.run(cp.asarray(x))
+
+    @gpu
+    def test_overflow_replay_and_recovery(self):
+        import cupy as cp
+        model,x,box=lattice("TIP3P",23)
+        box=box.astype('f')
+        x=x[:2].astype('f')
+        with tempfile.TemporaryDirectory() as cache:
+            plan=HalfPlan(model,x,box,moving=True,cache=cache)
+            self.assertTrue(plan.guarded)
+            close=x.copy()
+            close[1]=(close[0]+[.16,0,0])%box
+            for frame in (x,close,x):
+                got=plan.run(cp.asarray(frame)).get()
+                validate(got,reference(model,frame,box,[0,1]),[0,1])
+            self.assertEqual(plan.report["replays"],1)
+            fp=HalfPlan(model,close,box,moving=True,cache=cache)
+            self.assertFalse(fp.guarded)
+            validate(fp.run().get(),reference(model,close,box,[0,1]),[0,1])
+            bad=cp.asarray(np.repeat(x[:1],2,axis=0))
+            with self.assertRaises(FloatingPointError):
+                plan.run(bad)
+
+    @gpu
+    def test_balanced(self):
+        import cupy as cp
+        from jit.half import Schedule
+        m,x,L=lattice("TIP3P",23)
+        L=L.astype("f")
+        # Include the empty queue, partial warps, dense groups and seams.
+        for n in (1,33,517):
+            frame=np.ascontiguousarray(x[:n],dtype="f")
+            rows=np.arange(n)
+            expected=reference(m,frame,L,rows)
+            d=cp.asarray(frame)
+            for cfg in CONFIGS:
+                s=Schedule(m,d,L,cfg,guarded=True,balanced=True)
+                s.launch(d)
+                s.check()
+                validate(s.output.get(),expected,rows)
+        with tempfile.TemporaryDirectory() as cache:
+            plan=HalfPlan(m,frame,L,moving=True,cache=cache,balanced=True)
+            close=frame.copy()
+            close[1]=(close[0]+[.16,0,0])%L
+            for f in (close,frame):
+                validate(plan.run(cp.asarray(f)).get(),reference(m,f,L,rows),rows)
+            self.assertEqual(plan.report['replays'],1)
+            with self.assertRaises(FloatingPointError):
+                plan.run(cp.asarray(np.concatenate([frame[:1],frame[:1],frame[2:]])))
+
+    @gpu
+    def test_global64(self):
+        import cupy as cp
+        model,x,L=lattice("TIP3P",23)
+        x=x[:2].astype('f')
+        L=L.astype('f')
+        with tempfile.TemporaryDirectory() as cache:
+            plan=HalfPlan(model,x,L,moving=True,global64=True,cache=cache)
+            self.assertTrue(plan.report['global64'])
+            self.assertEqual(plan._schedule.buffer.dtype,cp.int64)
+            for distance,replays in [(.16,0),(.06,1),(.30,1)]:
+                frame=x.copy()
+                frame[1]=(frame[0]+[distance,0,0])%L
+                got=plan.run(cp.asarray(frame)).get()
+                validate(got,reference(model,frame,L,[0,1]),[0,1])
+                self.assertEqual(plan.report['replays'],replays)
+                if distance!=.06:
+                    np.testing.assert_array_equal(got,plan._schedule.buffer.get().astype('f')*2.**-32)
+            with self.assertRaises(FloatingPointError):
+                plan.run(cp.asarray(np.repeat(x[:1],2,axis=0)))
+
+    @gpu
+    def test_ring(self):
+        import cupy as cp
+        from jit.half import Schedule
+        for name in ('TIP3P','SPC/E','TIP4P/Ice'):
+            m,xyz,L=lattice(name,23)
+            L=L.astype('f')
+            # Dense center and three periodic seams, including partial tiles.
+            centers=np.indices((23,)*3).reshape(3,-1).T
+            x=xyz[np.all((centers<5)|(centers>=21),axis=1)].astype('f')[:-2]
+            rows=np.arange(len(x))
+            ref=reference(m,x,L,rows)
+            device=cp.asarray(x)
+            for config in [CONFIGS[0],CONFIGS[-1]]:
+                s=Schedule(m,device,L,config,fixed=False,global64=True,warp_ring=True)
+                s.launch(device)
+                s.check()
+                validate(s.output.get(),ref,rows)
+
+    @gpu
+    def test_cell_overflow(self):
+        import cupy as cp
+        from jit.half import Schedule
+        m,x,L=lattice('TIP3P',23)
+        a=cp.asarray(np.repeat(x[:1],161,axis=0),dtype='f')
+        for config in [CONFIGS[0],CONFIGS[-1]]:
+            s=Schedule(m,a,L.astype('f'),config)
+            s.build(a)
+            with self.assertRaisesRegex(ValueError,'guard 2'):
+                s.check()
+            cells=s.cells.get()
+            self.assertTrue(np.all(cells[:,1]-cells[:,0]<=config[0]))
+
+
+if __name__=='__main__':
+    unittest.main()
