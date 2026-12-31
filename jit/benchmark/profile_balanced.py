@@ -19,7 +19,7 @@ def main():
     for tag in ('1aki','dhfr','bace','apoa1'):
         m,x,L,ref=inputs(tag,args)
         for balanced in (False,True):
-            p=HalfPlan(m,x,L,moving=True,global64=False,balanced=balanced,retune=True)
+            p=HalfPlan(m,x,L,moving=True,global64=False,balanced=balanced,accumulation="legacy",retune=True)
             f=p.run().get()
             err=float(np.linalg.norm(f-ref)/np.linalg.norm(ref))
             if not err<1e-4 or p.report['replays'] or not p.guarded or p.report['balanced']!=balanced:

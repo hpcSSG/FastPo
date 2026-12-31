@@ -1,5 +1,6 @@
 """v0.2 GPU neighbor construction, native half-shell kernels and schedule search."""
 import hashlib
+from itertools import product
 import json
 import os
 from pathlib import Path
@@ -29,7 +30,7 @@ class HalfPlan:
     run() returns a reused CuPy array and checks device status. Time the device
     pipeline separately with measure(). A change in box lengths needs a new plan.
     """
-    def __init__(self, model, xyz, box, *, moving=False, guarded=True, retune=False, cache=None, samples=64, global64=False, warp_ring=False, balanced=None):
+    def __init__(self, model, xyz, box, *, moving=False, guarded=True, retune=False, cache=None, samples=64, global64=False, warp_ring=False, balanced=None, accumulation=None, shared_layout="standard"):
         import cupy as cp
         if samples<1:
             raise ValueError("samples must be positive")
@@ -52,8 +53,12 @@ class HalfPlan:
         self.guarded=bool(global64 or (moving and guarded))
         if balanced is None:
             balanced=bool(moving and self.guarded and not global64 and model.sites==3 and model.alpha)
+        if accumulation is None:
+            accumulation="compact" if balanced and model.sites==3 and model.alpha else "legacy"
+        layouts=(("standard","packed","queue_split","combined") if shared_layout=="auto"
+                 else (shared_layout,))
         options=dict(fixed=not global64 and (not moving or self.guarded),
-                     guarded=self.guarded and not global64,global64=global64,warp_ring=warp_ring,balanced=balanced)
+                     guarded=self.guarded and not global64,global64=global64,warp_ring=warp_ring,balanced=balanced,accumulation=accumulation)
         n=len(x)
         rows=np.arange(n) if n<=max(512,samples) else np.sort(
             np.random.default_rng(2026).choice(n,samples,replace=False))
@@ -62,24 +67,27 @@ class HalfPlan:
         gpu=props['name'].decode()
         fingerprint=[gpu,props['major'],props['minor'],cp.__version__,
                      cp.cuda.runtime.driverGetVersion(),cp.cuda.nvrtc.getVersion(),
-                     n,L.tolist(),CONFIGS,moving,self.guarded,compose(model,L,CONFIGS[0],**options)[0]]
+                     n,L.tolist(),CONFIGS,moving,self.guarded,layouts,
+                     [compose(model,L,CONFIGS[0],shared_layout=layout,**options)[0]
+                      for layout in layouts]]
         digest=hashlib.sha256(json.dumps(fingerprint).encode()).hexdigest()
         directory=Path(cache or Path.home()/'.cache'/'fastpo-jit')
         path=directory/('half-'+digest+'.json')
         self.report=dict(model=model.name,gpu=gpu,waters=n,dims=dims,checked=len(rows),
-                         moving=moving,guarded=self.guarded,global64=global64,warp_ring=warp_ring,balanced=balanced,replays=0,cache_hit=False,candidates=[],rejected=[])
+                         moving=moving,guarded=self.guarded,global64=global64,warp_ring=warp_ring,balanced=balanced,accumulation=accumulation,shared_layout=shared_layout,replays=0,cache_hit=False,candidates=[],rejected=[])
         cached=None
         if not retune and path.is_file():
             try:
                 value=json.loads(path.read_text())
-                cached=next((c for c in CONFIGS if list(c)==value),None)
+                cached=next(((c,l) for c,l in product(CONFIGS,layouts)
+                             if [list(c),l]==value),None)
             except (OSError,ValueError):
                 pass
         # The native fast fixed-point accumulation has finite dynamic range.
         # Check every site against FP32 before allowing reuse on frozen coordinates.
         # Moving plans check each evaluation and can replay it in FP32.
         fp_reference=None
-        def verify(config):
+        def verify(config,layout):
             nonlocal fp_reference
             if not moving and fp_reference is None:
                 guard=Schedule(model,self._x,L,(160,768,256),fixed=False)
@@ -87,7 +95,7 @@ class HalfPlan:
                 guard.check()
                 fp_reference=guard.output.get()
                 validate(fp_reference,expected,rows)
-            schedule=Schedule(model,self._x,L,config,**options)
+            schedule=Schedule(model,self._x,L,config,shared_layout=layout,**options)
             schedule.launch(self._x)
             schedule.check()
             result=schedule.output.get()
@@ -96,33 +104,33 @@ class HalfPlan:
                 raise ValueError("fixed-point verification failed")
             return schedule,error
 
-        def choose(config, schedule, error):
+        def choose(config, layout, schedule, error):
             self._schedule=schedule
             self._fallback=Schedule(model,self._x,L,config,fixed=False) if self.guarded else None
             self.report.update(selected=list(config),relative_l2=error,
-                               shared_bytes=schedule.shared)
+                               shared_bytes=schedule.shared,shared_layout=layout)
 
         if cached:
             try:
-                choose(cached,*verify(cached))
+                choose(*cached,*verify(*cached))
             except ValueError:
                 pass
             else:
                 self.report['cache_hit']=True
                 return
         valid=[]
-        for config in CONFIGS:
-            if compose(model,L,config,**options)[1]+512>props['sharedMemPerBlockOptin']:
-                self.report['rejected'].append([config,'insufficient shared memory'])
+        for config,layout in product(CONFIGS,layouts):
+            if compose(model,L,config,shared_layout=layout,**options)[1]+512>props['sharedMemPerBlockOptin']:
+                self.report['rejected'].append([(config,layout),'insufficient shared memory'])
                 continue
             try:
-                schedule,error=verify(config)
+                schedule,error=verify(config,layout)
             except ValueError as exc:
-                self.report['rejected'].append([config,str(exc)])
+                self.report['rejected'].append([(config,layout),str(exc)])
                 continue
             times=[_time(lambda:schedule.launch(self._x)) for _ in range(5)]
             schedule.check()
-            valid.append(dict(config=list(config),pipeline_us=median(times),relative_l2=error))
+            valid.append(dict(config=list(config),layout=layout,pipeline_us=median(times),relative_l2=error))
         if moving and self.guarded and not valid and any('guard 8:' in reason for _,reason in self.report['rejected']):
             # The initial coordinates themselves require replay. Tune a
             # floating-point plan, never benchmark an invalid integer pass.
@@ -136,10 +144,11 @@ class HalfPlan:
         valid.sort(key=lambda c:c['pipeline_us'])
         self.report['candidates']=valid
         config=tuple(valid[0]['config'])
-        choose(config,*verify(config))
+        layout=valid[0]['layout']
+        choose(config,layout,*verify(config,layout))
         directory.mkdir(parents=True,exist_ok=True)
         with tempfile.NamedTemporaryFile(mode='w',dir=directory,delete=False) as f:
-            json.dump(config,f)
+            json.dump([config,layout],f)
         os.replace(f.name,path)
 
     def _device(self):

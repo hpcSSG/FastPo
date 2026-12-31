@@ -118,7 +118,7 @@ __device__ inline void publish(Layout& l,Scratch& s,int a) {
     unsigned tx=0,tz=0;
     float bias=0;
     if(valid){
-        float4 p=s.xyz[a].m;
+        auto p=s.xyz[a].m;
         int x=quantize(p.x,l.dx,l.scale),y=quantize(p.y,l.dy,l.scale),z=quantize(p.z,l.dz,l.scale);
         tx=packHalf(float(x),float(y));tz=packHalf(float(z),2048.f);
         bias=float(-((x*x+y*y+z*z)>>1)-1);
@@ -163,7 +163,7 @@ __device__ inline void publish(Layout& l,Scratch& s,int a) {
     unsigned index=start>>18,pairs=start&262143;
     #pragma unroll
     for(int j=0;j<cap/32;j++)if(masks[j]){
-        if(index<entries)s.masks[index]={(pairs<<14)|(j<<10)|a,masks[j]};
+        if(index<maskSlots)s.masks[index]={(pairs<<14)|(j<<10)|a,masks[j]};
         ++index;pairs+=__popc(masks[j]);
     }
 #endif

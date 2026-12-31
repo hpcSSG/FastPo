@@ -40,10 +40,21 @@ def site_math(model):
 #else
                 float scale=r2<{literal(model.cutoff**2)} ? ({'+'.join(terms)}) : 0.f;
 #endif
+#if COMPACT_GUARD
+                // Reuse the scaled components for both conversion and range checking.
+                // Positive IEEE magnitudes sort as unsigned integers, including NaN/Inf.
+                scale*=65536.f;
+                float sx=scale*x,sy=scale*y,sz=scale*z;
+                Vector v=make_uint3(__float2int_rn(sx),__float2int_rn(sy),__float2int_rn(sz));
+                bad=max(bad,max(__float_as_uint(fabsf(sx)),
+                                max(__float_as_uint(fabsf(sy)),__float_as_uint(fabsf(sz)))));
+#else
                 Vector v=increment(scale,x,y,z);
+#endif
 #if GUARDED
                 // Reject out-of-range conversion, nonfinite values and INT_MIN
                 // (its negation cannot be represented). Check before both sums.
+#if !COMPACT_GUARD
 #if FASTPO_BALANCED
                 // Unsigned ordering of absolute FP32 bits also rejects NaN and Inf.
                 constexpr unsigned limit=0x47000000u; // 2^31 / 2^16
@@ -53,6 +64,7 @@ def site_math(model):
 #else
                 float limit=2147483648.f/65536.f;
                 bad |= !(fabsf(scale*x)<limit && fabsf(scale*y)<limit && fabsf(scale*z)<limit);
+#endif
 #endif
                 bits |= overflowBits(acc.f[{i}],v) |
                         overflowBits(neg,make_uint3(0u-v.x,0u-v.y,0u-v.z));
@@ -71,12 +83,24 @@ def site_math(model):
         reaction.f[{k}].y+=neg.y;
         reaction.f[{k}].z+=neg.z;
 #else
-        add(s,j,{k},neg);
+#if COMPACT_GUARD
+#if SKIP_ZERO
+        if(neg.x|neg.y|neg.z)
+#endif
+            bits|=add(s,sourceSlot(j),{k},neg);
+#else
+        add(s,sourceSlot(j),{k},neg);
+#endif
 #endif
     }}""")
     return 'unsigned bits=0,bad=0;\n'+''.join(groups)+'''
 #if GUARDED
+#if COMPACT_GUARD
+    // 0x4f000000 is 2^31. Reject both endpoints before accepting the result.
+    if(bad>=0x4f000000u || (bits>>31))atomicOr(&s.overflow,8u);
+#else
     if(bad || (bits>>31))atomicOr(&s.overflow,8u);
+#endif
 #endif
 '''
 
@@ -90,7 +114,15 @@ def geometry(model, lengths):
     return bound, radius, dims
 
 
-def compose(model, lengths, config, fixed=True, guarded=False, global64=False, warp_ring=False, balanced=False):
+def compose(model, lengths, config, fixed=True, guarded=False, global64=False, warp_ring=False, balanced=False, accumulation="legacy", shared_layout="standard"):
+    if shared_layout not in ("standard","packed","striped","queue_split","combined"):
+        raise ValueError("unknown shared layout")
+    if shared_layout!="standard" and (model.sites!=3 or not balanced or not guarded):
+        raise ValueError("optimized layouts require guarded balanced three-site water")
+    if accumulation not in ("legacy","compact","skip_zero"):
+        raise ValueError("unknown accumulation policy")
+    if accumulation!="legacy" and not (balanced and guarded):
+        raise ValueError("compact accumulation requires the balanced guarded worker")
     if balanced and (not guarded or warp_ring):
         raise ValueError("balanced worker requires guarded INT32")
     if warp_ring and fixed:
@@ -105,10 +137,25 @@ def compose(model, lengths, config, fixed=True, guarded=False, global64=False, w
     bound,radius,dims = geometry(model,lengths)
     entries = 1 << ((cap//32*total)-1).bit_length()
     stride = 16*math.ceil((16+12*(model.sites-1))/16)
-    size = total*(stride+12*model.sites)+8*(cap+entries)+(16 if guarded else 0)
+    packed=shared_layout in ("packed","combined")
+    split=shared_layout in ("striped","queue_split","combined")
+    # One record per target per 32-source group. Only the search span
+    # needs power-of-two rounding. The packed row has 10 FP32 fields.
+    slots=total*(cap//32) if packed or shared_layout=="queue_split" else entries
+    if packed:
+        stride=40
+    extra=cap+16 if split else 0
+    size=total*stride+12*model.sites*(total+extra)+8*(cap+slots)
+    if guarded:
+        size+=8 if packed else 16
     if warp_ring:
         size+=16*math.ceil((cap//32)/4)
     constants = f"""
+#define PACK_ROWS {int(packed)}
+#define SPLIT_FORCES {int(split)}
+constexpr int maskSlots={slots},extraSlots={extra};
+#define COMPACT_GUARD {int(accumulation!="legacy")}
+#define SKIP_ZERO {int(accumulation=="skip_zero")}
 #define FASTPO_BALANCED {int(balanced)}
 #define FASTPO_WARP_RING {int(warp_ring)}
 #define GLOBAL64 {int(global64)}
@@ -138,9 +185,9 @@ __device__ __forceinline__ float screened(float r2,float inv){{
 
 class Schedule:
     """All buffers are owned by the plan. No per-frame host neighbor data."""
-    def __init__(self, model, x, lengths, config, fixed=True, guarded=False, global64=False, warp_ring=False, balanced=False):
+    def __init__(self, model, x, lengths, config, fixed=True, guarded=False, global64=False, warp_ring=False, balanced=False, accumulation="legacy", shared_layout="standard"):
         import cupy as cp
-        source,size,stride,dims = compose(model,lengths,config,fixed,guarded,global64,warp_ring,balanced)
+        source,size,stride,dims = compose(model,lengths,config,fixed,guarded,global64,warp_ring,balanced,accumulation,shared_layout)
         module = cp.RawModule(code=source,backend='nvrtc',options=('--std=c++17',))
         self.reset,self.bin,self.force = [module.get_function(name)
                                         for name in ('reset_cells','bin_water','water_force')]

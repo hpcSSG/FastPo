@@ -2,7 +2,7 @@
 // Included within the caller's water namespace.
 __device__ inline void consume(Scratch& s,unsigned packed) {
     unsigned pairs=packed&262143,records=packed>>18;
-    if(records>entries)asm volatile("trap;");
+    if(records>maskSlots)asm volatile("trap;");
 #if defined(FASTPO_BALANCED) && FASTPO_BALANCED
     // Assign each lane one contiguous interval. Pack the extra iterations
     // into consecutive warps so only one warp can have a partial tail.

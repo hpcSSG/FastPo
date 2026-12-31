@@ -100,6 +100,80 @@ class TestHalf(unittest.TestCase):
             with self.assertRaises(FloatingPointError):
                 plan.run(cp.asarray(np.concatenate([frame[:1],frame[:1],frame[2:]])))
 
+    def test_shared_lengths(self):
+        m,x,L=lattice("TIP3P",23)
+        for layout,size in dict(standard=60176,packed=51976,striped=64208,
+                                queue_split=60112,combined=56008).items():
+            _,shared,stride,_=compose(m,L,CONFIGS[0],guarded=True,balanced=True,
+                                      shared_layout=layout)
+            self.assertEqual(shared,size)
+            self.assertEqual(stride,40 if layout in ("packed","combined") else 48)
+        with self.assertRaises(ValueError):
+            compose(m,L,CONFIGS[0],shared_layout="combined")
+
+    @gpu
+    def test_shared_layouts(self):
+        import cupy as cp
+        from jit.half import Schedule
+        m,x,L=lattice("TIP3P",23)
+        L=L.astype("f")
+        idx=np.indices((23,)*3).reshape(3,-1).T
+        frame=x[np.all((idx<5)|(idx>=21),axis=1)].astype("f")[:-2]
+        rows=np.arange(len(frame))
+        expected=reference(m,frame,L,rows)
+        d=cp.asarray(frame)
+        for layout in ("packed","striped","queue_split","combined"):
+            for cfg in (CONFIGS[0],CONFIGS[-1]):
+                s=Schedule(m,d,L,cfg,guarded=True,balanced=True,
+                           accumulation="compact",shared_layout=layout)
+                s.launch(d)
+                s.check()
+                validate(s.output.get(),expected,rows)
+        with tempfile.TemporaryDirectory() as cache:
+            plan=HalfPlan(m,frame,L,moving=True,shared_layout="combined",cache=cache)
+            close=frame.copy()
+            close[1]=(close[0]+[.16,0,0])%L
+            for f in (close,frame):
+                validate(plan.run(cp.asarray(f)).get(),reference(m,f,L,rows),rows)
+            self.assertEqual(plan.report["replays"],1)
+
+    @gpu
+    def test_layout_search_cache(self):
+        m,x,L=lattice("TIP3P",23)
+        with tempfile.TemporaryDirectory() as cache:
+            args=dict(cache=cache,moving=True,shared_layout="auto")
+            first=HalfPlan(m,x[:191],L,**args)
+            second=HalfPlan(m,x[:191],L,**args)
+            self.assertTrue(second.report["cache_hit"])
+            self.assertEqual(first.report["shared_layout"],second.report["shared_layout"])
+            self.assertIn("combined",{d["layout"] for d in first.report["candidates"]})
+            np.testing.assert_allclose(first.run().get(),second.run().get(),rtol=5e-4,atol=.02)
+
+    @gpu
+    def test_compact_accumulation(self):
+        import cupy as cp
+        model,x,box=lattice("TIP3P",23)
+        box=box.astype("f")
+        x=x[:193].astype("f")
+        rows=np.arange(len(x))
+        with tempfile.TemporaryDirectory() as cache:
+            for policy in ("legacy","compact","skip_zero"):
+                plan=HalfPlan(model,x,box,moving=True,accumulation=policy,cache=cache)
+                self.assertFalse(plan.report["cache_hit"])
+                self.assertEqual(plan.report["accumulation"],policy)
+                close=x.copy()
+                close[1]=(close[0]+[.16,0,0])%box
+                for frame in (x,close,x):
+                    got=plan.run(cp.asarray(frame)).get()
+                    validate(got,reference(model,frame,box,rows),rows)
+                self.assertEqual(plan.report["replays"],1)
+                close[1]=close[0]
+                with self.assertRaises(FloatingPointError):
+                    plan.run(cp.asarray(close))
+            auto=HalfPlan(model,x,box,moving=True,cache=cache)
+            self.assertTrue(auto.report["cache_hit"])
+            self.assertEqual(auto.report["accumulation"],"compact")
+
     @gpu
     def test_global64(self):
         import cupy as cp

@@ -1,4 +1,4 @@
-# FastPo JIT v0.6
+# FastPo JIT
 
 This directory contains the standalone CUDA water-force package, native headers,
 optional OpenMM adapter, benchmarks and tests. Run the examples from the FastPo
@@ -15,7 +15,65 @@ The first two commands use synthetic water systems. The third also requires
 OpenMM and prepared input.pdb.gz files under 1aki, dhfr, bace and apoa1.
 Run the tests without FASTPO_TEST_GPU to skip CUDA tests.
 
-## H100 results
+## Optional v0.8 shared layouts
+
+For moving three-site Ewald water, try
+`HalfPlan(model, xyz, box, moving=True, shared_layout="auto")`.
+The search tunes the layout and launch geometry together, using the full
+device pipeline. Read `plan.report["shared_layout"]` and
+`plan.report["shared_bytes"]` for the selected layout and dynamic shared
+memory per block. The first search compiles more variants than the default.
+The cached layout is revalidated on the next initialization.
+
+| Layout | Row bytes | Mask capacity | Source force buffers |
+|---|---:|---|---:|
+| standard (default) | 48 | power of two | 1 |
+| striped (diagnostic only) | 48 | power of two | 2 |
+| packed | 40 | exact upper bound | 1 |
+| queue_split | 48 | exact upper bound | 2 |
+| combined | 40 | exact upper bound | 2 |
+
+Only standard, packed, queue_split and combined participate in auto search.
+Nonstandard layouts require the guarded balanced INT32 three-site worker.
+Packing removes alignment padding while retaining the ten FP32 fields.
+At most one mask is emitted per target and 32-source group. Only the
+binary search span is rounded up. Odd lanes write source reactions to a
+second stripe displaced by 16 words modulo 32 banks. After synchronization,
+the block checks signed overflow while merging the two partial sums. The
+existing FP32 replay handles overflow. The extra stripe covers only the
+source capacity and does not replicate all target forces.
+
+Use `jit/benchmark/profile_layout.py` with the same inputs as
+`profile_accumulation.py`. It fixes launch geometry for each system and
+writes layouts.json and events.csv. On H100, combined reduced BACE kernel
+time from 72.75 to 67.90 microseconds, but DHFR changed from 31.91 to
+32.02 microseconds. These are medians of three 200-launch averages for
+the water-water kernel only. The OpenMM plugin keeps its previous layout.
+
+## Guarded shared-memory accumulation
+
+Moving three-site Ewald plans with the balanced INT32 worker default to
+`accumulation="compact"`. Override the policy in `HalfPlan` to compare modes.
+
+- `legacy` uses the v0.6 per-site checks.
+- `compact` reuses the scaled FP32 components for conversion and range checks.
+  Each shared atomic add still returns its old value. The kernel merges signed
+  overflow bits locally before setting the shared error flag. A flagged frame
+  follows the existing FP32 replay path.
+- `skip_zero` also skips the three shared atomics for a source site whose
+  quantized reaction vector is zero. This can reduce shared bank conflicts,
+  but adds a conditional to the inner loop.
+
+Both new policies require the guarded balanced worker. Other modes retain their
+previous defaults. The optional OpenMM adapter is unchanged.
+
+Run `PYTHONPATH=. python jit/benchmark/profile_accumulation.py --frames DIR --trace /path/to/trace.so`
+in a fresh checkout or use absolute paths from a fresh output directory.
+The benchmark fixes each system's v0.6 H100 launch geometry across policies.
+It writes events.csv and accumulation.json. The older profile_balanced.py
+explicitly uses the legacy policy for both workers.
+
+## v0.6 H100 results
 
 The [v0.6 measurements](benchmark/h100-v06.csv) cover water-water short-range
 forces on fixed TIP3P frames. The original guarded sparse worker and the balanced

@@ -2,7 +2,21 @@
 namespace ice {
 __device__ inline int wrap(int i,int n){return i<0?i+n:(i>=n?i-n:i);}
 }
+#if PACK_ROWS
+struct __align__(8) Row { struct { float x,y,z,w; } m; float3 offset[sites-1]; };
+static_assert(sizeof(Row)==40);
+#else
 struct Row { float4 m; float3 offset[sites-1]; };
+#endif
+// Only source reactions can use the second stripe. The 16-word gap
+// maps odd lanes to opposite banks even when they hit the same source.
+__device__ __forceinline__ int sourceSlot(int j){
+#if SPLIT_FORCES
+    return j+((threadIdx.x&1)?total+16:0);
+#else
+    return j;
+#endif
+}
 #if FIXED
 using Scalar=unsigned;
 using Vector=uint3;
@@ -21,9 +35,9 @@ __device__ inline float decode(float u){return u;}
 #endif
 struct Scratch {
     Row xyz[total];
-    Scalar force[sites][3][total];
+    Scalar force[sites][3][total+extraSlots];
     unsigned feature[2*cap];
-    uint2 masks[entries];
+    uint2 masks[maskSlots];
 #if FASTPO_WARP_RING
     unsigned counts[cap/32];
 #endif
@@ -34,7 +48,7 @@ struct Scratch {
 static_assert(sizeof(Scratch)==scratchBytes);
 static_assert(threads>=cap && threads%32==0 && cap%32==0);
 static_assert(total<=1024 && total*cap<(1<<18) && cap<=512);
-static_assert(entries>=total*(cap/32) && !(entries&(entries-1)) && entries<=4096);
+static_assert(maskSlots>=total*(cap/32) && entries>=maskSlots && !(entries&(entries-1)) && entries<=4096);
 
 #include "water_tile.cuh"
 
@@ -75,23 +89,36 @@ __device__ __forceinline__ unsigned overflowBits(uint3 a,uint3 b){
     return overflowBit(a.x,b.x)|overflowBit(a.y,b.y)|overflowBit(a.z,b.z);
 }
 #endif
-__device__ inline void add(Scratch& s,int i,int k,Vector f){
+// Keep the returned old values for signed overflow detection. Combine
+// the high bits before reporting so each group needs only one check.
+__device__ inline unsigned add(Scratch& s,int i,int k,Vector f){
 #if GUARDED
     uint3 prev=make_uint3(atomicAdd(&s.force[k][0][i],f.x),
                           atomicAdd(&s.force[k][1][i],f.y),
                           atomicAdd(&s.force[k][2][i],f.z));
+#if COMPACT_GUARD
+    return overflowBits(prev,f);
+#else
     if(overflowBits(prev,f)>>31) atomicOr(&s.overflow,8u);
+#endif
 #else
     atomicAdd(&s.force[k][0][i],f.x);
     atomicAdd(&s.force[k][1][i],f.y);
     atomicAdd(&s.force[k][2][i],f.z);
 #endif
+#if !COMPACT_GUARD
+    return 0;
+#endif
 }
 struct Force {
     Vector f[sites];
     __device__ inline void flush(Scratch& s,int i) const {
+        unsigned bits=0;
         #pragma unroll
-        for(int k=0;k<sites;k++)add(s,i,k,f[k]);
+        for(int k=0;k<sites;k++)bits|=add(s,i,k,f[k]);
+#if COMPACT_GUARD
+        if(bits>>31)atomicOr(&s.overflow,8u);
+#endif
     }
 };
 __device__ __forceinline__ float3 site(const Row& r,int i){
@@ -151,6 +178,13 @@ void water_force(int nx,int ny,int nz,const float* box,const Row* rows,
     if(!t)layout(l,make_int3(nx,ny,nz),box,cells);
     __syncthreads();
     stage(l,s,rows);
+#if SPLIT_FORCES
+    if(t<l.nsrc){
+        #pragma unroll
+        for(int k=0;k<sites;k++)
+            s.force[k][0][total+16+t]=s.force[k][1][total+16+t]=s.force[k][2][total+16+t]=0;
+    }
+#endif
     __syncthreads();
     if(l.nsrc+l.kept>total){
         if(!t)atomicOr(status,4u);
@@ -172,7 +206,20 @@ void water_force(int nx,int ny,int nz,const float* box,const Row* rows,
         int idx=sites*int(s.xyz[i].m.w);
         #pragma unroll
         for(int k=0;k<sites;k++){
+#if SPLIT_FORCES
+            uint3 v=make_uint3(s.force[k][0][i],s.force[k][1][i],s.force[k][2][i]);
+            if(i<l.nsrc){
+                int r=total+16+i;
+                uint3 b=make_uint3(s.force[k][0][r],s.force[k][1][r],s.force[k][2][r]);
+                // Both partial sums may fit while the combined force does not.
+                // The block overflow check has already run, so report to status.
+                if(overflowBits(v,b)>>31)atomicOr(status,8u);
+                v.x+=b.x; v.y+=b.y; v.z+=b.z;
+            }
+            float x=decode(v.x),y=decode(v.y),z=decode(v.z);
+#else
             float x=decode(s.force[k][0][i]),y=decode(s.force[k][1][i]),z=decode(s.force[k][2][i]);
+#endif
             if(x!=0 || y!=0 || z!=0){
 #if GLOBAL64
                 Output* dst=out+3*(idx+k);
