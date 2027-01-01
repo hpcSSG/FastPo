@@ -9,7 +9,10 @@ def create_context(system,args):
         import nv_openmm_plugin as engine
         for i,force in enumerate(system.getForces()):
             if isinstance(force,mm.NonbondedForce):
-                system.addForce(engine.NonbondedForce(force))
+                if getattr(args, "pme", False):
+                    system.addForce(engine.NonbondedForce(force, 1.15, engine.NonbondedForce.PME))
+                else:
+                    system.addForce(engine.NonbondedForce(force))
                 system.removeForce(i)
                 break
     for i in reversed(range(system.getNumForces())):

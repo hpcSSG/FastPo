@@ -1,6 +1,7 @@
 #pragma once
 #include <cuda_runtime.h>
 #include <stdint.h>
+#include "ewald_screen.cuh"
 
 // Independent equations for the native CaEwald force accumulator. Positions
 // must already include the piece-image translation. w is native charge;
@@ -27,14 +28,7 @@ __device__ __forceinline__ PairDelta native_pair_delta(
         if (e==0.0f) s6=0.0f;
         lj=fmaf(12.0f,s6,-6.0f)*(e*s6);
     }
-    float t=__fdividef(1.0f,fmaf(0.32759109139442444f,ar,1.0f));
-    float p=fmaf(t,1.0614054203033447f,-1.453152060508728f);
-    p=fmaf(p,t,1.421413779258728f);
-    p=fmaf(p,t,-0.2844967246055603f);
-    p=fmaf(p,t,0.2548295855522156f)*t;
-    float exponent=((alpha*alpha)*r2)*-1.4426950216293335f,exponential;
-    asm("ex2.approx.ftz.f32 %0,%1;":"=f"(exponential):"f"(exponent));
-    float screened=exponential*fmaf(ar,1.128379225730896f,p);
+    float screened=ewald_screen(ar,alpha,r2);
     float radial=ir2*fmaf((a.w*b.w)*ir,screened,lj);
     float fixed=radial*2097152.0f;
     return {__float2int_rn(x*fixed),__float2int_rn(y*fixed),
